@@ -23,6 +23,7 @@ const (
 	ink   = 0x1b
 	muted = 0x64
 	rule  = 0x8c
+	guide = 0xb4
 	paper = 0xff
 )
 
@@ -110,15 +111,24 @@ func (s *sheet) bar() {
 }
 
 func (s *sheet) rail(strip strip) {
-	const dotRadius = 2.3
-	x, top, bottom := s.x(0)+cell/2, s.top(), s.top()+strip.lines*leading
-	middle := (top + bottom) / 2
-	s.stroke(rule, 0.8)
+	const (
+		dotRadius = 2.3
+		dash      = 2.4
+		period    = leading / 2
+	)
+	x, middle := s.x(0)+cell/2, s.top()+strip.lines*leading/2
+	from, to := middle, middle
 	if strip.rail.above {
-		s.pdf.Line(x, top, x, middle)
+		from = s.top()
 	}
 	if strip.rail.below {
-		s.pdf.Line(x, middle, x, bottom)
+		to = s.top() + strip.lines*leading
+	}
+	if from < to {
+		s.stroke(guide, 0.9)
+		s.pdf.SetDashPattern([]float64{dash, period - dash}, dash/2)
+		s.pdf.Line(x, from, x, to)
+		s.pdf.SetDashPattern(nil, 0)
 	}
 	if strip.rail.dot {
 		s.pdf.SetFillColor(ink, ink, ink)

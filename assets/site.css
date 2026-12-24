@@ -465,7 +465,7 @@ button.note-link::after { content: ""; position: absolute; inset: calc(-0.5 * va
 .timeline div { padding-top: var(--line); }
 .timeline .label { color: var(--dim); }
 .timeline li::before, .timeline li::after { --dot: round(var(--ch), 2px); content: ""; position: absolute; left: round(calc(0.5 * var(--ch)), 1px); }
-.timeline li:not(:last-child)::before { top: calc(var(--line) / 2); height: 100%; margin-left: -0.5px; border-left: 1px solid var(--dim); }
+.timeline li:not(:last-child)::before { top: calc(var(--line) / 2); width: 2px; height: 100%; margin-left: -1px; background: linear-gradient(var(--rule) 6px, transparent 0) 0 -3px / 100% calc(var(--line) / 2); print-color-adjust: exact; }
 .timeline li::after { top: calc((var(--line) - var(--dot)) / 2); margin-left: calc(var(--dot) / -2); border: calc(var(--dot) / 2) solid var(--ink); border-radius: 50%; }
 
 /* Browsers from before mid-2024 have no light-dark(): they get the light theme and no switch. A test keeps these equal to the light values above. */

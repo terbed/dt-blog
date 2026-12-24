@@ -62,7 +62,8 @@ still looks like one outside code (`internal/content/comments.go`).
 
 Experience and Education are timelines: one line, one dot per entry, ordered by
 end date (`internal/timeline`). The line stops at the last dot. The web page,
-`cv.txt` and the PDF each draw it from the same entries.
+`cv.txt` and the PDF each draw it from the same entries. It is dashed except in
+`cv.txt`: Consolas and Courier New have no dashed box-drawing characters.
 
 The PDF turns its page only between entries, and a heading travels with its first
 entry (`internal/pagination`). Only an entry taller than a page is split.

@@ -21,7 +21,8 @@ type strip struct {
 	texts []text
 }
 
-// rail is the piece of the timeline that a strip carries.
+// rail is the piece of the timeline that a strip carries. Its dashes meet from
+// strip to strip as long as each is a whole number of half lines high.
 type rail struct {
 	above, dot, below bool
 }
@@ -97,7 +98,7 @@ func position(entry timeline.Entry) block {
 	places := lines(column, wrap([]run{{text: entry.Place(), url: entry.URL}}, columns-column-location.width()-3))
 	places[0].texts = append(places[0].texts, right(location))
 
-	strips := append(append(block{title}, places...), strip{lines: 0.33})
+	strips := append(append(block{title}, places...), strip{lines: 0.5})
 	for _, detail := range entry.Details {
 		var runs []run
 		if detail.Label != "" {
