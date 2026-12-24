@@ -146,6 +146,28 @@ func TestPagesAreServedWithTheLiveScript(t *testing.T) {
 	})
 }
 
+func TestOnlyAssetsAreSharedWithTheComments(t *testing.T) {
+	fixture := start(t)
+	fixture.press.output.Files["/assets/giscus.css"] = []byte("main {}")
+	fixture.server.Rebuild(t.Context(), nil)
+	if got := fixture.sharedWith(t, "/assets/giscus.css"); got != "https://giscus.app" {
+		t.Errorf("the theme is shared with %q", got)
+	}
+	if got := fixture.sharedWith(t, "/writing/a/"); got != "" {
+		t.Errorf("a page is shared with %q", got)
+	}
+}
+
+func (f *fixture) sharedWith(t *testing.T, path string) string {
+	t.Helper()
+	response, err := http.Get(f.address + path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer response.Body.Close()
+	return response.Header.Get("Access-Control-Allow-Origin")
+}
+
 func TestAnInvalidEditKeepsTheLastGoodPage(t *testing.T) {
 	fixture := start(t)
 	states := fixture.listen(t, "/__dev/events")

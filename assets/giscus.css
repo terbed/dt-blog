@@ -1,0 +1,306 @@
+/* The theme of the comments. giscus links this file inside its own page, as the
+   last stylesheet, so it styles giscus's markup and sees nothing of the site's.
+   site.js puts #light or #dark after its address; "The colours" reads that.
+   The class names are giscus's: github.com/giscus/giscus, components/ and styles/. */
+
+/* The colours, repeated from site.css; a test compares them */
+
+:root {
+  color-scheme: light dark;
+
+  --paper: light-dark(#fff, #17181b);
+  --ink: light-dark(#1b1c1e, #dcdde0);
+  --dim: light-dark(#64666b, #9b9da4);
+  --rule: light-dark(#c8cace, #474a51);
+  --wash: light-dark(#f3f4f5, #1f2125);
+}
+
+:root:has(#giscus-theme[href$="#light"]) { color-scheme: light; }
+:root:has(#giscus-theme[href$="#dark"]) { color-scheme: dark; }
+
+@supports not (color: light-dark(#000, #fff)) {
+  :root { color-scheme: light; --paper: #fff; --ink: #1b1c1e; --dim: #64666b; --rule: #c8cace; --wash: #f3f4f5; }
+}
+
+/* giscus's own variables: these alone recolour whatever has no rule below */
+
+:root {
+  --font-family-sans: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-family-monospace: var(--font-family-sans);
+
+  --color-fg-default: var(--ink);
+  --color-fg-muted: var(--dim);
+  --color-fg-subtle: var(--dim);
+  --color-accent-fg: var(--ink);
+  --color-accent-emphasis: var(--ink);
+  --color-accent-muted: var(--rule);
+  --color-accent-subtle: var(--wash);
+  --color-success-fg: var(--ink);
+  --color-attention-fg: var(--ink);
+  --color-danger-fg: var(--ink);
+  --color-canvas-default: transparent;
+  --color-canvas-inset: transparent;
+  --color-canvas-overlay: var(--wash);
+  --color-canvas-subtle: var(--wash);
+  --color-neutral-muted: var(--wash);
+  --color-border-default: var(--rule);
+  --color-border-muted: var(--rule);
+  --color-btn-text: var(--ink);
+  --color-btn-bg: transparent;
+  --color-btn-primary-text: var(--paper);
+  --color-btn-primary-bg: var(--ink);
+  --color-prettylights-syntax-comment: var(--dim);
+  --color-prettylights-syntax-string: var(--dim);
+}
+
+/* The page: one size, one line height, square and flat */
+
+:root {
+  --line: calc(28 / 17 * 1rem);
+  --indent: 4ch;
+  font-size: 106.25%;
+  line-height: var(--line);
+  font-variant-ligatures: none;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* The site's phone size. This page is four columns narrower than the site's. */
+@media (width < 37.5rem) {
+  :root { --line: 1.6rem; --indent: 2ch; font-size: 93.75%; }
+}
+
+main { padding: 4px 1ch; color: var(--ink); } /* room for focus rings; site.css widens the frame by as much */
+::selection { background: var(--ink); color: var(--paper); }
+
+/* giscus prefixes its utility classes with an id. #above matches nothing: it lends
+   the rules in here the weight of an id, so that they win. */
+
+:root :is(main, #above) {
+  * {
+    border-width: 0;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: inherit;
+    line-height: inherit;
+    transition: none;
+  }
+
+  a, .link-secondary {
+    text-decoration: underline;
+    text-decoration-color: var(--dim);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+
+  :is(a, button, summary):not(:disabled):hover {
+    background: var(--ink);
+    color: var(--paper);
+    text-decoration: none;
+  }
+  :is(a, button):hover * { color: inherit; }
+
+  :is(a, button, summary):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+  .octicon, .gsc-loading-image, .gsc-comment-box-md-toolbar, .gsc-tl-line { display: none; }
+  .gsc-loading { align-items: flex-start; }
+  .gsc-loading-text { width: auto; }
+
+  /* Reactions to the page, the count and the order */
+
+  .gsc-main { gap: var(--line); }
+  .gsc-reactions { flex-direction: row; justify-content: flex-start; gap: 2ch; }
+  .gsc-reactions > div { flex: none; margin: 0; gap: 2ch; }
+  .gsc-reactions-count a { text-decoration-color: transparent; }
+
+  .gsc-comments { gap: var(--line); }
+  .gsc-header { flex-wrap: wrap; gap: 0 2ch; }
+  .gsc-left-header { gap: 0 1ch; }
+  .gsc-left-header em { color: var(--dim); font-style: normal; }
+  .BtnGroup { gap: 2ch; background: none; }
+  .BtnGroup-item, .BtnGroup-item .btn { padding: 0; font-weight: 400; }
+  .BtnGroup-item .btn { color: var(--dim); }
+  .BtnGroup-item--selected .btn, .BtnGroup-item .btn:hover { padding-inline: 1ch; margin-inline: -1ch; background: var(--ink); color: var(--paper); }
+  .BtnGroup-item--selected .btn { margin: 0; font-weight: 600; }
+
+  /* The editor */
+
+  .gsc-comment-box { background: none; }
+  .gsc-comment-box-tabs { background: none; }
+  .gsc-comment-box-tabs > div { display: flex; margin: 0; }
+  .gsc-comment-box-tabs button { margin: 0; padding: 0 1ch; }
+  .gsc-comment-box-tabs button.color-bg-canvas { background: var(--ink); color: var(--paper); font-weight: 600; }
+
+  .gsc-comment-box-main { margin: 0; background: var(--wash); box-shadow: inset 0 -1px var(--rule); }
+  .gsc-comment-box-textarea { display: block; min-height: calc(5 * var(--line)); padding: calc(var(--line) / 2) 1ch; background: none; color: var(--ink); }
+  .gsc-comment-box-textarea::placeholder { color: var(--dim); opacity: 1; }
+  .gsc-comment-box-textarea:focus, .gsc-comment-box-write:focus-within { box-shadow: none; }
+  .gsc-comment-box-write:has(textarea:focus) { outline: 2px solid var(--ink); }
+  .gsc-comment-box-textarea-extras { padding: 0 1ch; background: none; }
+  .gsc-comment-box-markdown-hint::before { content: "markdown"; }
+  .gsc-comment-box-preview { min-height: calc(6 * var(--line)); padding: calc(var(--line) / 2) 1ch; }
+
+  .gsc-comment-box-bottom { margin: calc(var(--line) / 2) 0 0; }
+  .gsc-comment-box-buttons { gap: 2ch; }
+  .gsc-comment-box .btn { margin: 0; padding: 0 1ch; text-decoration: none; }
+  .btn-primary { background: var(--ink); color: var(--paper); font-weight: 600; }
+  .btn-primary:not(:disabled):hover { background: var(--wash); color: var(--ink); }
+  .btn-primary:disabled { background: var(--wash); color: var(--dim); }
+
+  .gsc-reply-box { padding: calc(var(--line) / 2) 0 0 var(--indent); background: none; }
+  .gsc-reply-box button { padding: 0 1ch; background: var(--wash); color: var(--dim); }
+  .gsc-comment-box-is-reply { padding: calc(var(--line) / 2) 0 0 var(--indent); }
+
+  /* Comments and replies */
+
+  .gsc-timeline { gap: var(--line); }
+  .gsc-comment > div { padding-top: var(--line); background: none; box-shadow: inset 0 1px var(--rule); }
+  .gsc-comment-header, .gsc-reply-header { margin: 0; padding: 0; }
+  .gsc-comment-author, .gsc-reply-author { flex-wrap: wrap; gap: 0 2ch; }
+  .gsc-comment-author a, .gsc-reply-author a { text-decoration-color: transparent; }
+  .gsc-comment-author img, .gsc-reply-author-avatar { display: none; }
+  :is(.gsc-comment-author, .gsc-reply-author) > div > span { margin: 0; padding: 0; color: var(--dim); font-weight: 400; text-transform: lowercase; }
+
+  .gsc-comment-content, .gsc-comment-content.minimized { padding: 0 0 0 var(--indent); background: none; }
+  .gsc-comment-footer { flex-wrap: wrap; justify-content: flex-start; margin: 0; padding-left: var(--indent); gap: 0 2ch; }
+  .gsc-comment-reactions, .gsc-reply-reactions { align-items: center; margin: 0; gap: 2ch; }
+  .gsc-comment-replies-count { margin: 0; }
+
+  .gsc-replies { padding: 0 0 0 var(--indent); }
+  .gsc-replies > div { height: auto; margin: 0; padding: var(--line) 0 0; }
+  .gsc-replies > .flex > div { display: none; }
+  .gsc-reply > div + div, .gsc-reply .w-full { margin: 0; }
+  .gsc-reply-content { padding: 0 0 0 var(--indent); }
+  .gsc-reply-footer { margin: 0; padding-left: var(--indent); }
+
+  .gsc-pagination { justify-content: flex-start; margin: 0; padding: 0; background: none; }
+  .gsc-pagination-button { flex-flow: wrap; gap: 0 2ch; padding: 0; background: none; text-decoration: underline; text-underline-offset: 0.3em; }
+
+  /* Reactions: grey, and words where giscus draws icons */
+
+  .gsc-emoji, .gsc-direct-reaction-button-emoji { filter: grayscale(1); }
+  .gsc-social-reaction-summary-item { width: auto; height: auto; padding: 0; background: none; color: var(--dim); }
+  .gsc-social-reaction-summary-item.has-reacted { padding-inline: 1ch; background: var(--ink); color: var(--paper); }
+  .gsc-social-reaction-summary-item-count { margin: 0; padding: 0 0 0 1ch; }
+  .gsc-direct-reaction-buttons { gap: 0 2ch; }
+  .gsc-direct-reaction-button-emoji { width: auto; height: auto; }
+  .gsc-upvote-button::before { content: "↑"; }
+  .gsc-reactions-button::before { content: "react"; display: inline; }
+
+  .gsc-reactions-popover { width: 28ch; padding: calc(var(--line) / 2) 2ch; margin: 0; background: var(--wash); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); transform: none; }
+  .gsc-reactions-popover:is(.open, .top, .bottom)::before, .gsc-reactions-popover:is(.open, .top, .bottom)::after { content: none; }
+  .gsc-reactions-popover.top { bottom: var(--line); left: 0; }
+  .gsc-reactions-popover.bottom { top: var(--line); left: 0; }
+  .gsc-reactions-popover > * { margin: 0; }
+  .gsc-reactions-popover > div:last-child { display: grid; grid-template-columns: repeat(4, 6ch); }
+  .gsc-emoji-button { width: auto; height: var(--line); margin: 0; }
+  .gsc-emoji-button .gsc-emoji { transform: none; }
+  .gsc-emoji-button.has-reacted { background: var(--ink); }
+
+  /* What people write, set like the posts */
+
+  .markdown { overflow-wrap: anywhere; }
+  .markdown :is(h1, h2, h3, h4, h5, h6) { margin: 0 0 var(--line); padding: 0; color: var(--ink); font-size: inherit; }
+  .markdown :is(blockquote, details, dl, ol, p, pre, table, ul, .highlight) { margin-bottom: var(--line); }
+  .markdown > :last-child, .markdown :is(li, blockquote) > :last-child, .markdown :is(ol, ul) :is(ol, ul), .markdown .highlight pre { margin-bottom: 0; }
+  .markdown li + li, .markdown li > p { margin-top: 0; }
+  .markdown ul { padding-left: 2ch; list-style: "- "; }
+  .markdown ol { padding-left: 4ch; }
+  .markdown ::marker { color: var(--dim); }
+  .markdown :is(pre, .highlight pre) { padding: calc(var(--line) / 2) 2ch; background: var(--wash); font-size: inherit; line-height: inherit; }
+  .markdown :is(code, tt):not(pre > code) { padding: 0 0.25ch; border-radius: 0; background: var(--wash); font-size: inherit; }
+  .markdown kbd { padding: 0 0.25ch; border: 0; background: var(--wash); box-shadow: inset 0 -1px var(--rule); font-size: inherit; }
+  .markdown table { display: block; overflow-x: auto; background: none; overflow-wrap: normal; }
+  .markdown table tr { background: none; }
+  .markdown table :is(th, td) { padding: 0 3ch 0 0; border: 0; text-align: left; }
+  .markdown thead th { box-shadow: inset 0 1px var(--rule), inset 0 -1px var(--rule); }
+  .markdown hr { height: 1px; margin: calc(var(--line) / 2) 0; background: var(--rule); }
+  .markdown .footnotes { border: 0; color: var(--dim); }
+  .markdown blockquote { position: relative; padding: 0 0 0 4ch; border: 0; color: inherit; overflow: hidden; }
+  .markdown blockquote::before {
+    --marks: ">>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>";
+    content: var(--marks);
+    content: var(--marks) / "";
+    position: absolute;
+    left: 0;
+    width: 1.5ch;
+    color: var(--dim);
+  }
+
+  @media (width < 37.5rem) {
+    .gsc-comment-box-textarea { font-size: 16px; } /* iOS zooms into anything smaller */
+  }
+}
+
+/* The fonts, repeated from site.css; a test compares them */
+
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-Regular-Latin1.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-Regular-Latin2.woff2") format("woff2");
+  unicode-range: U+0100-0101, U+0104-0130, U+0132-0151, U+0154-017F, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01FA-01FF, U+0218-021B, U+0237, U+0259, U+1E80-1E85, U+1E9E, U+20A1, U+20A4, U+20A6, U+20A8-20AA, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF;
+}
+
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-Regular-Pi.woff2") format("woff2");
+  unicode-range: U+03C0, U+2000-200D, U+2010-2012, U+2015, U+202F, U+2032-2033, U+2190-2199, U+21A9-21AA, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2500-259F, U+25CA, U+2713;
+}
+
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-Italic-Latin1.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-Italic-Latin2.woff2") format("woff2");
+  unicode-range: U+0100-0101, U+0104-0130, U+0132-0151, U+0154-017F, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01FA-01FF, U+0218-021B, U+0237, U+0259, U+1E80-1E85, U+1E9E, U+20A1, U+20A4, U+20A6, U+20A8-20AA, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF;
+}
+
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-SemiBold-Latin1.woff2") format("woff2");
+  unicode-range: U+0020-007E, U+00A0-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2013-2014, U+2018-201A, U+201C-201E, U+2020-2022, U+2026, U+2030, U+2039-203A, U+2044, U+20AC, U+2122, U+2212, U+FB01-FB02;
+}
+
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-SemiBold-Latin2.woff2") format("woff2");
+  unicode-range: U+0100-0101, U+0104-0130, U+0132-0151, U+0154-017F, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01FA-01FF, U+0218-021B, U+0237, U+0259, U+1E80-1E85, U+1E9E, U+20A1, U+20A4, U+20A6, U+20A8-20AA, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF;
+}
+
+@font-face {
+  font-family: "Plex Mono";
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/IBMPlexMono-SemiBold-Pi.woff2") format("woff2");
+  unicode-range: U+03C0, U+2000-200D, U+2010-2012, U+2015, U+202F, U+2032-2033, U+2190-2199, U+21A9-21AA, U+2202, U+2206, U+220F, U+2211, U+2215, U+2219-221A, U+221E, U+222B, U+2248, U+2260, U+2264-2265, U+2500-259F, U+25CA, U+2713;
+}

@@ -47,6 +47,9 @@ func WriteRedirects(redirects []Redirect) []byte {
 // Cloudflare reads at most 100 rules, so sources are matched by folder and never one by one.
 var plainText = []string{"/cv.txt", blog.Writing.Path() + "*.md", blog.Projects.Path() + "*.md"}
 
+// The theme of the comments and its fonts load inside giscus's own page, which is another origin.
+var sharedWithGiscus = []string{"/assets/giscus.*", "/assets/fonts/*"}
+
 func WriteHeaders(newsletter blog.Newsletter) ([]byte, error) {
 	formTargets := "'self'"
 	if newsletter.Configured() {
@@ -58,12 +61,12 @@ func WriteHeaders(newsletter blog.Newsletter) ([]byte, error) {
 	}
 	policy := strings.Join([]string{
 		"default-src 'none'",
-		"script-src 'self' https://giscus.app",
-		"style-src 'self' 'unsafe-inline' https://giscus.app",
+		"script-src 'self' " + blog.GiscusOrigin,
+		"style-src 'self' " + blog.GiscusOrigin,
 		"img-src 'self' data:",
 		"font-src 'self'",
 		"connect-src 'self'",
-		"frame-src https://giscus.app",
+		"frame-src " + blog.GiscusOrigin,
 		"form-action " + formTargets,
 		"base-uri 'none'",
 		"frame-ancestors 'none'",
@@ -79,6 +82,9 @@ func WriteHeaders(newsletter blog.Newsletter) ([]byte, error) {
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
 `, policy)
+	for _, path := range sharedWithGiscus {
+		fmt.Fprintf(&out, "%s\n  Access-Control-Allow-Origin: %s\n", path, blog.GiscusOrigin)
+	}
 	for _, path := range plainText {
 		fmt.Fprintf(&out, "%s\n  Content-Type: text/plain; charset=utf-8\n", path)
 	}

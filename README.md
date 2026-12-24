@@ -98,7 +98,7 @@ project: {period: "2025–", status: active, role: Author, repo: https://…, st
 | Citation | `[@Nash1950, p. 48]`, `[@a; @b]`, from `content/references.bib` |
 | Maths | `$x$` on one line; `$$` on lines of their own; `\tag{1.3}`, `align*`, `\color{teal}{x}` |
 | Abbreviation | `<abbr title="Exponential moving average">EMA</abbr>`: spelled out on hover, focus and tap |
-| Figure | `![what it shows](/media/<slug>/plot.png "Caption")`; SVG files are inlined |
+| Figure | `![what it shows](/media/<slug>/plot.png "Caption")`; SVG files are inlined, and may not hold `<style>` or `style=` |
 | Callout | `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION` |
 | Code | ```` ```python title="a.py" hl="4-5,9" ```` |
 | Private note | `<!-- … -->` is left out of the site, but anyone can read it in this repository |
@@ -201,9 +201,11 @@ without `light-dark()`.
 | `--gutter`, `--margin`, `--note-size` | The margin column and the notes in it. |
 | `--paper`, `--ink`, `--dim`, `--rule`, `--wash`, `--mark` | Light and dark in one `light-dark()` pair each. |
 
-Two files are seen without that stylesheet and repeat some of it: `assets/feed.css`
-the paper, ink and dim colours, `assets/favicon.svg` the paper and ink. `just test`
-fails when they or the `@supports` block differ from `site.css`. `feed.css` also
+Three files are seen without that stylesheet and repeat some of it: `assets/feed.css`
+the paper, ink and dim colours, `assets/favicon.svg` the paper and ink, and
+`assets/giscus.css`, the theme of the comments, all but `--mark`, and the fonts. `just test`
+fails when they or the `@supports` block differ from `site.css`. `giscus.css` also has the
+type sizes and line heights, for a wide window and for a phone, which nothing compares. `feed.css` also
 has a type size, line height and width of its own, which nothing compares.
 
 Print uses the wide layout. The title and the section labels share one rule,
@@ -228,8 +230,8 @@ Publish `dist/`; it needs no server configuration beyond the `_redirects` and
 
 - **Netlify** and **Cloudflare Pages**: build command `go run ./cmd/site build`,
   output directory `dist`, `GO_VERSION` 1.25 or newer. Neither needs `just`.
-- `_headers` has five rules however many posts there are (Cloudflare reads at
-  most 100). Three of them serve `/cv.txt`, `/writing/*.md` and
+- `_headers` has seven rules however many posts there are (Cloudflare reads at
+  most 100). Two let giscus.app load the comments theme and the fonts. Three serve `/cv.txt`, `/writing/*.md` and
   `/projects/*.md` as UTF-8 text.
 - Scheduled posts appear when a build runs, so schedule a daily one.
 
@@ -241,6 +243,11 @@ Comments are giscus threads in the discussions of `terbed/devblog`; the ids are 
 `content/site.yaml`. A post's thread is named by the first of its `aliases`, or by
 its own path without the outer slashes, and only an exact name matches. Keep the
 first alias of a post that has comments.
+
+Their look is `assets/giscus.css`, which giscus loads into its own page from the
+address the site is read at, so deploy previews use their own copy. If it cannot
+load, the thread appears unstyled but readable. That is what `just dev` shows in
+Chrome, which keeps public sites such as giscus.app away from `127.0.0.1`.
 
 **Newsletter.** In EmailOctopus open the form, choose to embed it and take the HTML:
 paste the `action` of its `<form>` into `newsletter.action` in `content/site.yaml`,

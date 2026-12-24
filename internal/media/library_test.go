@@ -59,6 +59,19 @@ func TestDrawingsKeepOnlyTheirMarkup(t *testing.T) {
 	}
 }
 
+func TestDrawingsWithInlineStylesAreErrors(t *testing.T) {
+	library := media.NewLibrary(&media.LibraryDeps{Files: fstest.MapFS{
+		"attribute.svg": {Data: []byte(`<svg><path style="fill: none"/></svg>`)},
+		"element.svg":   {Data: []byte(`<svg><style>path { fill: none }</style></svg>`)},
+	}})
+	if _, err := library.Figure("/media/attribute.svg"); err == nil {
+		t.Error("a style attribute was accepted")
+	}
+	if _, err := library.Figure("/media/element.svg"); err == nil {
+		t.Error("a <style> element was accepted")
+	}
+}
+
 func TestMissingAndForeignImagesAreErrors(t *testing.T) {
 	library := media.NewLibrary(&media.LibraryDeps{Files: fstest.MapFS{}})
 	if _, err := library.Figure("/media/gone.png"); err == nil {

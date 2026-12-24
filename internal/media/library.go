@@ -11,8 +11,11 @@ import (
 	_ "image/png"
 	"io/fs"
 	"path"
+	"regexp"
 	"strings"
 )
+
+var inlineStyle = regexp.MustCompile(`(?i)<style|\sstyle\s*=`)
 
 type Kind int
 
@@ -80,6 +83,9 @@ func drawing(url string, data []byte) (Figure, error) {
 	start := bytes.Index(data, []byte("<svg"))
 	if start < 0 {
 		return Figure{}, fmt.Errorf("image %s has no <svg> element", url)
+	}
+	if inlineStyle.Match(data[start:]) {
+		return Figure{}, fmt.Errorf("image %s has a <style> element or a style attribute, which the Content-Security-Policy blocks; use attributes such as fill", url)
 	}
 	return Figure{Kind: Drawing, Markup: strings.TrimSpace(string(data[start:]))}, nil
 }

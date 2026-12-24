@@ -46,6 +46,21 @@ func TestHeaders(t *testing.T) {
 			t.Errorf("got %s", got)
 		}
 	})
+	t.Run("allow no inline styles", func(t *testing.T) {
+		got := headers(t, blog.Newsletter{})
+		if !strings.Contains(got, "; style-src 'self' https://giscus.app; ") {
+			t.Errorf("got %s", got)
+		}
+	})
+	t.Run("share the comments theme and the fonts with giscus alone", func(t *testing.T) {
+		got := headers(t, blog.Newsletter{})
+		if !strings.Contains(got, "\n/assets/giscus.*\n  Access-Control-Allow-Origin: https://giscus.app\n/assets/fonts/*\n  Access-Control-Allow-Origin: https://giscus.app\n") {
+			t.Errorf("got %s", got)
+		}
+		if strings.Count(got, "Access-Control-Allow-Origin") != 2 {
+			t.Errorf("more is shared: %s", got)
+		}
+	})
 	t.Run("let the newsletter form post to its provider", func(t *testing.T) {
 		got := headers(t, blog.Newsletter{Action: "https://eocampaign1.com/form/x"})
 		if !strings.Contains(got, "form-action 'self' https://eocampaign1.com;") {

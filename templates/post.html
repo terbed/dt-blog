@@ -60,7 +60,7 @@
 <h2 id="site.comments" aria-labelledby="site.comments:text"><span id="site.comments:text">Comments</span><a class="anchor" href="#site.comments" aria-label="Link to this section">§</a></h2>
 <p>Kept as <a href="{{.Site.Giscus.DiscussionsURL}}">GitHub discussions</a>, where they can be edited, quoted and regretted.</p>
 {{- if .Site.Giscus.Configured}}{{with .Site.Giscus}}
-<div class="giscus" data-repo="{{.Repository}}" data-repo-id="{{.RepositoryID}}" data-category="{{.Category}}" data-category-id="{{.CategoryID}}" data-mapping="specific" data-term="{{$.Body.DiscussionTerm}}"></div>
+<div class="giscus" data-repo="{{.Repository}}" data-repo-id="{{.RepositoryID}}" data-category="{{.Category}}" data-category-id="{{.CategoryID}}" data-mapping="specific" data-term="{{$.Body.DiscussionTerm}}" data-theme="{{asset "giscus.css"}}"></div>
 {{- end}}{{end}}
 </section>
 </footer>

@@ -28,3 +28,11 @@ func TestTheMathsFontIsCutToTheListInTheStylesheet(t *testing.T) {
 		t.Error("assets/fonts/maths-common.woff2 was cut from another character list or font; run `just mathfont`")
 	}
 }
+
+func TestTheCommentsLoadTheFontsOfThePage(t *testing.T) {
+	const theirs = "/* The fonts, repeated from site.css; a test compares them */\n\n"
+	_, faces, found := strings.Cut(string(read(t, "giscus.css")), theirs)
+	if !found || faces == "" || !strings.HasPrefix(string(read(t, "site.css")[strings.Index(string(read(t, "site.css")), "@font-face"):]), faces) {
+		t.Error("the @font-face rules of assets/giscus.css are not the first ones of assets/site.css")
+	}
+}

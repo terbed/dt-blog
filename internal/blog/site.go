@@ -37,6 +37,8 @@ type Giscus struct {
 	CategoryID   string
 }
 
+const GiscusOrigin = "https://giscus.app"
+
 func (g Giscus) Configured() bool {
 	return g.Repository != "" && g.RepositoryID != "" && g.Category != "" && g.CategoryID != ""
 }

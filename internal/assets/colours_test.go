@@ -47,3 +47,26 @@ func TestBrowsersWithoutLightDarkGetTheLightColours(t *testing.T) {
 
 	assertRepeats(t, "site.css", ":root { color-scheme: light; --paper: "+paper+"; --ink: "+ink+"; --dim: "+dim+"; --rule: "+rule+"; --wash: "+wash+"; --mark: "+mark+"; }")
 }
+
+func TestTheCommentsRepeatThePageColours(t *testing.T) {
+	paper, darkPaper := pageColour(t, "paper")
+	ink, darkInk := pageColour(t, "ink")
+	dim, darkDim := pageColour(t, "dim")
+	rule, darkRule := pageColour(t, "rule")
+	wash, darkWash := pageColour(t, "wash")
+
+	assertRepeats(t, "giscus.css", "  --paper: light-dark("+paper+", "+darkPaper+");\n")
+	assertRepeats(t, "giscus.css", "  --ink: light-dark("+ink+", "+darkInk+");\n")
+	assertRepeats(t, "giscus.css", "  --dim: light-dark("+dim+", "+darkDim+");\n")
+	assertRepeats(t, "giscus.css", "  --rule: light-dark("+rule+", "+darkRule+");\n")
+	assertRepeats(t, "giscus.css", "  --wash: light-dark("+wash+", "+darkWash+");\n")
+	assertRepeats(t, "giscus.css", ":root { color-scheme: light; --paper: "+paper+"; --ink: "+ink+"; --dim: "+dim+"; --rule: "+rule+"; --wash: "+wash+"; }")
+}
+
+func TestTheCommentsHaveNoColoursOfTheirOwn(t *testing.T) {
+	declared := regexp.MustCompile(`(?m)^.*--(paper|ink|dim|rule|wash): .*$|^@supports not .*$`)
+	rest := declared.ReplaceAll(read(t, "giscus.css"), nil)
+	if stray := regexp.MustCompile(`#[0-9a-fA-F]{3,8}\b|\b(rgb|hsl)a?\(`).Find(rest); stray != nil {
+		t.Errorf("assets/giscus.css has a colour outside its variables: %s", stray)
+	}
+}

@@ -41,7 +41,7 @@ cmd/site ── wires ──▶ generator ──▶ content ▸ markdown ▸ pag
 | `generator` | Runs the above and returns the site as a map of files | `assets`, `blog`, `citation`, `content`, `cv`, `feed`, `hosting`, `links`, `markdown`, `media`, `pages`, `palette`, `search`, `timeline`; interfaces for content, maths, Typst, code, CV, clock |
 | `output` | Writes `dist/` beside the old one and puts it in its place when complete, creates new files | the disk |
 | `scaffold` | `just new` | `blog`; an output interface, a clock |
-| `preview` | Watcher, server, live reload, editor registry and client | `generator.Output`; a generator interface |
+| `preview` | Watcher, server, live reload, editor registry and client | `blog`, `generator.Output`; a generator interface |
 | `lsp` | The language server | `preview` types; a preview interface |
 
 `templates/`, `assets/` and `content/` are read from disk, so the preview picks

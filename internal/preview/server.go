@@ -14,6 +14,7 @@ import (
 	"strings"
 	"sync"
 
+	"terbe.dev/site/internal/blog"
 	"terbe.dev/site/internal/generator"
 )
 
@@ -166,6 +167,9 @@ func (s *Server) servePage(w http.ResponseWriter, r *http.Request) {
 		data = []byte("<!doctype html><title>Preview</title><body><pre>" + html.EscapeString(state.Error) + "</pre></body>")
 	}
 	w.Header().Set("Content-Type", contentType(name))
+	if strings.HasPrefix(name, "/assets/") {
+		w.Header().Set("Access-Control-Allow-Origin", blog.GiscusOrigin)
+	}
 	if path.Ext(name) == ".html" {
 		script := fmt.Sprintf(`<script src="/__dev/live.js" data-revision="%d"></script></body>`, state.Revision)
 		data = bytes.Replace(data, []byte("</body>"), []byte(script), 1)

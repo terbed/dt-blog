@@ -99,7 +99,7 @@ func TestComments(t *testing.T) {
 	t.Run("keep the thread of the old address", func(t *testing.T) {
 		configured := site()
 		configured.Giscus = blog.Giscus{Repository: "a/b", RepositoryID: "R", Category: "C", CategoryID: "I"}
-		assertContains(t, post(t, &pages.ComposerConfig{Site: configured}, markdown.Document{}), `<div class="giscus" data-repo="a/b" data-repo-id="R" data-category="C" data-category-id="I" data-mapping="specific" data-term="blog/posts/ema"></div>`)
+		assertContains(t, post(t, &pages.ComposerConfig{Site: configured}, markdown.Document{}), `<div class="giscus" data-repo="a/b" data-repo-id="R" data-category="C" data-category-id="I" data-mapping="specific" data-term="blog/posts/ema" data-theme="/assets/giscus.css"></div>`)
 	})
 }
 
