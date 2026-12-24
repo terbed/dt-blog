@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-var errNotConnected = errors.New("the preview is still starting")
+var errNotConnected = errors.New("no preview is connected; it may still be starting")
 
 type Editor interface {
 	ShowCurrent(ctx context.Context)
@@ -32,6 +32,7 @@ type ClientConfig struct {
 type ClientDeps struct {
 	HTTP   *http.Client
 	Locate func(ctx context.Context) (address string, err error)
+	Find   func(ctx context.Context) (address string, err error)
 }
 
 type Client struct {
@@ -40,24 +41,31 @@ type Client struct {
 	timeout    time.Duration
 	http       *http.Client
 	locate     func(ctx context.Context) (string, error)
+	find       func(ctx context.Context) (string, error)
 	mu         sync.Mutex
 	address    string
 }
 
 func NewClient(cfg *ClientConfig, deps *ClientDeps) *Client {
-	return &Client{query: "?" + url.Values{"id": {cfg.ID}}.Encode(), retryAfter: cfg.RetryAfter, timeout: cfg.Timeout, http: deps.HTTP, locate: deps.Locate}
+	return &Client{query: "?" + url.Values{"id": {cfg.ID}}.Encode(), retryAfter: cfg.RetryAfter, timeout: cfg.Timeout, http: deps.HTTP, locate: deps.Locate, find: deps.Find}
 }
 
 func (c *Client) Follow(ctx context.Context, editor Editor) error {
 	warned := false
+	search := c.locate
 	for {
-		err := c.follow(ctx, editor)
+		stopped, err := c.follow(ctx, search, editor)
 		if err != nil && ctx.Err() == nil && !warned {
 			if err := editor.Warn(err); err != nil {
 				return err
 			}
 		}
 		warned = err != nil
+		if stopped {
+			search = c.find
+		} else if err == nil {
+			search = c.locate
+		}
 		select {
 		case <-ctx.Done():
 			return nil
@@ -66,41 +74,44 @@ func (c *Client) Follow(ctx context.Context, editor Editor) error {
 	}
 }
 
-func (c *Client) follow(ctx context.Context, editor Editor) error {
-	address, err := c.locate(ctx)
+func (c *Client) follow(ctx context.Context, search func(context.Context) (string, error), editor Editor) (stopped bool, err error) {
+	address, err := search(ctx)
 	if err != nil {
-		return err
+		return false, err
 	}
 	request, err := http.NewRequestWithContext(ctx, http.MethodGet, address+"/__dev/editor"+c.query, nil)
 	if err != nil {
-		return err
+		return false, err
 	}
 	response, err := c.http.Do(request)
 	if err != nil {
-		return err
+		return false, err
 	}
 	defer response.Body.Close()
 	if response.StatusCode != http.StatusOK {
-		return fmt.Errorf("the preview at %s answered %s", address, response.Status)
+		return false, fmt.Errorf("the preview at %s answered %s", address, response.Status)
 	}
 	c.connect(address)
 	defer c.connect("")
 	editor.ShowCurrent(ctx)
 	events := bufio.NewScanner(response.Body)
 	for events.Scan() {
+		if events.Text() == stopEvent {
+			return true, nil
+		}
 		data, isJump := strings.CutPrefix(events.Text(), "data: ")
 		if !isJump {
 			continue
 		}
 		var jump Location
 		if err := json.Unmarshal([]byte(data), &jump); err != nil {
-			return err
+			return false, err
 		}
 		if err := editor.Jump(jump); err != nil {
-			return err
+			return false, err
 		}
 	}
-	return nil
+	return false, nil
 }
 
 func (c *Client) Show(ctx context.Context, location Location) error {

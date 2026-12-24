@@ -2,23 +2,23 @@ package main
 
 import (
 	"context"
-	"errors"
+	"crypto/sha256"
 	"fmt"
 	"log/slog"
-	"net"
 	"net/http"
 	"os"
 	"path/filepath"
 	"runtime"
-	"strconv"
 	"sync"
 	"time"
 
 	"terbe.dev/site/internal/browser"
 	"terbe.dev/site/internal/cli"
+	"terbe.dev/site/internal/control"
 	"terbe.dev/site/internal/cvpdf"
 	"terbe.dev/site/internal/generator"
 	"terbe.dev/site/internal/preview"
+	"terbe.dev/site/internal/processes"
 )
 
 const (
@@ -26,33 +26,42 @@ const (
 	editorPatience  = 10 * time.Second
 	requestTimeout  = 5 * time.Second
 	mostConnections = 64
+	answerTimeout   = 3 * time.Second
+	lookupTimeout   = 2 * time.Second
+	defaultPort     = 8803
+	portsToTry      = 10
+	previewPort     = ".preview/port"
+	stopRetry       = 20 * time.Millisecond
 )
 
 func (site) Dev(ctx context.Context, options cli.DevOptions) error {
-	root, err := checkout()
+	identity, err := thisPreview()
 	if err != nil {
 		return err
 	}
-	address := addressOf(options.Port)
 	log := slog.New(slog.NewTextHandler(os.Stderr, nil))
 	opener := browser.NewOpener(&browser.OpenerConfig{Command: openCommand()}, &browser.OpenerDeps{Log: log})
-	listener, err := net.Listen("tcp", net.JoinHostPort("127.0.0.1", strconv.Itoa(options.Port)))
+	claim, err := newControl(identity).Claim(ctx, options.Port)
 	if err != nil {
-		if running, _ := newLauncher(address, root, nil).Running(ctx); running {
-			fmt.Println("already running at " + address)
-			if options.Open {
-				return opener.Open(address)
-			}
-			return nil
-		}
-		return fmt.Errorf("%w; try: just dev -port %d", err, options.Port+1)
+		return err
 	}
+	for _, notice := range claim.Notices {
+		fmt.Println(notice)
+	}
+	if claim.Listener == nil {
+		if options.Open {
+			return opener.Open(claim.Address)
+		}
+		return nil
+	}
+	defer claim.Listener.Close()
+	identity.Port = claim.Port
 
 	if err := printTypstNotice(ctx); err != nil {
 		return err
 	}
 	editors := preview.NewEditors(&preview.EditorsConfig{Patience: editorPatience, Most: mostConnections})
-	server := preview.NewServer(&preview.ServerConfig{Root: root, MostBrowsers: mostConnections}, &preview.ServerDeps{
+	server := preview.NewServer(&preview.ServerConfig{Identity: identity, MostBrowsers: mostConnections}, &preview.ServerDeps{
 		Generator: newGenerator(&generator.Config{Preview: true}, cvpdf.NewRenderer()),
 		Editors:   editors, OpenBrowser: opener.Open, Log: log,
 	})
@@ -65,45 +74,70 @@ func (site) Dev(ctx context.Context, options cli.DevOptions) error {
 
 	ctx, stop := context.WithCancel(ctx)
 	defer stop()
-	web := &http.Server{Handler: server, ReadHeaderTimeout: requestTimeout}
 	var workers sync.WaitGroup
 	workers.Go(func() { watcher.Run(ctx, server.Rebuild) })
-	workers.Go(func() {
-		var unattended <-chan struct{}
-		if options.Attended {
-			unattended = editors.Unattended()
-		}
-		select {
-		case <-ctx.Done():
-		case <-unattended:
-		}
-		_ = web.Close()
-	})
-	fmt.Println("preview at " + address + ", Ctrl+C stops it")
+	if options.Attended {
+		workers.Go(func() {
+			select {
+			case <-ctx.Done():
+			case <-editors.Unattended():
+				stop()
+			}
+		})
+	}
+	fmt.Println("preview at " + claim.Address + "; Ctrl+C or just down stops it")
 	if options.Open {
-		if err := opener.Open(address); err != nil {
+		if err := opener.Open(claim.Address); err != nil {
 			log.Warn("the browser did not open", "error", err)
 		}
 	}
-	err = web.Serve(listener)
+	err = server.Serve(ctx, claim.Listener)
 	stop()
 	workers.Wait()
 	fmt.Println("preview stopped")
-	if errors.Is(err, http.ErrServerClosed) {
-		return nil
-	}
 	return err
 }
 
-func checkout() (string, error) {
-	folder, err := os.Getwd()
+func (site) Down(ctx context.Context, port int) (message string, err error) {
+	identity, err := thisPreview()
 	if err != nil {
 		return "", err
 	}
-	return filepath.EvalSymlinks(folder)
+	return newControl(identity).Down(ctx, port)
 }
 
-func addressOf(port int) string { return "http://127.0.0.1:" + strconv.Itoa(port) }
+func newControl(identity preview.Identity) *control.Control {
+	return control.NewControl(
+		&control.Config{
+			Root: identity.Root, Build: identity.Build, DefaultPort: defaultPort, Ports: portsToTry, Patience: answerTimeout, Retry: stopRetry,
+		},
+		&control.Deps{
+			HTTP:      &http.Client{},
+			State:     control.NewStateFile(&control.StateFileConfig{Path: previewPort}),
+			Processes: processes.NewLookup(&processes.LookupConfig{Lsof: "lsof", Ps: "ps", Timeout: lookupTimeout}),
+		},
+	)
+}
+
+func thisPreview() (preview.Identity, error) {
+	folder, err := os.Getwd()
+	if err != nil {
+		return preview.Identity{}, err
+	}
+	root, err := filepath.EvalSymlinks(folder)
+	if err != nil {
+		return preview.Identity{}, err
+	}
+	executable, err := os.Executable()
+	if err != nil {
+		return preview.Identity{}, err
+	}
+	program, err := os.ReadFile(executable)
+	if err != nil {
+		return preview.Identity{}, err
+	}
+	return preview.Identity{Root: root, Build: fmt.Sprintf("%x", sha256.Sum256(program)), PID: os.Getpid()}, nil
+}
 
 func openCommand() string {
 	if runtime.GOOS == "darwin" {

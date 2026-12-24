@@ -141,7 +141,7 @@ func (g *Generator) prepare(ctx context.Context) (*run, error) {
 	}
 	library := loaded.Library
 	if !g.preview {
-		library = library.VisibleOn(blog.DateOf(g.deps.Now()))
+		library = library.VisibleOn(loaded.Site.Today(g.deps.Now()))
 	}
 	typst, err := g.deps.Typesetter.Typeset(ctx, TypstFormulas(library))
 	if err != nil {

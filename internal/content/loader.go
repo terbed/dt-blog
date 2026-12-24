@@ -33,14 +33,14 @@ func NewLoader(deps *LoaderDeps) *Loader {
 }
 
 func (l *Loader) Load() (Content, error) {
-	site, siteErr := load(l.files, "site.yaml", parseSite)
+	site, siteErr := l.Site()
 	resume, cvErr := load(l.files, "cv.yaml", parseCV)
 	bibliography, bibErr := load(l.files, "references.bib", parseBibliography)
 	about, aboutErr := load(l.files, "pages/about.md", func(file string, data []byte) (blog.Page, error) {
 		return parsePage(file, string(data))
 	})
-	writing, writingErr := l.posts("posts", blog.Writing)
-	projects, projectsErr := l.posts("projects", blog.Projects)
+	writing, writingErr := l.posts(blog.Writing)
+	projects, projectsErr := l.posts(blog.Projects)
 	if err := errors.Join(siteErr, cvErr, bibErr, aboutErr, writingErr, projectsErr); err != nil {
 		return Content{}, err
 	}
@@ -48,8 +48,10 @@ func (l *Loader) Load() (Content, error) {
 	return Content{Site: site, Library: library, CV: resume, Bibliography: bibliography}, nil
 }
 
-func (l *Loader) posts(folder string, section blog.Section) ([]blog.Post, error) {
-	files, err := fs.Glob(l.files, folder+"/*.md")
+func (l *Loader) Site() (blog.Site, error) { return load(l.files, "site.yaml", parseSite) }
+
+func (l *Loader) posts(section blog.Section) ([]blog.Post, error) {
+	files, err := fs.Glob(l.files, section.Folder()+"/*.md")
 	if err != nil {
 		return nil, err
 	}

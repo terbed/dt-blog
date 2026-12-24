@@ -2,7 +2,7 @@
 # A failing check or test stops the deploy, and the last good one stays live.
 
 [build]
-  command = "go vet ./... && go test ./... && go run ./cmd/site build"
+  command = "! gofmt -l cmd internal | grep . && go vet ./... && go test ./... && go run ./cmd/site build"
   publish = "dist"
 
 [build.environment]

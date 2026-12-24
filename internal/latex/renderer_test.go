@@ -99,3 +99,19 @@ func TestADoubleBarIsNotASingleOne(t *testing.T) {
 	assertContains(t, inline(t, `\|x\|`), `<mi>‖</mi><mi>x</mi><mi>‖</mi>`)
 	assertContains(t, display(t, "\\begin{matrix} a \\\\| b | \\end{matrix}").MathML, `<mi>|</mi><mi>b</mi><mi>|</mi>`)
 }
+
+func assertRefused(t *testing.T, source, want string) {
+	t.Helper()
+	if _, err := latex.NewRenderer().Inline(source); err == nil || err.Error() != want {
+		t.Errorf("got %v", err)
+	}
+}
+
+func TestUnbalancedMathsIsReportedOnOneLineWithoutMarkup(t *testing.T) {
+	t.Run("a brace", func(t *testing.T) {
+		assertRefused(t, `\frac{1`, `mismatched curly brace at position 1: frac{1`)
+	})
+	t.Run("an environment over several lines", func(t *testing.T) {
+		assertRefused(t, "\\begin{matrix}\na &\n b", `mismatched environment (matrix) at position 0: matrix a & b`)
+	})
+}

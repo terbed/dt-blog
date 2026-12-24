@@ -9,15 +9,21 @@ import (
 	"time"
 )
 
-const heartbeat = 15 * time.Second
+const (
+	heartbeat = 15 * time.Second
+	stopEvent = "event: stop"
+)
 
 type Identity struct {
-	Root string `json:"root"`
+	Root  string `json:"root"`
+	Build string `json:"build"`
+	PID   int    `json:"pid"`
+	Port  int    `json:"port"`
 }
 
 func (s *Server) identify(w http.ResponseWriter, _ *http.Request) {
 	w.Header().Set("Content-Type", "application/json")
-	_ = json.NewEncoder(w).Encode(Identity{Root: s.root})
+	_ = json.NewEncoder(w).Encode(s.identity)
 }
 
 func (s *Server) streamStates(w http.ResponseWriter, r *http.Request) {
@@ -36,7 +42,7 @@ func (s *Server) streamStates(w http.ResponseWriter, r *http.Request) {
 		defer s.mu.Unlock()
 		delete(s.browsers, states)
 	}()
-	stream(w, r, states)
+	stream(w, r, states, s.stopping)
 }
 
 func (s *Server) streamJumps(w http.ResponseWriter, r *http.Request) {
@@ -46,10 +52,10 @@ func (s *Server) streamJumps(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	defer disconnect()
-	stream(w, r, jumps)
+	stream(w, r, jumps, s.stopping)
 }
 
-func stream[T any](w http.ResponseWriter, r *http.Request, updates <-chan T) {
+func stream[T any](w http.ResponseWriter, r *http.Request, updates <-chan T, stopping <-chan struct{}) {
 	response := http.NewResponseController(w)
 	w.Header().Set("Content-Type", "text/event-stream")
 	alive := time.NewTicker(heartbeat)
@@ -61,6 +67,9 @@ func stream[T any](w http.ResponseWriter, r *http.Request, updates <-chan T) {
 		message := ": alive\n\n"
 		select {
 		case <-r.Context().Done():
+			return
+		case <-stopping:
+			_, _ = fmt.Fprint(w, stopEvent+"\n\n")
 			return
 		case update := <-updates:
 			data, err := json.Marshal(update)
@@ -117,6 +126,13 @@ func (s *Server) edit(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 		return fmt.Errorf("%s is not written in Markdown", clicked.Path)
+	})
+}
+
+func (s *Server) acceptStop(w http.ResponseWriter, r *http.Request) {
+	respond(w, r, func(struct{}) error {
+		s.Stop()
+		return nil
 	})
 }
 

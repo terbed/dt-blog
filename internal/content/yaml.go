@@ -8,6 +8,8 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
+	_ "time/tzdata"
 
 	"go.yaml.in/yaml/v3"
 
@@ -50,6 +52,15 @@ type dateValue struct{ blog.Date }
 func (d *dateValue) UnmarshalYAML(node *yaml.Node) (err error) {
 	if d.Date, err = blog.ParseDate(node.Value); err != nil {
 		return invalid(node, err)
+	}
+	return nil
+}
+
+type zoneValue struct{ *time.Location }
+
+func (z *zoneValue) UnmarshalYAML(node *yaml.Node) (err error) {
+	if z.Location, err = time.LoadLocation(node.Value); err != nil || node.Value == "" || node.Value == "Local" {
+		return invalid(node, fmt.Errorf("%q is not a time zone like Europe/Budapest", node.Value))
 	}
 	return nil
 }

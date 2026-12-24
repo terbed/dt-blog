@@ -10,6 +10,7 @@ import (
 	"strconv"
 	"time"
 
+	"terbe.dev/site/internal/control"
 	"terbe.dev/site/internal/lsp"
 	"terbe.dev/site/internal/preview"
 )
@@ -21,17 +22,18 @@ const (
 	reconnectAfter = time.Second
 )
 
-func (site) ServeEditor(ctx context.Context, port int) error {
-	root, err := checkout()
+func (site) ServeEditor(ctx context.Context) error {
+	identity, err := thisPreview()
 	if err != nil {
 		return err
 	}
-	launcher := newLauncher(addressOf(port), root, func() error { return startPreview(port) })
+	find := newControl(identity).Find
+	launcher := newLauncher(find, "-attended")
 	client := preview.NewClient(
 		&preview.ClientConfig{ID: strconv.Itoa(os.Getpid()), RetryAfter: reconnectAfter, Timeout: requestTimeout},
-		&preview.ClientDeps{HTTP: &http.Client{}, Locate: launcher.Locate},
+		&preview.ClientDeps{HTTP: &http.Client{}, Locate: launcher.Locate, Find: find},
 	)
-	server := lsp.NewServer(&lsp.ServerConfig{Root: root}, &lsp.ServerDeps{Input: os.Stdin, Output: os.Stdout, Preview: client})
+	server := lsp.NewServer(&lsp.ServerConfig{Root: identity.Root}, &lsp.ServerDeps{Input: os.Stdin, Output: os.Stdout, Preview: client})
 
 	ctx, stop := context.WithCancel(ctx)
 	following := make(chan error, 1)
@@ -41,15 +43,15 @@ func (site) ServeEditor(ctx context.Context, port int) error {
 	return errors.Join(err, <-following)
 }
 
-func newLauncher(address, root string, start func() error) *preview.Launcher {
-	return preview.NewLauncher(
-		&preview.LauncherConfig{Address: address, Root: root, Timeout: startupTimeout, Retry: startupRetry},
-		&preview.LauncherDeps{HTTP: &http.Client{Timeout: requestTimeout}, Start: start},
+func newLauncher(find func(ctx context.Context) (address string, err error), flags ...string) *control.Launcher {
+	return control.NewLauncher(
+		&control.LauncherConfig{Timeout: startupTimeout, Retry: startupRetry},
+		&control.LauncherDeps{Find: find, Start: func() error { return startPreview(flags...) }},
 	)
 }
 
 // startPreview puts the preview in its own session so that it outlives this editor and serves the next one.
-func startPreview(port int) error {
+func startPreview(flags ...string) error {
 	executable, err := os.Executable()
 	if err != nil {
 		return err
@@ -62,7 +64,7 @@ func startPreview(port int) error {
 		return err
 	}
 	defer log.Close()
-	command := exec.Command(executable, "dev", "-attended", "-open=false", "-port", strconv.Itoa(port))
+	command := exec.Command(executable, append([]string{"dev", "-open=false"}, flags...)...)
 	command.Stdout, command.Stderr = log, log
 	command.SysProcAttr = ownSession
 	if err := command.Start(); err != nil {

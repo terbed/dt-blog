@@ -41,11 +41,13 @@
   };
 
   const events = new EventSource("/__dev/events");
+  let interrupted = false;
+  events.onerror = () => { interrupted = true; };
   events.onmessage = ({ data }) => {
     const state = JSON.parse(data);
     report(state.error ? `${state.error}\n\nThis is the last page that worked.` : "");
     if (state.error) return;
-    const outdated = state.revision !== revision;
+    const outdated = interrupted || state.revision !== revision;
     if (state.show && (outdated || state.show.path !== location.pathname)) location.assign(`${state.show.path}?line=${state.show.line}`);
     else if (state.show) reveal(state.show.line);
     else if (outdated) location.reload();

@@ -32,6 +32,10 @@ func committedTypst() *typst.CacheFile {
 }
 
 func generate(ctx context.Context, cfg *generator.Config, contents fs.FS) (generator.Output, error) {
+	return generateAt(ctx, cfg, contents, time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC))
+}
+
+func generateAt(ctx context.Context, cfg *generator.Config, contents fs.FS, moment time.Time) (generator.Output, error) {
 	media, err := fs.Sub(contents, "media")
 	if err != nil {
 		return generator.Output{}, err
@@ -42,13 +46,13 @@ func generate(ctx context.Context, cfg *generator.Config, contents fs.FS) (gener
 		Math: latex.NewRenderer(), Code: highlight.NewHighlighter(), CVDocument: blankPDF{},
 		Typesetter: typst.NewTypesetter(&typst.TypesetterConfig{}, &typst.TypesetterDeps{Cache: committedTypst()}),
 		CVText:     cvtext.NewWriter(&cvtext.WriterConfig{Columns: 78}),
-		Now:        func() time.Time { return time.Date(2026, 6, 1, 12, 0, 0, 0, time.UTC) },
+		Now:        func() time.Time { return moment },
 	}).Generate(ctx)
 }
 
 func small() fstest.MapFS {
 	return fstest.MapFS{
-		"site.yaml":              {Data: []byte("title: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\nbase_url: https://terbe.dev\nlicence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")},
+		"site.yaml":              {Data: []byte("title: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev\nlicence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")},
 		"cv.yaml":                {Data: []byte("name: D\nheadline: H\nemail: d@e.f\n")},
 		"references.bib":         {Data: []byte("")},
 		"media/unfinished.txt":   {Data: []byte("")},
@@ -96,6 +100,26 @@ func TestThePublicSiteHasNoTraceOfWhatIsNotPublished(t *testing.T) {
 	if strings.Contains(published, "data-line") || strings.Contains(published, "__dev") {
 		t.Error("preview markup leaked")
 	}
+}
+
+func assertTomorrow(t *testing.T, moment time.Time, published bool) {
+	t.Helper()
+	output, err := generateAt(t.Context(), &generator.Config{}, small(), moment)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, found := output.Files["/writing/tomorrow/index.html"]; found != published {
+		t.Errorf("published is %t at %s", found, moment)
+	}
+}
+
+func TestAPostAppearsWhenItsDayBeginsInTheSitesTimezone(t *testing.T) {
+	t.Run("while the machine is still on the day before", func(t *testing.T) {
+		assertTomorrow(t, time.Date(2026, 6, 1, 22, 0, 0, 0, time.UTC), true)
+	})
+	t.Run("and not before, though the machine is already on the day", func(t *testing.T) {
+		assertTomorrow(t, time.Date(2026, 6, 2, 11, 59, 0, 0, time.FixedZone("UTC+14", 14*60*60)), false)
+	})
 }
 
 func TestThePreviewShowsDraftsAndHidesFromSearchEngines(t *testing.T) {

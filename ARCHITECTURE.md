@@ -40,12 +40,21 @@ cmd/site ── wires ──▶ generator ──▶ content ▸ markdown ▸ pag
 | `palette` | The CV's PDF, posts, projects and tags in the command palette | `blog`, `cv` |
 | `generator` | Runs the above and returns the site as a map of files | `assets`, `blog`, `citation`, `content`, `cv`, `feed`, `hosting`, `links`, `markdown`, `media`, `pages`, `palette`, `search`, `timeline`; interfaces for content, maths, Typst, code, CV, clock |
 | `output` | Writes `dist/` beside the old one and puts it in its place when complete, creates new files | the disk |
-| `scaffold` | `just new` | `blog`; an output interface, a clock |
+| `scaffold` | Creates drafts | `blog`; an output interface, a clock |
+| `writing` | `just write`: which post is meant, then preview, browser and editor | `blog`; interfaces for drafts, preview, browser, editor |
+| `publishing` | `just publish`: rewrites a draft, has it checked, puts it back if that fails | `blog`, `content`; interfaces for the files, clock, Typst refresh, check |
+| `gate` | Runs `just check` and picks out what went wrong | the `just` command |
 | `preview` | Watcher, server, live reload, editor registry and client | `blog`, `generator.Output`; a generator interface |
+| `control` | Which preview runs where: claims a port, replaces an outdated preview, stops one, names what holds a port | `preview.Identity`; interfaces for the state file and the system's processes |
+| `processes` | Names the program on a port | `control.Process`; the `lsof` and `ps` commands |
 | `lsp` | The language server | `preview` types; a preview interface |
 
 `templates/`, `assets/` and `content/` are read from disk, so the preview picks
 up changes to all three.
+
+A folder has one preview. `.preview/port` records its port, and is believed only
+if the preview there answers with this folder. It also answers with a hash of its
+own program, so `just dev` knows when the code has changed.
 
 An interrupt or `kill` cancels the context that every command receives: a build
 stops with `dist/` as it was, and a running Typst is stopped too.
@@ -112,7 +121,9 @@ the navigation.
 | `go.yaml.in/yaml/v3` | Front matter, with line numbers |
 | `codeberg.org/go-pdf/fpdf` | The maintained successor of gofpdf: embeds TrueType fonts, links and metadata, pure Go. It brings barcode and PDF-import modules into `go.sum` that are never compiled in. |
 
-Tests use the standard library only.
+Tests use the standard library only. The program also embeds Go's `time/tzdata`
+(0.4 MB), so that `timezone` in `content/site.yaml` works on a host without a time
+zone database.
 
 | Maintainer's tool | Why |
 |---|---|
@@ -144,5 +155,6 @@ Delete `internal/typst`, `cmd/site/typst.go`, `typst-math.json`, the `typst`
 recipe and the Typst posts, then follow the compiler: `newTypesetter`,
 `RefreshTypst` and `printTypstNotice` in `cmd/site`; `Typesetter`,
 `TypstFormulas` and the `typst` arguments in `internal/generator`; `Typst` in
-`internal/markdown/renderer.go`, and `formulas.go` beside it; `Notation` in
+`internal/markdown/renderer.go`, and `formulas.go` beside it; `TypstCache` and
+`RefreshTypst` in `internal/publishing`; `Notation` in
 `internal/blog` and `internal/content`.

@@ -72,9 +72,21 @@ func treebloodDialect(source string) string {
 	return doubleBars.Replace(colourPattern.ReplaceAllString(source, `\textcolor$1`))
 }
 
+// Treeblood appends the source in <pre> tags, with a line below it that points at the mistake.
+var excerptPattern = regexp.MustCompile(`(?s)<pre>(.*)\n[^\n]*\n</pre>`)
+
+func plain(err error) error {
+	message := err.Error()
+	excerpt := excerptPattern.FindStringSubmatchIndex(message)
+	if excerpt == nil {
+		return err
+	}
+	return errors.New(message[:excerpt[0]] + ": " + strings.Join(strings.Fields(message[excerpt[2]:excerpt[3]]), " "))
+}
+
 func refine(markup string, err error) (*mathml.Node, error) {
 	if err != nil {
-		return nil, err
+		return nil, plain(err)
 	}
 	root, err := mathml.Parse(annotationPattern.ReplaceAllString(markup, ""))
 	if err != nil {

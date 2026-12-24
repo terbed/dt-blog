@@ -42,7 +42,7 @@ func start(t *testing.T) *fixture {
 		},
 		PageOf: map[string]string{"content/posts/a.md": "/writing/a/"},
 	}}}
-	fixture.server = preview.NewServer(&preview.ServerConfig{Root: "/repo", MostBrowsers: 2}, &preview.ServerDeps{
+	fixture.server = preview.NewServer(&preview.ServerConfig{Identity: preview.Identity{Root: "/repo"}, MostBrowsers: 2}, &preview.ServerDeps{
 		Generator: fixture.press, Editors: preview.NewEditors(&preview.EditorsConfig{Patience: time.Hour, Most: 2}),
 		OpenBrowser: func(url string) error {
 			fixture.opened = append(fixture.opened, url)
@@ -89,6 +89,22 @@ func (f *fixture) getAs(t *testing.T, path, header, value string) (status int) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	request.Header.Set(header, value)
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer response.Body.Close()
+	return response.StatusCode
+}
+
+func (f *fixture) postAs(t *testing.T, path, header, value string) (status int) {
+	t.Helper()
+	request, err := http.NewRequest(http.MethodPost, f.address+path, strings.NewReader("{}"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	request.Header.Set("Content-Type", "application/json")
 	request.Header.Set(header, value)
 	response, err := http.DefaultClient.Do(request)
 	if err != nil {

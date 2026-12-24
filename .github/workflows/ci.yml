@@ -18,6 +18,4 @@ jobs:
           go-version-file: go.mod
       - name: Install just
         run: sudo apt-get update && sudo apt-get install --yes just
-      - run: just lint
-      - run: just test
-      - run: just build
+      - run: just check

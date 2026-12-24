@@ -1,5 +1,7 @@
 package blog
 
+import "time"
+
 type Site struct {
 	Title       string
 	Tagline     string
@@ -8,6 +10,7 @@ type Site struct {
 	Author      string
 	BaseURL     string
 	Language    string
+	Zone        *time.Location
 	Licence     Licence
 	Social      Social
 	Giscus      Giscus
@@ -15,6 +18,8 @@ type Site struct {
 	FeedTitle   string
 	FormerCVs   []string
 }
+
+func (s Site) Today(now time.Time) Date { return DateOf(now.In(s.Zone)) }
 
 func (s Site) URL(path string) string { return s.BaseURL + path }
 

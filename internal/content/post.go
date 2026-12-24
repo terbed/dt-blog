@@ -43,7 +43,7 @@ func parsePost(file string, section blog.Section, text string) (blog.Post, error
 	if !slugPattern.MatchString(slug) {
 		return blog.Post{}, fmt.Errorf("%s:1: the file name must be lower-kebab-case", file)
 	}
-	if !header.Draft && strings.HasPrefix(string(header.Summary), "TODO") {
+	if !header.Draft && strings.HasPrefix(string(header.Summary), blog.SummaryPlaceholder) {
 		return blog.Post{}, fmt.Errorf("%s:1: write the summary before publishing", file)
 	}
 	post := blog.Post{

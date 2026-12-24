@@ -14,21 +14,32 @@ recipes need a Unix shell. Optional: Helix for the [editor link](#editor-link),
 ## Writing a post
 
 ```sh
-just dev                          # preview at http://127.0.0.1:8803
-hx $(just new "Post title")       # creates a draft and opens it
+just write "Post title"     # draft, preview, browser and editor in one go
+just write post-title       # later: back to the same post
+just publish post-title     # when the summary is written: dates it and checks everything
+just down                   # stops the preview
 ```
+
+Plain `just` lists every recipe, in the order of this loop.
+
+`just publish` ends with the files to commit; pushing them to `main` deploys.
 
 Save, and the browser goes to the page and to the block you changed, within
 about half a second. A mistake shows as `file:line: what is wrong` over the last
 page that worked. Drafts carry Helix's own mark for unsaved work, `[+]`.
 
-To publish: write the `summary`, remove `draft: true`, then `just build`. A post
-with a future `date` stays out of `dist/` until a build on or after that day.
+If `just publish` finds a mistake, it names it and puts the file back as it was. To
+schedule a post, remove `draft: true` and set a future `date` by hand instead: it
+stays out of `dist/` until a build on or after that day.
 
 | Recipe | |
 |---|---|
-| `just dev` | Preview with drafts and live reload. `-port 8804`, `-open=false`. Restart it after changing Go code. |
-| `just new "Title"` | New draft in `content/posts/`; `just new "Title" project` for a project. Never overwrites. |
+| `just write "Title"` | Starts a draft, or opens the one that has this title, with the preview running and the page in the browser; then becomes `$VISUAL`, or else `$EDITOR`. `just write "Title" project` for a project. An existing slug, or the path of its file, opens that post or project; anything else is a title. The preview stays until `just down`. |
+| `just dev` | Preview with drafts and live reload. Run it again whenever you like: it reports the running preview, or replaces it when the Go code has changed. If port 8803 is taken it uses the next free one. `-open=false`; `-port 8804` for exactly that port. |
+| `just down` | Stops this folder's preview, on any port and also when Helix started it. `-port 8804` stops the one there, whichever folder it shows. |
+| `just publish <slug>` | Removes `draft: true`, sets `date` to today, refreshes the formulas of a [Typst post](#typst-maths-optional) and runs `just check`. Never runs git. |
+| `just check` | `just lint`, `just test` and `just build`: what GitHub runs, and the same checks as Netlify's. |
+| `just new "Title"` | Only creates the draft and prints its path, for scripts: `hx $(just new "Title")`. Never overwrites. |
 | `just build` | Public site into `dist/`. |
 | `just cv` | Regenerates the CV PDF. `just build` renders it afresh, compares, and refuses a stale one; only the compression may differ, since that varies between Go releases. |
 | `just typst` | Regenerates `typst-math.json`, the formulas of [Typst posts](#typst-maths-optional). |
@@ -47,7 +58,8 @@ enable = true
 timeout = 500
 ```
 
-Run `just dev` in a terminal split, or let the editor start it:
+`just write` starts the preview. For posts opened any other way, run `just dev` in a
+terminal split, or let the editor start it:
 
 ### Editor link
 
@@ -67,8 +79,9 @@ language-servers = ["marksman", "site-preview"]
 
 Start `hx` from the repository. Then:
 
-- opening a Markdown file starts the preview if none is running, and shows the
-  file's page; such a preview stops ten seconds after the last editor closes;
+- opening a Markdown file finds this folder's preview, whatever its port, or starts
+  one, and shows the file's page; such a preview stops ten seconds after the last editor closes,
+  or with `just down`, and then open editors wait for the next `just dev`;
 - saving scrolls the browser to the first line that changed;
 - `space a`, **Show in browser**, shows the block under the cursor;
 - Alt-click on a block in the page puts the editor's cursor on its line.
@@ -134,7 +147,8 @@ on top, whatever their order in the file.
 
 1. Write with `math: typst` in the front matter; the dollar signs stay.
 2. Preview with `just dev`, which needs the `typst` command for new formulas.
-3. Run `just typst` before committing, and commit `typst-math.json` with the post.
+3. Commit `typst-math.json` with the post. `just publish` refreshes it; for a draft or
+   a later correction, run `just typst` first.
 
 ```
 $$
@@ -221,7 +235,7 @@ which holds their selected and printed forms too.
 | a mark for maths | the class in `assets/math.css`; its colour name in `internal/mathml/refine.go`; its [Typst](#typst-maths-optional) helper |
 | a navigation link | one line in `navigation`, `internal/pages/composer.go` |
 
-Restart `just dev` after changing Go code, and run `just test` and `just lint`.
+Run `just dev` again after changing Go code, and run `just check`.
 
 ## Deploying
 
@@ -230,15 +244,19 @@ Publish `dist/`; it needs no server configuration beyond the `_redirects` and
 
 - **Netlify** publishes every push to `main`. `netlify.toml` holds the settings:
   it vets, tests and builds, and a failure leaves the last good deploy live.
-  Netlify has no `just`, so the command there calls `go` directly.
-- **GitHub Actions** (`.github/workflows/ci.yml`) runs `just lint`, `just test`
-  and `just build` on Linux for every push and pull request.
+  The command there runs
+  the same checks as `just check`, spelled differently because Netlify has no `just`.
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs `just check` on Linux for
+  every push and pull request.
 - Any other static host works the same way: build command
   `go run ./cmd/site build`, output directory `dist`, Go 1.25 or newer.
 - `_headers` has seven rules however many posts there are (Cloudflare reads at
   most 100). Two let giscus.app load the comments theme and the fonts. Three serve `/cv.txt`, `/writing/*.md` and
   `/projects/*.md` as UTF-8 text.
-- Scheduled posts appear when a build runs, so schedule a daily one.
+- Scheduled posts appear when a build runs, so schedule a daily one. "Today" is the
+  day in the `timezone` of `content/site.yaml`, whatever the clock of the host is set
+  to. The program carries its own copy of the time zones for hosts without one, which
+  adds 0.4 MB to it and nothing to the site.
 
 `former_cvs` in `content/site.yaml` lists addresses the CV used to have. If
 `cv.yaml` still links to one, the web page leaves it out, and the PDF and

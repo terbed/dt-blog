@@ -15,18 +15,23 @@ func (f folder) Create(name string, data []byte) error {
 	return nil
 }
 
+func budapest() (blog.Site, error) {
+	zone, err := time.LoadLocation("Europe/Budapest")
+	return blog.Site{Zone: zone}, err
+}
+
 func draft(t *testing.T, section blog.Section, title string) (file, text string) {
 	t.Helper()
 	files := folder{}
-	now := func() time.Time { return time.Date(2026, 12, 24, 9, 0, 0, 0, time.UTC) }
-	file, err := scaffold.New(&scaffold.Deps{Output: files, Now: now}).Draft(section, title)
+	now := func() time.Time { return time.Date(2026, 12, 23, 23, 30, 0, 0, time.UTC) }
+	file, err := scaffold.New(&scaffold.Deps{Output: files, Site: budapest, Now: now}).Draft(section, title)
 	if err != nil {
 		t.Fatal(err)
 	}
 	return file, files[file]
 }
 
-func TestANewPostStartsAsADraftDatedToday(t *testing.T) {
+func TestANewPostStartsAsADraftDatedTodayInTheSitesTimezone(t *testing.T) {
 	file, text := draft(t, blog.Writing, `Why "dt" is small`)
 	if file != "content/posts/why-dt-is-small.md" {
 		t.Errorf("got %s", file)
@@ -66,7 +71,7 @@ func TestSlugs(t *testing.T) {
 }
 
 func TestATitleWithoutLettersIsRefused(t *testing.T) {
-	if _, err := scaffold.New(&scaffold.Deps{Output: folder{}, Now: time.Now}).Draft(blog.Writing, "…"); err == nil {
+	if _, err := scaffold.New(&scaffold.Deps{Output: folder{}, Site: budapest, Now: time.Now}).Draft(blog.Writing, "…"); err == nil {
 		t.Error("accepted")
 	}
 }

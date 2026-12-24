@@ -2,32 +2,59 @@ set positional-arguments
 
 export CGO_ENABLED := "0"
 
-# List the recipes.
+[private]
 default:
-    @just --list
+    @just --list --unsorted
 
-# Preview everything, drafts included, reloading and following the file you save.
+# Start a post, or reopen one by its slug, with preview, browser and editor: just write "Post title"
+[no-exit-message]
+write title kind="post": _compile
+    @exec .preview/site write -kind "$2" -- "$1"
+
+# Preview drafts with live reload; safe to repeat
 [no-exit-message]
 dev *args: _compile
     @exec .preview/site dev "$@"
 
-# Start a draft and print its path: hx $(just new "Post title"), or: just new "Title" project
+# Stop this folder's preview, whatever started it
+[no-exit-message]
+down *args: _compile
+    @exec .preview/site down "$@"
+
+# Date a draft today, check everything and name the files to commit: just publish post-title
+[no-exit-message]
+publish slug: _compile
+    @exec .preview/site publish -- "$1"
+
+# Run lint, test and build, the gate that every deploy passes
+check: lint test build
+
+# Only create a draft and print its path, for scripts: hx $(just new "Post title")
 new title kind="post":
     @go run ./cmd/site new -kind "$2" -- "$1"
 
-# Write the public site to dist/, without drafts and future posts.
+# Write the public site to dist/, without drafts and future posts
 build:
     @go run ./cmd/site build
 
-# Regenerate the CV PDF from content/cv.yaml.
-cv:
-    @go run ./cmd/site cv
+# Run every test
+test:
+    @go test ./...
 
-# Regenerate typst-math.json from every Typst formula in content/.
+# Check formatting and vet the code
+lint:
+    @test -z "$(gofmt -l cmd internal)" || { gofmt -l cmd internal; exit 1; }
+    @go vet ./...
+
+# Regenerate typst-math.json from the Typst formulas in content/
 typst:
     @go run ./cmd/site typst
 
-# Cut the maths font to the characters that assets/math.css lists. Needs uv.
+# Regenerate the CV PDF from content/cv.yaml
+cv:
+    @go run ./cmd/site cv
+
+# Cut the maths font to the characters in assets/math.css; needs uv
 mathfont:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -38,18 +65,9 @@ mathfont:
         --flavor=woff2 --output-file=assets/fonts/maths-common.woff2
     { printf '%s' "$characters"; cat assets/fonts/IBMPlexMath-Regular.woff2; } | shasum -a 256 | cut -c1-64 > assets/fonts/.maths-common.inputs
 
-# Run every test.
-test:
-    @go test ./...
-
-# Check formatting and vet the code.
-lint:
-    @test -z "$(gofmt -l cmd internal)" || { gofmt -l cmd internal; exit 1; }
-    @go vet ./...
-
-# The language server that links Helix to the preview; the editor starts it.
+# Link Helix to the preview; the editor starts this itself
 lsp: _compile
     @exec .preview/site lsp
 
 _compile:
-    @go build -o .preview/site ./cmd/site
+    @go build -buildvcs=false -o .preview/site ./cmd/site

@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	_ "embed"
+	"errors"
 	"fmt"
 	"html"
 	"log/slog"
@@ -13,6 +14,7 @@ import (
 	"path"
 	"strings"
 	"sync"
+	"time"
 
 	"terbe.dev/site/internal/blog"
 	"terbe.dev/site/internal/generator"
@@ -21,12 +23,17 @@ import (
 //go:embed live.js
 var liveScript []byte
 
+const (
+	headerTimeout    = 5 * time.Second
+	shutdownPatience = time.Second
+)
+
 type Generator interface {
 	Generate(ctx context.Context) (generator.Output, error)
 }
 
 type ServerConfig struct {
-	Root         string
+	Identity     Identity
 	MostBrowsers int
 }
 
@@ -38,7 +45,7 @@ type ServerDeps struct {
 }
 
 type Server struct {
-	root        string
+	identity    Identity
 	most        int
 	generator   Generator
 	editors     *Editors
@@ -49,6 +56,8 @@ type Server struct {
 	output      generator.Output
 	state       State
 	browsers    map[chan State]bool
+	stopping    chan struct{}
+	stop        func()
 }
 
 type State struct {
@@ -64,17 +73,43 @@ type Target struct {
 
 func NewServer(cfg *ServerConfig, deps *ServerDeps) *Server {
 	server := &Server{
-		root: cfg.Root, most: cfg.MostBrowsers, generator: deps.Generator, editors: deps.Editors, openBrowser: deps.OpenBrowser, log: deps.Log,
-		browsers: map[chan State]bool{}, routes: http.NewServeMux(),
+		identity: cfg.Identity, most: cfg.MostBrowsers, generator: deps.Generator, editors: deps.Editors, openBrowser: deps.OpenBrowser, log: deps.Log,
+		browsers: map[chan State]bool{}, routes: http.NewServeMux(), stopping: make(chan struct{}),
 	}
+	server.stop = sync.OnceFunc(func() { close(server.stopping) })
 	server.routes.HandleFunc("GET /__dev/live.js", server.serveScript)
 	server.routes.HandleFunc("GET /__dev/events", server.streamStates)
 	server.routes.HandleFunc("GET /__dev/identity", server.identify)
 	server.routes.HandleFunc("GET /__dev/editor", server.streamJumps)
 	server.routes.HandleFunc("POST /__dev/show", server.show)
 	server.routes.HandleFunc("POST /__dev/edit", server.edit)
+	server.routes.HandleFunc("POST /__dev/stop", server.acceptStop)
 	server.routes.HandleFunc("GET /", server.servePage)
 	return server
+}
+
+func (s *Server) Stop() { s.stop() }
+
+// Serve ends open streams before it closes connections, so that editors learn the preview was stopped and do not start another.
+func (s *Server) Serve(ctx context.Context, listener net.Listener) error {
+	web := &http.Server{Handler: s, ReadHeaderTimeout: headerTimeout}
+	served := make(chan error, 1)
+	go func() { served <- web.Serve(listener) }()
+	select {
+	case err := <-served:
+		return err
+	case <-ctx.Done():
+	case <-s.stopping:
+	}
+	s.Stop()
+	patience, cancel := context.WithTimeout(context.WithoutCancel(ctx), shutdownPatience)
+	defer cancel()
+	err := web.Shutdown(patience)
+	if errors.Is(err, context.DeadlineExceeded) {
+		err = web.Close()
+	}
+	<-served
+	return err
 }
 
 func (s *Server) Rebuild(ctx context.Context, changes []Change) {

@@ -34,7 +34,7 @@ const (
 func main() {
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
 	context.AfterFunc(ctx, stop)
-	os.Exit(cli.NewCLI(&cli.Config{DefaultPort: 8803}, &cli.Deps{Commands: site{}, Errors: os.Stderr}).Run(ctx, os.Args[1:]))
+	os.Exit(cli.NewCLI(&cli.Deps{Commands: site{}, Output: os.Stdout, Errors: os.Stderr}).Run(ctx, os.Args[1:]))
 }
 
 type site struct{}
@@ -60,13 +60,16 @@ func (site) RefreshCV(ctx context.Context) error {
 }
 
 func (site) New(section blog.Section, title string) error {
-	drafts := scaffold.New(&scaffold.Deps{Output: output.NewDirectory(&output.DirectoryConfig{Path: "."}), Now: time.Now})
-	file, err := drafts.Draft(section, title)
+	file, err := newScaffold().Draft(section, title)
 	if err != nil {
 		return err
 	}
 	fmt.Println(file)
 	return nil
+}
+
+func newScaffold() *scaffold.Scaffold {
+	return scaffold.New(&scaffold.Deps{Output: output.NewDirectory(&output.DirectoryConfig{Path: "."}), Site: newLoader().Site, Now: time.Now})
 }
 
 func newLoader() *content.Loader {

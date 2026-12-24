@@ -22,7 +22,19 @@ func (s Section) Name() string {
 	panic(fmt.Sprintf("unknown section %d", int(s)))
 }
 
+func (s Section) Folder() string {
+	switch s {
+	case Writing:
+		return "posts"
+	case Projects:
+		return "projects"
+	}
+	panic(fmt.Sprintf("unknown section %d", int(s)))
+}
+
 func (s Section) Path() string { return "/" + s.Name() + "/" }
+
+const SummaryPlaceholder = "TODO"
 
 type OutlineRule int
 

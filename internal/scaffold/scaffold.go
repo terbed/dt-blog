@@ -17,30 +17,42 @@ type Output interface {
 
 type Deps struct {
 	Output Output
+	Site   func() (blog.Site, error)
 	Now    func() time.Time
 }
 
 type Scaffold struct {
 	output Output
+	site   func() (blog.Site, error)
 	now    func() time.Time
 }
 
 func New(deps *Deps) *Scaffold {
-	return &Scaffold{output: deps.Output, now: deps.Now}
+	return &Scaffold{output: deps.Output, site: deps.Site, now: deps.Now}
 }
 
-func (s *Scaffold) Draft(section blog.Section, title string) (file string, err error) {
+func (s *Scaffold) File(section blog.Section, title string) (file string, err error) {
 	slug := Slug(title)
 	if slug == "" {
 		return "", errors.New("the title needs at least one letter or digit")
 	}
-	folder, extra := "posts", ""
-	if section == blog.Projects {
-		folder, extra = "projects", "project:\n  status: active\n  # period: \"2026–\"\n  # role: Author\n  # repo: https://github.com/terbed/\n  # stack: [Go]\n"
+	return fmt.Sprintf("content/%s/%s.md", section.Folder(), slug), nil
+}
+
+func (s *Scaffold) Draft(section blog.Section, title string) (file string, err error) {
+	if file, err = s.File(section, title); err != nil {
+		return "", err
 	}
-	file = fmt.Sprintf("content/%s/%s.md", folder, slug)
-	text := fmt.Sprintf("---\ntitle: %s\ndate: %s\ntags: []\nsummary: TODO one or two sentences for lists, the feed and search engines.\ndraft: true\n%s---\n\n",
-		strconv.Quote(title), blog.DateOf(s.now()), extra)
+	site, err := s.site()
+	if err != nil {
+		return "", err
+	}
+	extra := ""
+	if section == blog.Projects {
+		extra = "project:\n  status: active\n  # period: \"2026–\"\n  # role: Author\n  # repo: https://github.com/terbed/\n  # stack: [Go]\n"
+	}
+	text := fmt.Sprintf("---\ntitle: %s\ndate: %s\ntags: []\nsummary: %s one or two sentences for lists, the feed and search engines.\ndraft: true\n%s---\n\n",
+		strconv.Quote(title), site.Today(s.now()), blog.SummaryPlaceholder, extra)
 	return file, s.output.Create(file, []byte(text))
 }
 

@@ -15,6 +15,7 @@ type siteFields struct {
 	Author      string     `yaml:"author"`
 	BaseURL     string     `yaml:"base_url"`
 	Language    string     `yaml:"language"`
+	Timezone    zoneValue  `yaml:"timezone"`
 	Licence     struct {
 		Name string `yaml:"name"`
 		URL  string `yaml:"url"`
@@ -48,8 +49,8 @@ func parseSite(file string, data []byte) (blog.Site, error) {
 		return blog.Site{}, err
 	}
 	switch {
-	case fields.Title == "" || fields.Author == "" || fields.Manual == "" || fields.Description == "" || fields.Language == "" || fields.Feed.Title == "":
-		return blog.Site{}, fmt.Errorf("%s:1: title, author, manual, description, language and feed.title are required", file)
+	case fields.Title == "" || fields.Author == "" || fields.Manual == "" || fields.Description == "" || fields.Language == "" || fields.Timezone.Location == nil || fields.Feed.Title == "":
+		return blog.Site{}, fmt.Errorf("%s:1: title, author, manual, description, language, timezone and feed.title are required", file)
 	case !strings.HasPrefix(fields.BaseURL, "https://") || strings.HasSuffix(fields.BaseURL, "/"):
 		return blog.Site{}, fmt.Errorf("%s:1: base_url must start with https:// and not end with /", file)
 	case fields.Licence.Name == "" || !strings.HasPrefix(fields.Licence.URL, "https://"):
@@ -63,7 +64,7 @@ func parseSite(file string, data []byte) (blog.Site, error) {
 	}
 	return blog.Site{
 		Title: fields.Title, Tagline: string(fields.Tagline), Manual: string(fields.Manual), Description: string(fields.Description), Author: fields.Author,
-		BaseURL: fields.BaseURL, Language: fields.Language, FeedTitle: fields.Feed.Title, FormerCVs: fields.FormerCVs,
+		BaseURL: fields.BaseURL, Language: fields.Language, Zone: fields.Timezone.Location, FeedTitle: fields.Feed.Title, FormerCVs: fields.FormerCVs,
 		Licence:    blog.Licence(fields.Licence),
 		Social:     blog.Social(fields.Social),
 		Giscus:     blog.Giscus{Repository: fields.Giscus.Repo, RepositoryID: fields.Giscus.RepoID, Category: fields.Giscus.Category, CategoryID: fields.Giscus.CategoryID},

@@ -11,6 +11,9 @@ author: Dániel Terbe
 base_url: https://terbe.dev
 language: en-US
 
+# A post dated today is out from midnight here, wherever the site is built.
+timezone: Europe/Budapest
+
 # Licence of the posts and projects, shown on each and in the feed. The terms and
 # what they leave out are in content/LICENSE.md.
 licence:
