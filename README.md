@@ -228,8 +228,13 @@ Restart `just dev` after changing Go code, and run `just test` and `just lint`.
 Publish `dist/`; it needs no server configuration beyond the `_redirects` and
 `_headers` it contains.
 
-- **Netlify** and **Cloudflare Pages**: build command `go run ./cmd/site build`,
-  output directory `dist`, `GO_VERSION` 1.25 or newer. Neither needs `just`.
+- **Netlify** publishes every push to `main`. `netlify.toml` holds the settings:
+  it vets, tests and builds, and a failure leaves the last good deploy live.
+  Netlify has no `just`, so the command there calls `go` directly.
+- **GitHub Actions** (`.github/workflows/ci.yml`) runs `just lint`, `just test`
+  and `just build` on Linux for every push and pull request.
+- Any other static host works the same way: build command
+  `go run ./cmd/site build`, output directory `dist`, Go 1.25 or newer.
 - `_headers` has seven rules however many posts there are (Cloudflare reads at
   most 100). Two let giscus.app load the comments theme and the fonts. Three serve `/cv.txt`, `/writing/*.md` and
   `/projects/*.md` as UTF-8 text.

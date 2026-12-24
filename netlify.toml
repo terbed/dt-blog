@@ -1,0 +1,10 @@
+# Netlify builds and publishes the site on every push to main.
+# A failing check or test stops the deploy, and the last good one stays live.
+
+[build]
+  command = "go vet ./... && go test ./... && go run ./cmd/site build"
+  publish = "dist"
+
+[build.environment]
+  GO_VERSION = "1.27.5"
+  CGO_ENABLED = "0"
