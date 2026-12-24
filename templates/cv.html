@@ -1,0 +1,72 @@
+{{define "span"}}{{if .URL}}<a href="{{.URL}}">{{.Text}}</a>{{else if .Strong}}<strong>{{.Text}}</strong>{{else}}{{.Text}}{{end}}{{end}}
+
+{{define "work"}}
+<h3>{{.Title}}</h3>
+<p>{{.Byline}}</p>
+<p>{{.Venue}}</p>
+{{end}}
+
+{{define "timeline"}}
+<ol class="timeline">
+{{- range .}}
+<li>
+<h3>{{.Title}}</h3>
+<p>{{if .URL}}<a href="{{.URL}}">{{.Organization}}</a>{{else}}{{.Organization}}{{end}}{{with .Unit}}, {{.}}{{end}}</p>
+<p class="when"><span>{{.Period}}</span>{{with .Location}}<i>, </i><span>{{.}}</span>{{end}}</p>
+<div>
+{{- range .Details}}
+<p>{{with .Label}}<span class="label">{{.}}:</span> {{end}}{{range .Text}}{{template "span" .}}{{end}}</p>
+{{- end}}
+</div>
+</li>
+{{- end}}
+</ol>
+{{end}}
+
+{{define "main"}}
+{{- with .Body}}
+<article class="cv">
+<header>
+<h1 class="title">{{.Name}}</h1>
+<p>{{.Headline}}</p>
+<dl class="meta">
+<div><dt>email</dt><dd><a href="mailto:{{.Email}}">{{.Email}}</a></dd></div>
+<div><dt>links</dt><dd>{{range $index, $link := .Links}}{{if $index}}<br>{{end}}<a href="{{$link.URL}}">{{$link.Label}}</a>{{end}}</dd></div>
+<div><dt>also as</dt><dd><a href="{{.PDF}}">pdf</a>, for people; <a href="{{.Text}}">txt</a>, for curl</dd></div>
+</dl>
+</header>
+<section aria-labelledby="experience">
+<h2 id="experience"><span class="dim">git log --</span> experience</h2>
+{{template "timeline" .Experience}}
+</section>
+<section aria-labelledby="education">
+<h2 id="education"><span class="dim">git log --</span> education</h2>
+{{template "timeline" .Education}}
+</section>
+<section aria-labelledby="skills">
+<h2 id="skills">Skills</h2>
+<dl class="meta skills">
+{{- range .Skills}}
+<div><dt>{{.Name}}</dt><dd>{{join .Items ", "}}</dd></div>
+{{- end}}
+</dl>
+</section>
+<section aria-labelledby="publications">
+<h2 id="publications">Publications</h2>
+<ol class="works">
+{{- range .Publications}}
+<li><time datetime="{{.Date}}">{{.Date}}</time><div>{{template "work" .}}<p><a href="{{.Link.URL}}">{{.Link.Label}}</a></p></div></li>
+{{- end}}
+</ol>
+</section>
+<section aria-labelledby="conferences">
+<h2 id="conferences">Conferences</h2>
+<ol class="works">
+{{- range .Talks}}
+<li><time datetime="{{.Date}}">{{.Date}}</time><div>{{template "work" .}}<p><a href="{{.Source.URL}}">{{.Source.Label}}</a></p></div></li>
+{{- end}}
+</ol>
+</section>
+</article>
+{{- end}}
+{{end}}

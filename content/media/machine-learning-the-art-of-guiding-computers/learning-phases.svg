@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" class="diagram" role="img" aria-labelledby="learning-phases-title">
+  <title id="learning-phases-title">Training extracts patterns from example pairs; prediction applies them to new data</title>
+  <defs>
+    <marker id="learning-phases-arrow" class="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <rect class="group" x="6" y="6" width="748" height="274" rx="4" fill="currentColor" fill-opacity="0.02" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+  <text class="label group-label" text-anchor="start" font-size="13" fill="currentColor" font-weight="600"><tspan x="22" y="32.5">Phase 1: Training</tspan></text>
+  <rect class="group" x="6" y="326" width="748" height="138" rx="4" fill="currentColor" fill-opacity="0.02" stroke="currentColor" stroke-opacity="0.35" stroke-width="1"/>
+  <text class="label group-label" text-anchor="start" font-size="13" fill="currentColor" font-weight="600"><tspan x="22" y="352.6">Phase 2: Prediction</tspan></text>
+  <rect class="node" x="28" y="50" width="96" height="34" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="76" y="71.9">Pair 1</tspan></text>
+  <path class="edge" d="M124 67 H150" fill="none" stroke="currentColor" stroke-width="1.25"/>
+  <rect class="node" x="28" y="94" width="96" height="34" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="76" y="115.9">Pair 2</tspan></text>
+  <path class="edge" d="M124 111 H150" fill="none" stroke="currentColor" stroke-width="1.25"/>
+  <rect class="node" x="28" y="138" width="96" height="34" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="76" y="159.9">Pair 3</tspan></text>
+  <rect class="node" x="28" y="182" width="96" height="34" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="76" y="203.9">…</tspan></text>
+  <path class="edge" d="M124 199 H150" fill="none" stroke="currentColor" stroke-width="1.25"/>
+  <rect class="node" x="28" y="226" width="96" height="34" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="76" y="247.9">Pair n</tspan></text>
+  <path class="edge" d="M124 243 H150" fill="none" stroke="currentColor" stroke-width="1.25"/>
+  <path class="edge" d="M150 67 V243" fill="none" stroke="currentColor" stroke-width="1.25"/>
+  <path class="edge" d="M124 155 H176" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#learning-phases-arrow)"/>
+  <rect class="node" x="178" y="124" width="168" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="262" y="159.9">Input-Output Pairs</tspan></text>
+  <path class="edge" d="M346 155 H396" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#learning-phases-arrow)"/>
+  <rect class="node" x="398" y="124" width="128" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="462" y="159.9">ML Model</tspan></text>
+  <path class="edge" d="M526 155 H576" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#learning-phases-arrow)"/>
+  <rect class="node" x="578" y="124" width="160" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="658" y="159.9">Learned Patterns</tspan></text>
+  <path class="edge edge-transfer" d="M658 186 V303 H462 V374" fill="none" stroke="currentColor" stroke-width="1.25" stroke-dasharray="5 4" marker-end="url(#learning-phases-arrow)"/>
+  <rect class="node" x="178" y="376" width="168" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="262" y="411.9">New Input Data</tspan></text>
+  <path class="edge" d="M346 407 H396" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#learning-phases-arrow)"/>
+  <rect class="node" x="398" y="376" width="128" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="462" y="411.9">ML Model</tspan></text>
+  <path class="edge" d="M526 407 H576" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#learning-phases-arrow)"/>
+  <rect class="node" x="578" y="376" width="160" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="658" y="411.9">Predicted Output</tspan></text>
+</svg>

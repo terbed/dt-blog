@@ -1,0 +1,147 @@
+# How the site works
+
+The parts of [README.md](README.md) that you do not need every week: the program,
+what it depends on, and the reasons behind the design.
+
+## Architecture
+
+```
+cmd/site ── wires ──▶ generator ──▶ content ▸ markdown ▸ pages ▸ feed, search, hosting ▸ links
+                      preview, lsp ─▶ generator.Output, served from memory
+```
+
+| Package | Responsibility | Depends on |
+|---|---|---|
+| `blog` | Posts, tags, sections, dates, visibility | – |
+| `cv` | The CV, months and periods | – |
+| `citation` | References and their labels | – |
+| `cli` | Arguments, commands and exit codes | `blog`; an interface for the commands |
+| `browser` | Opens the browser without waiting for it | the `open` or `xdg-open` command |
+| `timeline` | Orders and words the CV's entries, for HTML, text and PDF alike | `cv` |
+| `content` | Reads and validates everything in `content/`, and cuts private comments | `blog`, `cv`, `citation`, `bibtex`, `markdown`, `typography`, YAML |
+| `typography` | Quotes, dashes and ellipses, in Markdown and in plain text | goldmark |
+| `bibtex` | BibTeX parser | `citation` |
+| `markdown` | Markdown to HTML, headings, search passages, where code is | `blog`, `citation`, goldmark; `typography`; interfaces for maths, code, media and references, whose types come from `mathml`, `highlight`, `media` |
+| `latex` | LaTeX to MathML | `mathml`, treeblood |
+| `mathml` | Corrects MathML for this site: marks, spacing, line breaks; sets plain numbers as text; writes a formula on one line for search | – |
+| `typst` | Optional: Typst to MathML, cached | `markdown`, `mathml`, the `typst` command |
+| `highlight` | Code to monochrome spans | chroma |
+| `media` | Image sizes, SVG markup, paper detection | an `fs.FS` |
+| `outline` | Table of contents as a tree | `markdown` |
+| `pages` | View models and templates | `blog`, `cv`, `markdown`, `outline`, `timeline` |
+| `assets` | Fingerprinted names | an `fs.FS` |
+| `feed`, `hosting` | RSS; redirects, headers, sitemap, robots | `blog` |
+| `search` | The search index | `blog`, `markdown` |
+| `links` | Checks every link and anchor of the finished site | – |
+| `cvtext` | `/cv.txt` | `cv`, `timeline` |
+| `pagination` | Divides blocks of any kind between pages | – |
+| `cvpdf` | The CV as a PDF | `cv`, `timeline`, `pagination`, fpdf |
+| `cvarchive` | Checks that the tracked PDF is current | `cv`; an interface for the PDF |
+| `palette` | The CV's PDF, posts, projects and tags in the command palette | `blog`, `cv` |
+| `generator` | Runs the above and returns the site as a map of files | `assets`, `blog`, `citation`, `content`, `cv`, `feed`, `hosting`, `links`, `markdown`, `media`, `pages`, `palette`, `search`, `timeline`; interfaces for content, maths, Typst, code, CV, clock |
+| `output` | Writes `dist/` beside the old one and puts it in its place when complete, creates new files | the disk |
+| `scaffold` | `just new` | `blog`; an output interface, a clock |
+| `preview` | Watcher, server, live reload, editor registry and client | `generator.Output`; a generator interface |
+| `lsp` | The language server | `preview` types; a preview interface |
+
+`templates/`, `assets/` and `content/` are read from disk, so the preview picks
+up changes to all three.
+
+An interrupt or `kill` cancels the context that every command receives: a build
+stops with `dist/` as it was, and a running Typst is stopped too.
+
+**Private comments** are found with the site's own Markdown parser, never by
+guessing at backticks. After each cut the text is parsed again, since what a
+comment holds can change what follows it, and the build fails on anything that
+still looks like one outside code (`internal/content/comments.go`).
+
+**Ids** that the site makes contain a dot (`site.comments`, `note.1`,
+`ref.Nash50`). A heading's id never does, so any heading is allowed.
+
+## CV
+
+Experience and Education are timelines: one line, one dot per entry, ordered by
+end date (`internal/timeline`). The line stops at the last dot. The web page,
+`cv.txt` and the PDF each draw it from the same entries.
+
+The PDF turns its page only between entries, and a heading travels with its first
+entry (`internal/pagination`). Only an entry taller than a page is split.
+
+## Design
+
+One monospace face at one size; widths are whole columns and heights are whole
+lines. Hierarchy comes from weight, rules, dimming and inverse video, never from
+size or colour. **Inverse video marks a label or a choice**: the title (a bar as
+wide as the page), a section heading (as wide as its words), the mode, and
+whatever you point at, select, match or filter by. The current page is bold in
+the navigation.
+
+- **72 columns** is the measure of code, tables, equations and figures: the
+  width of RFC text and of a wrapped commit message. **Prose stops at 66**, which
+  is easier to read in a face this wide. On wide windows a 32-column margin holds
+  the table of contents (drawn as a `tree`), sidenotes, tags and CV dates.
+- **IBM Plex Mono** was chosen over JetBrains Mono, Commit Mono and iA Writer
+  Mono after setting the same paragraphs of the moving-average post in each. Its
+  slab serifs fill the holes monospacing leaves around `i`, `l` and `r`, so
+  lines read as words; it has a true italic; and **IBM Plex Math** is drawn to
+  match it.
+- **Every block is a whole number of lines tall**, equations and figures
+  included: `calc-size()` rounds them. Safari and Firefox do not have it yet,
+  as far as I know, and show the same page with each equation and figure at its
+  natural height, so the lines after one no longer fall on the page's grid.
+  With the declaration removed in Chrome nothing overlapped, was clipped or was
+  distorted, at 1440 and 390 px.
+- `\color` has no colour here. Each named colour maps to a mark: orange is the
+  grey of highlighted code lines; teal, violet, olive and red are a solid,
+  dashed, dotted and double underline. An unknown colour stops the build. The
+  table is in `internal/mathml/refine.go`. Inverse video was tried for orange and
+  dropped: inside a matrix it was louder than the result.
+- A list with fractions in it is set with a line between its items.
+- Plots on white paper (all four corners white) turn dark in the dark theme and
+  keep their hues, through a colour matrix in `templates/post.html`. Photographs
+  are left alone.
+
+## Dependencies
+
+| Module | Why |
+|---|---|
+| `github.com/yuin/goldmark` | Markdown with an extensible syntax tree |
+| `github.com/alecthomas/chroma/v2` | Lexers for code |
+| `github.com/wyatt915/treeblood` | LaTeX to MathML in Go |
+| `go.yaml.in/yaml/v3` | Front matter, with line numbers |
+| `codeberg.org/go-pdf/fpdf` | The maintained successor of gofpdf: embeds TrueType fonts, links and metadata, pure Go. It brings barcode and PDF-import modules into `go.sum` that are never compiled in. |
+
+Tests use the standard library only.
+
+| Maintainer's tool | Why |
+|---|---|
+| `uv`, which fetches `fonttools` 4.69.1 and `brotli` 1.2.1 | `just mathfont` only. Without it nothing changes: builds, tests and hosts never run it, and the complete font covers what the cut one lacks. |
+
+## Fonts
+
+SIL OFL 1.1, all but `maths-common.woff2` unmodified, from
+[github.com/IBM/plex](https://github.com/IBM/plex), licences beside them. `P` is
+`https://raw.githubusercontent.com/IBM/plex/master/packages`.
+
+| Files | Source |
+|---|---|
+| `assets/fonts/IBMPlexMono-{Regular,SemiBold}-{Latin1,Latin2,Pi}.woff2`, `…-{Italic,SemiBoldItalic}-{Latin1,Latin2}.woff2` | `P/plex-mono/fonts/split/woff2/` (same names) |
+| `assets/fonts/IBMPlexMath-Regular.woff2` | `P/plex-math/fonts/complete/woff2/` |
+| `assets/fonts/maths-common.woff2` | cut by `just mathfont` from the file above, which is the unmodified original. The licence reserves the name "Plex", so neither this file nor its CSS family, `Maths`, uses it. |
+| `internal/cvpdf/fonts/IBMPlexMono-{Regular,SemiBold}.ttf` | `P/plex-mono/fonts/complete/ttf/` |
+
+Latin2 covers Latin Extended-A, Pi the box-drawing characters. The browser
+fetches only the ranges a page uses, and maths only on pages with maths: the
+common characters in 68 KB, and the complete font (402 KB) as well if a formula
+has a character outside the `unicode-range` in `assets/math.css`. Checked in
+Chrome with ℵ. `assets/fonts/.maths-common.inputs` is a hash of that list and
+the original font, and `just test` fails when either has changed since the cut.
+
+## Removing Typst
+
+Delete `internal/typst`, `cmd/site/typst.go`, `typst-math.json`, the `typst`
+recipe and the Typst posts, then follow the compiler: `newTypesetter`,
+`RefreshTypst` and `printTypstNotice` in `cmd/site`; `Typesetter`,
+`TypstFormulas` and the `typst` arguments in `internal/generator`; `Typst` in
+`internal/markdown/renderer.go`, and `formulas.go` beside it; `Notation` in
+`internal/blog` and `internal/content`.

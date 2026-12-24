@@ -1,0 +1,19 @@
+{{define "main"}}
+<article class="post">
+<header>
+<h1 class="title">{{.Body.Page.Title}}</h1>
+</header>
+<div class="prose">
+{{trusted .Body.Document.HTML}}
+</div>
+<dl class="meta">
+{{- with .Site.Social}}
+<div><dt>email</dt><dd><a href="mailto:{{.Email}}">{{.Email}}</a></dd></div>
+<div><dt>github</dt><dd><a href="{{.GitHub}}" rel="me">{{bare .GitHub}}</a></dd></div>
+<div><dt>linkedin</dt><dd><a href="{{.LinkedIn}}" rel="me">{{bare .LinkedIn}}</a></dd></div>
+<div><dt>x</dt><dd><a href="{{.X}}" rel="me">{{bare .X}}</a></dd></div>
+{{- end}}
+<div><dt>cv</dt><dd><a href="/cv/">html</a>, <a href="{{.Body.CV}}">pdf</a>, <a href="/cv.txt">txt</a></dd></div>
+</dl>
+</article>
+{{end}}

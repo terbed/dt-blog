@@ -1,0 +1,19 @@
+{{define "main"}}
+<article class="man">
+<p class="man-head"><span>DT(7)</span><span>{{.Site.Author}}</span><span>DT(7)</span></p>
+<h1>Name</h1>
+<p>dt – {{.Site.Author}}, {{.Site.Tagline}}</p>
+<h2>Description</h2>
+<p>{{.Site.Manual}} The author is described in <a href="/about/">about</a> and, at length, in <a href="/cv/">cv</a>.</p>
+<h2>Writing</h2>
+{{template "listing" .Body.Writing}}
+<h2>Tags</h2>
+<p>{{template "counted" .Body.Tags}}</p>
+<h2>Projects</h2>
+{{template "listing" .Body.Projects}}
+<h2>See also</h2>
+<p class="see-also"><a href="/feed.xml">feed.xml</a>, <a href="/cv.txt">cv.txt</a>, <a href="/tags/">tags</a>, {{with .Site.Social}}<a href="{{.GitHub}}" rel="me">github</a>, <a href="{{.LinkedIn}}" rel="me">linkedin</a>, <a href="{{.X}}" rel="me">x</a>{{end}}</p>
+<h2>Bugs</h2>
+<p>Report them to <a href="mailto:{{.Site.Social.Email}}">{{.Site.Social.Email}}</a>. Known ones are called opinions.</p>
+</article>
+{{end}}

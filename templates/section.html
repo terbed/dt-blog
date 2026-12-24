@@ -1,0 +1,31 @@
+{{define "head"}}
+{{- if .Body.Tags}}
+<script src="{{asset "filter.js"}}" defer></script>
+{{- end}}
+{{- end}}
+
+{{define "main"}}
+{{- with .Body}}
+<h1 class="path"><a href="/" aria-label="Home">~</a>/{{.Section.Name}}</h1>
+{{- with .Tags}}
+<p class="filter"><a class="counted" href="{{$.Body.Section.Path}}" data-tag="" aria-current="true">all</a>({{len $.Body.Posts}}), {{template "counted" .}}</p>
+{{- end}}
+<p class="total" role="status">total {{len .Posts}}, {{thousands .Words}} words</p>
+<ol class="log">
+{{- range .Posts}}
+<li data-tags="{{join .Tags " "}}" data-words="{{.Words}}">
+<time datetime="{{.Published}}">{{.Published}}</time>
+<div>
+<h2><a href="{{.Path}}">{{.Title}}</a>{{if .Draft}} <span class="modified" title="Draft">[+]</span>{{end}}</h2>
+<p class="summary">{{.Summary}}</p>
+{{- with .Project}}
+<dl class="meta">{{template "project" .}}</dl>
+{{- end}}
+</div>
+<p class="aside">{{thousands .Words}} words{{with .Tags}} <br>{{template "tags" .}}{{end}}</p>
+</li>
+{{- end}}
+</ol>
+{{- end}}
+{{template "subscribe" .Site.Newsletter}}
+{{end}}

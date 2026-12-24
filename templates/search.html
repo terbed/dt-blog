@@ -1,0 +1,21 @@
+{{define "head"}}
+<script src="{{asset "search.js"}}" defer></script>
+{{end}}
+
+{{define "main"}}
+<h1 class="visually-hidden">Search</h1>
+<form class="grep" role="search" action="/search/" method="get">
+<label for="q">grep -i</label>
+<input id="q" type="search" name="q" placeholder="pattern" autocomplete="off" autocapitalize="off" spellcheck="false">
+<span class="files">~/writing ~/projects</span>
+</form>
+<p class="found" role="status"></p>
+<ol class="matches"></ol>
+<section class="everything">
+<noscript><p>Matching as you type needs JavaScript. Without it, here is every file; your browser’s own search works on this page.</p></noscript>
+<p>{{template "jump" .Body.Tags}}</p>
+{{template "listing" .Body.Posts}}
+</section>
+{{end}}
+
+{{define "jump"}}{{range $index, $tag := .}}{{if $index}} {{end}}<a class="tag" href="{{$tag.Path}}">#{{$tag.Name}}</a>{{end}}{{end}}

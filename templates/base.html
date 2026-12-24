@@ -1,0 +1,66 @@
+{{define "base"}}<!doctype html>
+<html lang="{{.Site.Language}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<title>{{.HeadTitle}}</title>
+<meta name="description" content="{{.Description}}">
+{{- if or .Preview (not .Indexed)}}
+<meta name="robots" content="noindex">
+{{- end}}
+{{- if .Indexed}}
+<link rel="canonical" href="{{.Canonical}}">
+<meta property="og:url" content="{{.Canonical}}">
+{{- end}}
+<meta property="og:site_name" content="{{.Site.Title}}">
+<meta property="og:title" content="{{if .Title}}{{.Title}}{{else}}{{.Site.Author}}{{end}}">
+<meta property="og:description" content="{{.Description}}">
+<meta property="og:type" content="{{if .Article}}article{{else}}website{{end}}">
+<meta name="twitter:card" content="summary">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{asset "favicon.svg"}}" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="{{.Site.FeedTitle}}" href="/feed.xml">
+<link rel="preload" href="{{asset "fonts/IBMPlexMono-Regular-Latin1.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{asset "fonts/IBMPlexMono-SemiBold-Latin1.woff2"}}" as="font" type="font/woff2" crossorigin>
+<script src="{{asset "theme.js"}}"></script>
+<link rel="stylesheet" href="{{asset "site.css"}}">
+{{- if .HasMath}}
+<link rel="preload" href="{{asset "fonts/maths-common.woff2"}}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{asset "math.css"}}">
+{{- end}}
+{{- with .Source}}
+<link rel="alternate" type="text/markdown" href="{{.}}">
+{{- end}}
+<script src="{{asset "site.js"}}" defer></script>
+<script src="{{asset "grep.js"}}" defer></script>
+<script src="{{asset "keys.js"}}" defer></script>
+{{- block "head" .}}{{end}}
+{{- with .Metadata}}
+<script type="application/ld+json">{{.}}</script>
+{{- end}}
+</head>
+<body>
+<a class="skip" href="#site.main">Skip to the text</a>
+<header class="top">
+<a class="wordmark" href="/"{{if eq .Path "/"}} aria-current="page"{{end}} aria-label="dt, home">{{.Site.Title}}</a>
+<nav aria-label="Site">
+{{- range .Nav}}
+<a href="{{.Path}}"{{if .Name}} aria-label="{{.Name}}"{{end}}{{if .Current}} aria-current="{{if eq .Path $.Path}}page{{else}}true{{end}}"{{end}}>{{.Label}}</a>
+{{- end}}
+</nav>
+<button class="theme" type="button" hidden>dark</button>
+</header>
+<main id="site.main" tabindex="-1">
+{{template "main" .}}
+</main>
+<footer class="status" data-index="{{.SearchIndex}}" data-palette="{{.Palette}}">
+<span class="mode" aria-hidden="true"></span>
+<span class="buffer">{{.Buffer.File}}{{if .Buffer.Modified}} [+]{{end}}</span>
+<span class="pending" role="status"></span>
+<button class="hint" type="button" hidden>? keys</button>
+<span class="measure"><span class="count">{{.Buffer.Measure}}</span></span>
+</footer>
+</body>
+</html>
+{{end}}

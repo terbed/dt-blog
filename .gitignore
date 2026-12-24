@@ -1,0 +1,4 @@
+.preview/
+dist/
+dist.next/
+.DS_Store

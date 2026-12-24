@@ -1,0 +1,151 @@
+package pages_test
+
+import (
+	"os"
+	"strings"
+	"testing"
+	"testing/fstest"
+
+	"terbe.dev/site/internal/blog"
+	"terbe.dev/site/internal/markdown"
+	"terbe.dev/site/internal/pages"
+)
+
+type unhashed struct{}
+
+func (unhashed) URL(name string) (string, error) { return "/assets/" + name, nil }
+
+func composer(t *testing.T, cfg *pages.ComposerConfig) *pages.Composer {
+	t.Helper()
+	composer, err := pages.NewComposer(cfg, &pages.ComposerDeps{Templates: os.DirFS("../../templates"), Assets: unhashed{}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return composer
+}
+
+func site() blog.Site {
+	return blog.Site{Title: "dt", Author: "Dániel Terbe", BaseURL: "https://terbe.dev", Language: "en", Description: "D", Giscus: blog.Giscus{Repository: "a/b"}}
+}
+
+func post(t *testing.T, cfg *pages.ComposerConfig, document markdown.Document) string {
+	t.Helper()
+	published, err := blog.ParseDate("2024-10-20")
+	if err != nil {
+		t.Fatal(err)
+	}
+	listed := pages.Listed{Post: blog.Post{Slug: "ema", Title: "EMA </script>", Published: published, Summary: "S", Aliases: []string{"/blog/posts/ema"}}, Words: 1234}
+	html, err := composer(t, cfg).Post(pages.Post{Listed: listed, Document: document})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(html)
+}
+
+func assertContains(t *testing.T, text, want string) {
+	t.Helper()
+	if !strings.Contains(text, want) {
+		t.Errorf("no %s in\n%s", want, text)
+	}
+}
+
+func assertLacks(t *testing.T, text, unwanted string) {
+	t.Helper()
+	if strings.Contains(text, unwanted) {
+		t.Errorf("unexpected %s in\n%s", unwanted, text)
+	}
+}
+
+func TestPostMetadata(t *testing.T) {
+	page := post(t, &pages.ComposerConfig{Site: site()}, markdown.Document{})
+	assertContains(t, page, `<link rel="canonical" href="https://terbe.dev/writing/ema/">`)
+	assertContains(t, page, `"datePublished":"2024-10-20"`)
+	assertContains(t, page, `1,234 words, 6 min`)
+	assertLacks(t, page, "noindex")
+	if strings.Count(page, "</script>") != strings.Count(page, "<script") {
+		t.Error("the title escapes its script")
+	}
+}
+
+func TestPostsStateTheirLicence(t *testing.T) {
+	licensed := site()
+	licensed.Licence = blog.Licence{Name: "CC BY 4.0", URL: "https://example.com/by/"}
+	page := post(t, &pages.ComposerConfig{Site: licensed}, markdown.Document{})
+	assertContains(t, page, `<link rel="license" href="https://example.com/by/">`)
+	assertContains(t, page, `<dt>licence</dt><dd><a href="https://example.com/by/" rel="license">CC BY 4.0</a>`)
+	assertContains(t, page, `"license":"https://example.com/by/"`)
+}
+
+func TestOtherPagesDoNotStateALicence(t *testing.T) {
+	html, err := composer(t, &pages.ComposerConfig{Site: site()}).About(pages.About{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertLacks(t, string(html), "licen")
+}
+
+func TestTheMathFontIsOnlyLoadedForMaths(t *testing.T) {
+	cfg := &pages.ComposerConfig{Site: site()}
+	assertLacks(t, post(t, cfg, markdown.Document{}), "math.css")
+	assertContains(t, post(t, cfg, markdown.Document{HasMath: true}), "math.css")
+}
+
+func TestComments(t *testing.T) {
+	t.Run("are a link while giscus is not configured", func(t *testing.T) {
+		page := post(t, &pages.ComposerConfig{Site: site()}, markdown.Document{})
+		assertContains(t, page, `<a href="https://github.com/a/b/discussions">`)
+		assertLacks(t, page, "data-term")
+	})
+	t.Run("keep the thread of the old address", func(t *testing.T) {
+		configured := site()
+		configured.Giscus = blog.Giscus{Repository: "a/b", RepositoryID: "R", Category: "C", CategoryID: "I"}
+		assertContains(t, post(t, &pages.ComposerConfig{Site: configured}, markdown.Document{}), `<div class="giscus" data-repo="a/b" data-repo-id="R" data-category="C" data-category-id="I" data-mapping="specific" data-term="blog/posts/ema"></div>`)
+	})
+}
+
+func TestTheNewsletterForm(t *testing.T) {
+	t.Run("is absent without an endpoint", func(t *testing.T) {
+		page := post(t, &pages.ComposerConfig{Site: site()}, markdown.Document{})
+		assertLacks(t, page, "<form")
+		assertLacks(t, page, "<input")
+		assertLacks(t, page, "honeypot")
+	})
+	t.Run("posts plain HTML to the provider", func(t *testing.T) {
+		configured := site()
+		configured.Newsletter = blog.Newsletter{Action: "https://example.com/list", EmailField: "field_0", HoneypotField: "hp"}
+		page := post(t, &pages.ComposerConfig{Site: configured}, markdown.Document{})
+		assertContains(t, page, `<form action="https://example.com/list" method="post">`)
+		assertContains(t, page, `type="email" name="field_0"`)
+		assertContains(t, page, `name="hp" tabindex="-1"`)
+	})
+}
+
+func TestThePreviewIsNotIndexed(t *testing.T) {
+	assertContains(t, post(t, &pages.ComposerConfig{Site: site(), Preview: true}, markdown.Document{}), `<meta name="robots" content="noindex">`)
+}
+
+func TestNavigationMarksTheSectionYouAreIn(t *testing.T) {
+	html, err := composer(t, &pages.ComposerConfig{Site: site()}).Tags(nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertLacks(t, string(html), "aria-current")
+	assertContains(t, post(t, &pages.ComposerConfig{Site: site()}, markdown.Document{}), `<a href="/writing/" aria-current="true">writing</a>`)
+}
+
+func TestShownAddressesBreakAfterSlashes(t *testing.T) {
+	linked := site()
+	linked.Social.GitHub = "https://github.com/terbed/a&b"
+	html, err := composer(t, &pages.ComposerConfig{Site: linked}).About(pages.About{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertContains(t, string(html), `<a href="https://github.com/terbed/a&amp;b" rel="me">github.com/<wbr>terbed/<wbr>a&amp;b</a>`)
+}
+
+func TestABrokenTemplateIsReported(t *testing.T) {
+	_, err := pages.NewComposer(&pages.ComposerConfig{}, &pages.ComposerDeps{Templates: fstest.MapFS{"base.html": {Data: []byte("{{")}}, Assets: unhashed{}})
+	if err == nil {
+		t.Error("accepted")
+	}
+}

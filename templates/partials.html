@@ -1,0 +1,42 @@
+{{define "listing"}}
+<ol class="ls">
+{{- range .}}
+<li>
+<time datetime="{{.Published}}">{{.Published}}</time>
+<span class="size" title="words">{{thousands .Words}}</span>
+<span class="name"><a href="{{.Path}}">{{.Title}}</a>{{if .Draft}} <span class="modified" title="Draft">[+]</span>{{end}}</span>
+{{- with .Tags}}
+<span class="tags">{{template "tags" .}}</span>
+{{- end}}
+</li>
+{{- end}}
+</ol>
+{{end}}
+
+{{define "tags"}}{{range $index, $name := .}}{{if $index}} {{end}}<a class="tag" href="/tags/{{$name}}/" data-tag="{{$name}}">#{{$name}}</a>{{end}}{{end}}
+
+{{define "counted"}}{{range $index, $tag := .}}{{if $index}}, {{end}}<span class="unbroken"><a class="counted" href="{{.Path}}" data-tag="{{.Name}}">{{.Name}}</a>({{len .Posts}})</span>{{end}}{{end}}
+
+{{define "project"}}
+{{- with .Period}}<div><dt>period</dt><dd>{{.}}</dd></div>{{end}}
+{{- with .Status}}<div><dt>status</dt><dd>{{.}}</dd></div>{{end}}
+{{- with .Role}}<div><dt>role</dt><dd>{{.}}</dd></div>{{end}}
+{{- with .Stack}}<div><dt>stack</dt><dd>{{join . ", "}}</dd></div>{{end}}
+{{- with .Repository}}<div><dt>repo</dt><dd><a href="{{.}}">{{bare .}}</a></dd></div>{{end}}
+{{- end}}
+
+{{define "subscribe"}}
+<section class="subscribe" aria-label="Subscribe">
+<p>New posts are appended to <a href="/feed.xml">feed.xml</a>{{if .Configured}}, or to your inbox:{{else}}. That is the whole mailing list.{{end}}</p>
+{{- if .Configured}}
+<form action="{{.Action}}" method="post">
+<label for="site.email">email</label>
+<input id="site.email" type="email" name="{{.EmailField}}" autocomplete="email" required>
+{{- with .HoneypotField}}
+<input class="honeypot" type="text" name="{{.}}" tabindex="-1" autocomplete="off" aria-hidden="true">
+{{- end}}
+<button>append</button>
+</form>
+{{- end}}
+</section>
+{{end}}

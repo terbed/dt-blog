@@ -1,0 +1,11 @@
+rss { display: block; max-width: 66ch; margin: 0 auto; padding: 28px 2ch 112px; background: #fff; color: #1b1c1e; font: 17px/28px "Plex Mono", ui-monospace, Menlo, Consolas, monospace; }
+channel, item { display: block; }
+channel > title { display: block; font-weight: 600; }
+channel > description { display: block; margin-bottom: 28px; }
+channel > description::after { content: "\A\A This is a feed: a file your reader checks so that you do not have to. Copy the address of this page into it."; white-space: pre-line; color: #64666b; }
+item { margin-top: 28px; }
+item > title { display: block; font-weight: 600; }
+item > link { display: block; color: #64666b; }
+item > description { display: block; }
+channel > link, language, creator, rights, guid, pubDate, category, item > :nth-last-child(1) { display: none; }
+@media (prefers-color-scheme: dark) { rss { background: #17181b; color: #dcdde0; } item > link, channel > description::after { color: #9b9da4; } }

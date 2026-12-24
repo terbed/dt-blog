@@ -1,0 +1,49 @@
+package assets_test
+
+import (
+	"regexp"
+	"strings"
+	"testing"
+)
+
+func pageColour(t *testing.T, name string) (light, dark string) {
+	t.Helper()
+	pair := regexp.MustCompile(`(?m)^  --` + name + `: light-dark\((#\w+), (#\w+)\);$`).FindSubmatch(read(t, "site.css"))
+	if pair == nil {
+		t.Fatalf("assets/site.css has no --%s", name)
+	}
+	return string(pair[1]), string(pair[2])
+}
+
+func assertRepeats(t *testing.T, name, want string) {
+	t.Helper()
+	if !strings.Contains(string(read(t, name)), want) {
+		t.Errorf("assets/%s does not repeat the colours of assets/site.css: no %s", name, want)
+	}
+}
+
+func TestTheFeedAndTheIconRepeatThePageColours(t *testing.T) {
+	paper, darkPaper := pageColour(t, "paper")
+	ink, darkInk := pageColour(t, "ink")
+	dim, darkDim := pageColour(t, "dim")
+
+	assertRepeats(t, "feed.css", "background: "+paper+"; color: "+ink+";")
+	assertRepeats(t, "feed.css", "item > link { display: block; color: "+dim+"; }")
+	assertRepeats(t, "feed.css", "white-space: pre-line; color: "+dim+"; }")
+	assertRepeats(t, "feed.css", "rss { background: "+darkPaper+"; color: "+darkInk+"; }")
+	assertRepeats(t, "feed.css", "channel > description::after { color: "+darkDim+"; }")
+
+	assertRepeats(t, "favicon.svg", "<style>.b{fill:"+ink+"}.t{stroke:"+paper+"}")
+	assertRepeats(t, "favicon.svg", "{.b{fill:"+darkInk+"}.t{stroke:"+darkPaper+"}}")
+}
+
+func TestBrowsersWithoutLightDarkGetTheLightColours(t *testing.T) {
+	paper, _ := pageColour(t, "paper")
+	ink, _ := pageColour(t, "ink")
+	dim, _ := pageColour(t, "dim")
+	rule, _ := pageColour(t, "rule")
+	wash, _ := pageColour(t, "wash")
+	mark, _ := pageColour(t, "mark")
+
+	assertRepeats(t, "site.css", ":root { color-scheme: light; --paper: "+paper+"; --ink: "+ink+"; --dim: "+dim+"; --rule: "+rule+"; --wash: "+wash+"; --mark: "+mark+"; }")
+}

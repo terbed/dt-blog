@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 170" class="diagram" role="img" aria-labelledby="traditional-algorithm-title">
+  <title id="traditional-algorithm-title">A traditional algorithm applies hand-crafted patterns to its input</title>
+  <defs>
+    <marker id="traditional-algorithm-arrow" class="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <rect class="node" x="20" y="20" width="180" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="110" y="46.9">Input</tspan></text>
+  <rect class="node" x="20" y="106" width="180" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="110" y="132.9">Patterns</tspan></text>
+  <path class="edge" d="M200 42 H240 V85 H288" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#traditional-algorithm-arrow)"/>
+  <path class="edge" d="M200 128 H240 V85" fill="none" stroke="currentColor" stroke-width="1.25"/>
+  <rect class="node" x="290" y="58" width="160" height="54" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="370" y="89.9">ALGO</tspan></text>
+  <path class="edge" d="M450 85 H528" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#traditional-algorithm-arrow)"/>
+  <ellipse class="node node-terminal" cx="610" cy="85" rx="80" ry="37" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="610" y="89.9">Output</tspan></text>
+</svg>

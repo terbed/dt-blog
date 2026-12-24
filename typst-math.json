@@ -1,0 +1,57 @@
+{
+  "typst": "0.15.1",
+  "formulas": {
+    "233184cac5d2bff7cf5305d3": {
+      "source": "$\nsolid(y_1) &= alpha x_1 + (1 - alpha) marked(y_0) \\\ndashed(y_2) &= alpha x_2 + (1 - alpha) solid(y_1) = alpha x_2 + alpha (1 - alpha) x_1 + (1 - alpha)^2 marked(y_0)\n$",
+      "mathml": "<math display=\"block\"><mtable class=\"multiline-equation aligned\"><mtr><mtd><mrow class=\"m-solid\"><msub><mi>𝑦</mi><mn>1</mn></msub></mrow></mtd><mtd><mo form=\"infix\">=</mo><mi>𝛼</mi><msub><mi>𝑥</mi><mn>1</mn></msub><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mrow class=\"m-marked\"><msub><mi>𝑦</mi><mn>0</mn></msub></mrow></mtd></mtr><mtr><mtd><mrow class=\"m-dashed\"><msub><mi>𝑦</mi><mn>2</mn></msub></mrow></mtd><mtd><mo form=\"infix\">=</mo><mi>𝛼</mi><msub><mi>𝑥</mi><mn>2</mn></msub><mo>+</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mrow class=\"m-solid\"><msub><mi>𝑦</mi><mn>1</mn></msub></mrow><mo>=</mo><mi>𝛼</mi><msub><mi>𝑥</mi><mn>2</mn></msub><mo>+</mo><mi>𝛼</mi><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><msub><mi>𝑥</mi><mn>1</mn></msub><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mn>2</mn></msup><mrow class=\"m-marked\"><msub><mi>𝑦</mi><mn>0</mn></msub></mrow></mtd></mtr></mtable></math>"
+    },
+    "237cbfff5d1b4a0eb1466319": {
+      "source": "$e^(i pi) + 1 = 0$",
+      "mathml": "<math><msup><mi>𝑒</mi><mrow><mi>𝑖</mi><mi>𝜋</mi></mrow></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></math>"
+    },
+    "41372ea8be5fd59c77b1df92": {
+      "source": "$sum_(k=0)^n r^k$",
+      "mathml": "<math><msubsup><mo lspace=\"0em\">∑</mo><mrow><mi>𝑘</mi><mo lspace=\"0em\" rspace=\"0em\">=</mo><mn>0</mn></mrow><mi>𝑛</mi></msubsup><msup><mi>𝑟</mi><mi>𝑘</mi></msup></math>"
+    },
+    "5d6b412c9146383ccfad3242": {
+      "source": "$\nvec(x', y') = mat(1, solid(tan theta); 0, 1) vec(x, y)\n$",
+      "mathml": "<math display=\"block\"><mrow><mo>(</mo><mtable><mtr><mtd><msup><mi>𝑥</mi><mo>′</mo></msup></mtd></mtr><mtr><mtd><msup><mi>𝑦</mi><mo>′</mo></msup></mtd></mtr></mtable><mo>)</mo></mrow><mo>=</mo><mrow><mo>(</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mrow class=\"m-solid\"><mo lspace=\"0em\" rspace=\"0.16666666666666666em\">tan</mo><mi>𝜃</mi></mrow></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>)</mo></mrow><mrow><mo>(</mo><mtable><mtr><mtd><mi>𝑥</mi></mtd></mtr><mtr><mtd><mi>𝑦</mi></mtd></mtr></mtable><mo>)</mo></mrow></math>"
+    },
+    "63232bf3de3915fceebbfe17": {
+      "source": "$lim_(t -> oo) (1 - alpha)^t -> 0$",
+      "mathml": "<math><msub><mo lspace=\"0em\" rspace=\"0.16666666666666666em\">lim</mo><mrow><mi>𝑡</mi><mo lspace=\"0em\" rspace=\"0em\" stretchy=\"false\">→</mo><mi>∞</mi></mrow></msub><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑡</mi></msup><mo stretchy=\"false\">→</mo><mn>0</mn></math>"
+    },
+    "64c8ff3706de510db2345a3d": {
+      "source": "$\nS &= (1 - alpha)^t + sum_(k=0)^(t-1) alpha (1 - alpha)^k \\\n&= (1 - alpha)^t + (alpha [1 - (1 - alpha)^t]) / (1 - (1 - alpha)) \\\n&= (1 - alpha)^t + 1 - (1 - alpha)^t \\\n&= 1.\n$",
+      "mathml": "<math display=\"block\"><mtable class=\"multiline-equation aligned\"><mtr><mtd><mi>𝑆</mi></mtd><mtd><mo form=\"infix\">=</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑡</mi></msup><mo>+</mo><munderover><mo form=\"prefix\" lspace=\"0em\">∑</mo><mrow><mi>𝑘</mi><mo lspace=\"0em\" rspace=\"0em\">=</mo><mn>0</mn></mrow><mrow><mi>𝑡</mi><mo lspace=\"0em\" rspace=\"0em\">−</mo><mn>1</mn></mrow></munderover><mi>𝛼</mi><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑘</mi></msup></mtd></mtr><mtr><mtd></mtd><mtd><mo form=\"infix\">=</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑡</mi></msup><mo>+</mo><mfrac><mrow><mi>𝛼</mi><mrow><mo>[</mo><mrow><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑡</mi></msup></mrow><mo>]</mo></mrow></mrow><mrow><mn>1</mn><mo>−</mo><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow></mrow></mfrac></mtd></mtr><mtr><mtd></mtd><mtd><mo form=\"infix\">=</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑡</mi></msup><mo>+</mo><mn>1</mn><mo>−</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑡</mi></msup></mtd></mtr><mtr><mtd></mtd><mtd><mo form=\"infix\">=</mo><mn>1</mn><mi>.</mi></mtd></mtr></mtable></math>"
+    },
+    "97c3a2621b441bd0e97f688c": {
+      "source": "$r$",
+      "mathml": "<math><mi>𝑟</mi></math>"
+    },
+    "c9b48402a0596c774b7a7d7b": {
+      "source": "$marked(y_0)$",
+      "mathml": "<math><mrow class=\"m-marked\"><msub><mi>𝑦</mi><mn>0</mn></msub></mrow></math>"
+    },
+    "d1f448016a92d173fbb98d89": {
+      "source": "$\ny_t &= (1 - alpha)^t marked(y_0) + alpha sum_(k=1)^t (1 - alpha)^(t-k) x_k \\\n&= alpha sum_(k=0)^(t-1) (1 - alpha)^k x_(t-k) + (1 - alpha)^t marked(y_0)\n$",
+      "mathml": "<math display=\"block\"><mtable class=\"multiline-equation aligned\"><mtr><mtd><msub><mi>𝑦</mi><mi>𝑡</mi></msub></mtd><mtd><mo form=\"infix\">=</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑡</mi></msup><mrow class=\"m-marked\"><msub><mi>𝑦</mi><mn>0</mn></msub></mrow><mo>+</mo><mi>𝛼</mi><munderover><mo form=\"prefix\">∑</mo><mrow><mi>𝑘</mi><mo lspace=\"0em\" rspace=\"0em\">=</mo><mn>1</mn></mrow><mi>𝑡</mi></munderover><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mrow><mi>𝑡</mi><mo lspace=\"0em\" rspace=\"0em\">−</mo><mi>𝑘</mi></mrow></msup><msub><mi>𝑥</mi><mi>𝑘</mi></msub></mtd></mtr><mtr><mtd></mtd><mtd><mo form=\"infix\">=</mo><mi>𝛼</mi><munderover><mo form=\"prefix\">∑</mo><mrow><mi>𝑘</mi><mo lspace=\"0em\" rspace=\"0em\">=</mo><mn>0</mn></mrow><mrow><mi>𝑡</mi><mo lspace=\"0em\" rspace=\"0em\">−</mo><mn>1</mn></mrow></munderover><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑘</mi></msup><msub><mi>𝑥</mi><mrow><mi>𝑡</mi><mo lspace=\"0em\" rspace=\"0em\">−</mo><mi>𝑘</mi></mrow></msub><mo>+</mo><msup><mrow><mo>(</mo><mrow><mn>1</mn><mo>−</mo><mi>𝛼</mi></mrow><mo>)</mo></mrow><mi>𝑡</mi></msup><mrow class=\"m-marked\"><msub><mi>𝑦</mi><mn>0</mn></msub></mrow></mtd></mtr></mtable></math>"
+    },
+    "ea72634fbf094ec5f65b5a76": {
+      "source": "$t$",
+      "mathml": "<math><mi>𝑡</mi></math>"
+    },
+    "ed913cc71a2609c303f648d2": {
+      "source": "$f_0$",
+      "mathml": "<math><msub><mi>𝑓</mi><mn>0</mn></msub></math>"
+    },
+    "f88b5ff4b712dd19af45e7bf": {
+      "source": "$alpha in (0, 1)$",
+      "mathml": "<math><mi>𝛼</mi><mo>∈</mo><mrow><mo>(</mo><mrow><mn>0</mn><mo>,</mo><mn>1</mn></mrow><mo>)</mo></mrow></math>"
+    },
+    "feb0975d58638a1c7a740a0a": {
+      "source": "$\nf_n &= f_0 thin r^n \\\nf_(n+1) / f_n &= r quad \"for every\" n in ZZ\n$",
+      "mathml": "<math display=\"block\"><mtable class=\"multiline-equation aligned\"><mtr><mtd><msub><mi>𝑓</mi><mi>𝑛</mi></msub></mtd><mtd><mo form=\"infix\">=</mo><msub><mi>𝑓</mi><mn>0</mn></msub><mspace width=\"0.1667em\"/><msup><mi>𝑟</mi><mi>𝑛</mi></msup></mtd></mtr><mtr><mtd><mfrac><msub><mi>𝑓</mi><mrow><mi>𝑛</mi><mo lspace=\"0em\" rspace=\"0em\">+</mo><mn>1</mn></mrow></msub><msub><mi>𝑓</mi><mi>𝑛</mi></msub></mfrac></mtd><mtd><mo form=\"infix\">=</mo><mi>𝑟</mi><mspace width=\"1em\"/><mtext>for every</mtext><mspace width=\"0.2222em\"/><mi>𝑛</mi><mo>∈</mo><mi>ℤ</mi></mtd></mtr></mtable></math>"
+    }
+  }
+}

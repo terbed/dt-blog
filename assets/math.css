@@ -1,0 +1,45 @@
+@font-face {
+  font-family: "Maths";
+  font-display: swap;
+  src: url("fonts/IBMPlexMath-Regular.woff2") format("woff2");
+}
+
+/* Declared last, so it serves every character it lists. After changing the list, run just mathfont. */
+@font-face {
+  font-family: "Maths";
+  font-display: swap;
+  src: url("fonts/maths-common.woff2") format("woff2");
+  unicode-range: U+20-7E, U+A0-FF, U+391-3F5, U+2016, U+2026, U+2032-2033, U+210E, U+2115, U+211D, U+2124, U+2190-2195, U+21D0-21D4, U+2200-222E, U+2243-2265, U+226A-226B, U+2282-2287, U+2295-2297, U+22A2-22A5, U+22C0-22C5, U+22EE-22F1, U+2308-230B, U+23DE-23DF, U+27E8-27E9, U+27F5-27FA, U+1D400-1D467, U+1D6FC-1D71B;
+}
+
+/* Safari hangs an opening bracket out of its token when the paragraph hangs punctuation. */
+math { font-family: "Maths", "STIX Two Math", math; font-size: 1.1em; font-weight: 400; hanging-punctuation: none; }
+math[display="inline"] { margin-block: -0.6em; }
+/* Safari before 26 sets a formula with a negative margin above its line; there it keeps its own height. */
+@supports (font: -apple-system-body) and (not (text-wrap: pretty)) { math[display="inline"] { margin-block: 0; } }
+.prose :is(ul, ol):has(> li math[display="inline"] mfrac) > li + li { margin-top: var(--line); }
+mfrac { margin-inline: 0.12em; }
+mtd { padding: 0.25em 0.5em; }
+
+.equation { display: flex; align-items: center; gap: 2ch; block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
+.equation.last-row { align-items: flex-end; }
+.formula { flex: 1; min-width: 0; overflow: auto hidden; margin-block: -0.5rem; padding-block: 0.5rem; }
+.formula > math { width: max-content; margin-left: var(--equation-indent); }
+.number { color: var(--dim); }
+
+/* Safari and Firefox align a cell by text-align, Chrome only by justify-items. -webkit-right misplaces subscripts in Safari. */
+.m-right { padding: 0.3em 0 0.3em 1em; text-align: right; justify-items: end; }
+.m-left { padding: 0.3em 1em 0.3em 0; text-align: left; justify-items: start; }
+.m-right:first-child { padding-left: 0; }
+
+.m-marked { padding: 0.12em 0.15em; background: var(--mark); }
+.m-solid { border-bottom: 1.5px solid; }
+.m-dashed { border-bottom: 1.5px dashed; }
+.m-dotted { border-bottom: 2px dotted; }
+.m-double { border-bottom: 3px double; }
+.m-solid, .m-dashed, .m-dotted, .m-double { padding-bottom: 0.2em; }
+.m-dim { color: var(--dim); }
+
+@media print {
+  .m-marked { background: none; border: 0.75pt solid; }
+}

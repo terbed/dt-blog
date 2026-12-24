@@ -1,0 +1,86 @@
+package content
+
+import (
+	"errors"
+	"fmt"
+	"io/fs"
+
+	"terbe.dev/site/internal/bibtex"
+	"terbe.dev/site/internal/blog"
+	"terbe.dev/site/internal/citation"
+	"terbe.dev/site/internal/cv"
+)
+
+const Folder = "content"
+
+type Content struct {
+	Site         blog.Site
+	Library      blog.Library
+	CV           cv.CV
+	Bibliography citation.Bibliography
+}
+
+type LoaderDeps struct {
+	Files fs.FS
+}
+
+type Loader struct {
+	files fs.FS
+}
+
+func NewLoader(deps *LoaderDeps) *Loader {
+	return &Loader{files: deps.Files}
+}
+
+func (l *Loader) Load() (Content, error) {
+	site, siteErr := load(l.files, "site.yaml", parseSite)
+	resume, cvErr := load(l.files, "cv.yaml", parseCV)
+	bibliography, bibErr := load(l.files, "references.bib", parseBibliography)
+	about, aboutErr := load(l.files, "pages/about.md", func(file string, data []byte) (blog.Page, error) {
+		return parsePage(file, string(data))
+	})
+	writing, writingErr := l.posts("posts", blog.Writing)
+	projects, projectsErr := l.posts("projects", blog.Projects)
+	if err := errors.Join(siteErr, cvErr, bibErr, aboutErr, writingErr, projectsErr); err != nil {
+		return Content{}, err
+	}
+	library := blog.Library{Posts: append(writing, projects...), About: about}
+	return Content{Site: site, Library: library, CV: resume, Bibliography: bibliography}, nil
+}
+
+func (l *Loader) posts(folder string, section blog.Section) ([]blog.Post, error) {
+	files, err := fs.Glob(l.files, folder+"/*.md")
+	if err != nil {
+		return nil, err
+	}
+	var posts []blog.Post
+	var problems []error
+	for _, file := range files {
+		post, err := load(l.files, file, func(file string, data []byte) (blog.Post, error) {
+			return parsePost(file, section, string(data))
+		})
+		posts, problems = append(posts, post), append(problems, err)
+	}
+	return posts, errors.Join(problems...)
+}
+
+func parseBibliography(file string, data []byte) (citation.Bibliography, error) {
+	references, err := bibtex.Parse(file, string(data))
+	if err != nil {
+		return citation.Bibliography{}, err
+	}
+	bibliography, err := citation.NewBibliography(references)
+	if err != nil {
+		return citation.Bibliography{}, fmt.Errorf("%s: %w", file, err)
+	}
+	return bibliography, nil
+}
+
+func load[T any](files fs.FS, file string, parse func(file string, data []byte) (T, error)) (T, error) {
+	data, err := fs.ReadFile(files, file)
+	if err != nil {
+		var nothing T
+		return nothing, fmt.Errorf("%s/%w", Folder, err)
+	}
+	return parse(Folder+"/"+file, data)
+}

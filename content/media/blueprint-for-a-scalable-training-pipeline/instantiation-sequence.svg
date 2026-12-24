@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 520" class="diagram" role="img" aria-labelledby="instantiation-sequence-title">
+  <title id="instantiation-sequence-title">Order of instantiation, setup and training</title>
+  <defs>
+    <marker id="instantiation-sequence-arrow" class="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <line class="lifeline" x1="110" y1="54" x2="110" y2="510" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+  <rect class="node" x="20" y="10" width="180" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="110" y="36.9">Trainer</tspan></text>
+  <line class="lifeline" x1="360" y1="54" x2="360" y2="510" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+  <rect class="node" x="270" y="10" width="180" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="360" y="36.9">DataModule</tspan></text>
+  <line class="lifeline" x1="610" y1="54" x2="610" y2="510" stroke="currentColor" stroke-width="1.25" stroke-opacity="0.45" stroke-dasharray="3 5"/>
+  <rect class="node" x="520" y="10" width="180" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="610" y="36.9">LightningModule</tspan></text>
+  <path class="edge message" d="M110 104 H358" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#instantiation-sequence-arrow)"/>
+  <text class="label edge-label" text-anchor="middle" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="235" y="96.4">Instantiate DataModule</tspan></text>
+  <path class="edge message" d="M360 168 H112" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#instantiation-sequence-arrow)"/>
+  <text class="label edge-label" text-anchor="middle" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="235" y="142.9">num_classes as a property</tspan><tspan x="235" y="159.8">(calls prepare_data if needed)</tspan></text>
+  <path class="edge message" d="M110 232 H608" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#instantiation-sequence-arrow)"/>
+  <text class="label edge-label" text-anchor="middle" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="485" y="206.9">Instantiate LightningModule</tspan><tspan x="485" y="223.8">(linked with num_classes)</tspan></text>
+  <path class="edge message" d="M610 268 H656 V304 H612" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#instantiation-sequence-arrow)"/>
+  <text class="label edge-label" text-anchor="end" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="596" y="281.9">Initialize Model</tspan><tspan x="596" y="298.8">(based on num_classes)</tspan></text>
+  <path class="edge message" d="M110 364 H358" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#instantiation-sequence-arrow)"/>
+  <text class="label edge-label" text-anchor="middle" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="235" y="356.4">Call setup(stage)</tspan></text>
+  <path class="edge message" d="M360 428 H112" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#instantiation-sequence-arrow)"/>
+  <text class="label edge-label" text-anchor="middle" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="235" y="402.9">DataModule set up</tspan><tspan x="235" y="419.8">(datasets ready)</tspan></text>
+  <path class="edge message" d="M110 484 H608" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#instantiation-sequence-arrow)"/>
+  <text class="label edge-label" text-anchor="middle" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="485" y="476.4">Start Training Process</tspan></text>
+</svg>

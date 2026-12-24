@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 490" class="diagram" role="img" aria-labelledby="datamodule-lifecycle-title">
+  <title id="datamodule-lifecycle-title">When prepare_data, setup and the model steps run</title>
+  <defs>
+    <marker id="datamodule-lifecycle-arrow" class="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <rect class="node" x="260" y="10" width="200" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="360" y="36.9">Start Training</tspan></text>
+  <path class="edge" d="M260 32 H125 V92" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+  <path class="edge" d="M360 54 V92" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+  <rect class="node" x="17.5" y="94" width="215" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="125" y="120.9">DataModule: prepare_data</tspan></text>
+  <rect class="node" x="252.5" y="94" width="215" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="360" y="120.9">DataModule: setup-stage</tspan></text>
+  <path class="edge" d="M125 138 V204" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+  <text class="label edge-label" text-anchor="start" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="137" y="174.4">Once per machine</tspan></text>
+  <path class="edge" d="M360 138 V204" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+  <text class="label edge-label" text-anchor="start" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="372" y="174.4">Each device/process</tspan></text>
+  <rect class="node" x="17.5" y="206" width="215" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="125" y="241.9">Download/Prepare Data</tspan></text>
+  <rect class="node" x="252.5" y="206" width="215" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="360" y="232.5">Split Data &amp;</tspan><tspan x="360" y="251.4">Initialize Data Loaders</tspan></text>
+  <path class="edge" d="M360 268 V368" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+  <path class="edge" d="M360 318 H125 V368" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+  <path class="edge" d="M360 318 H595 V368" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+  <text class="label edge-label" text-anchor="start" font-size="12.5" fill="currentColor" fill-opacity="0.8"><tspan x="372" y="300.4">Dataloaders</tspan></text>
+  <rect class="node" x="17.5" y="370" width="215" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="125" y="396.9">Model: training_step</tspan></text>
+  <rect class="node" x="252.5" y="370" width="215" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="360" y="396.9">Model: validation_step</tspan></text>
+  <rect class="node" x="487.5" y="370" width="215" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="595" y="396.9">Model: test_step</tspan></text>
+  <path class="edge" d="M460 32 H726 V470 H125 V416" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+  <path class="edge" d="M360 470 V416" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+  <path class="edge" d="M595 470 V416" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#datamodule-lifecycle-arrow)"/>
+</svg>

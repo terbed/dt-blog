@@ -1,0 +1,54 @@
+package blog
+
+type Site struct {
+	Title       string
+	Tagline     string
+	Manual      string
+	Description string
+	Author      string
+	BaseURL     string
+	Language    string
+	Licence     Licence
+	Social      Social
+	Giscus      Giscus
+	Newsletter  Newsletter
+	FeedTitle   string
+	FormerCVs   []string
+}
+
+func (s Site) URL(path string) string { return s.BaseURL + path }
+
+type Licence struct {
+	Name string
+	URL  string
+}
+
+type Social struct {
+	GitHub   string
+	X        string
+	LinkedIn string
+	Email    string
+}
+
+type Giscus struct {
+	Repository   string
+	RepositoryID string
+	Category     string
+	CategoryID   string
+}
+
+func (g Giscus) Configured() bool {
+	return g.Repository != "" && g.RepositoryID != "" && g.Category != "" && g.CategoryID != ""
+}
+
+func (g Giscus) DiscussionsURL() string {
+	return "https://github.com/" + g.Repository + "/discussions"
+}
+
+type Newsletter struct {
+	Action        string
+	EmailField    string
+	HoneypotField string
+}
+
+func (n Newsletter) Configured() bool { return n.Action != "" }

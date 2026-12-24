@@ -1,0 +1,48 @@
+# Identity. The tagline follows the author on the home page and the manual fills
+# its DESCRIPTION; the description is the site's meta description.
+title: dt
+tagline: in small increments
+manual: >-
+  dt prints long notes on machine learning, computer vision, holography and
+  quantitative finance. The maths is left in. There are no options, and the
+  output is best read slowly.
+description: Long notes on machine learning, computer vision, holography and quantitative finance by Dániel Terbe, set in plain text with the maths left in.
+author: Dániel Terbe
+base_url: https://terbe.dev
+language: en-US
+
+# Licence of the posts and projects, shown on each and in the feed. The terms and
+# what they leave out are in content/LICENSE.md.
+licence:
+  name: CC BY 4.0
+  url: https://creativecommons.org/licenses/by/4.0/
+
+# Social: profile links and public contact address.
+social:
+  github: https://github.com/terbed
+  x: https://x.com/t3rb3d4
+  linkedin: https://www.linkedin.com/in/terbed/
+  email: daniel@terbe.dev
+
+# Giscus: ids come from https://giscus.app; while any is empty, posts link to
+# the repository's discussions instead.
+giscus:
+  repo: terbed/devblog
+  repo_id: R_kgDOMsxgcw
+  category: Announcements
+  category_id: DIC_kwDOMsxgc84CiOJo
+
+# Newsletter: a plain HTML form POST; an empty action means no form is rendered.
+# The README says where EmailOctopus shows these values.
+newsletter:
+  action: ""
+  email_field: field_0
+  honeypot_field: ""
+
+# Addresses where this CV used to live. cv.yaml may still list them; the web page
+# leaves them out, and the PDF and cv.txt print the address of /cv/ instead.
+former_cvs:
+  - https://terbe.dev/resume
+
+feed:
+  title: dt, in full

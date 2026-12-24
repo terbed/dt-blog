@@ -1,0 +1,5 @@
+{{define "main"}}
+<h1 class="path"><a href="/" aria-label="Home">~</a>/<a href="/tags/">tags</a>/{{.Body.Name}}</h1>
+<p class="total">total {{len .Body.Posts}}</p>
+{{template "listing" .Body.Posts}}
+{{end}}

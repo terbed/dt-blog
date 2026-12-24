@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 476" class="diagram" role="img" aria-labelledby="split-and-wrap-title">
+  <title id="split-and-wrap-title">Splitting a dataset and wrapping each subset with its own transform</title>
+  <defs>
+    <marker id="split-and-wrap-arrow" class="arrowhead" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 Z" fill="currentColor"/>
+    </marker>
+  </defs>
+  <rect class="node" x="210" y="10" width="300" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="360" y="36.9">Create Dataset</tspan></text>
+  <path class="edge" d="M360 54 V92" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#split-and-wrap-arrow)"/>
+  <rect class="node" x="190" y="94" width="340" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="360" y="120.9">Split Dataset into Train and Validation</tspan></text>
+  <path class="edge" d="M360 138 V164 H180 V192" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#split-and-wrap-arrow)"/>
+  <path class="edge" d="M360 164 H540 V192" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#split-and-wrap-arrow)"/>
+  <rect class="node" x="25" y="194" width="310" height="76" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="180" y="218.0">Wrap Train Subset with</tspan><tspan x="180" y="236.9">Train Transform</tspan><tspan x="180" y="255.8">Dataset Class</tspan></text>
+  <rect class="node" x="385" y="194" width="310" height="76" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="540" y="218.0">Wrap Validation Subset with</tspan><tspan x="540" y="236.9">Validation Transform</tspan><tspan x="540" y="255.8">Dataset Class</tspan></text>
+  <path class="edge" d="M180 270 V312" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#split-and-wrap-arrow)"/>
+  <rect class="node" x="25" y="314" width="310" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="180" y="340.9">Train DataLoader</tspan></text>
+  <path class="edge" d="M180 358 V400" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#split-and-wrap-arrow)"/>
+  <rect class="node" x="25" y="402" width="310" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="180" y="428.4">Use Train DataLoader</tspan><tspan x="180" y="447.3">in Training Loop</tspan></text>
+  <path class="edge" d="M540 270 V312" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#split-and-wrap-arrow)"/>
+  <rect class="node" x="385" y="314" width="310" height="44" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="540" y="340.9">Validation DataLoader</tspan></text>
+  <path class="edge" d="M540 358 V400" fill="none" stroke="currentColor" stroke-width="1.25" marker-end="url(#split-and-wrap-arrow)"/>
+  <rect class="node" x="385" y="402" width="310" height="62" rx="4" fill="currentColor" fill-opacity="0.04" stroke="currentColor" stroke-width="1.25"/>
+  <text class="label node-label" text-anchor="middle" font-size="14" fill="currentColor"><tspan x="540" y="428.4">Use Validation DataLoader</tspan><tspan x="540" y="447.3">in Validation Loop</tspan></text>
+</svg>

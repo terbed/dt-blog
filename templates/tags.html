@@ -1,0 +1,8 @@
+{{define "main"}}
+<h1 class="path"><a href="/" aria-label="Home">~</a>/tags</h1>
+<ul class="uniq">
+{{- range .Body}}
+<li><span class="size">{{len .Posts}}</span> <a href="{{.Path}}">#{{.Name}}</a></li>
+{{- end}}
+</ul>
+{{end}}

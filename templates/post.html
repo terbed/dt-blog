@@ -1,0 +1,67 @@
+{{define "head"}}
+<link rel="license" href="{{.Site.Licence.URL}}">
+{{- end}}
+{{define "main"}}
+<svg class="filters" width="0" height="0" aria-hidden="true"><filter id="site.dark-paper" color-interpolation-filters="sRGB"><feColorMatrix values=".333 -.667 -.667 0 1  -.667 .333 -.667 0 1  -.667 -.667 .333 0 1  0 0 0 1 0"/></filter></svg>
+{{- with .Body}}
+<article class="post">
+<header>
+<h1 class="title">{{.Title}}</h1>
+{{- with .Outline}}
+<nav class="contents" aria-label="Contents">
+<p>.</p>
+<ol>
+{{- range .}}
+<li data-branch="{{.Branch}}" data-rail="{{.Rail}}"{{if gt .Columns 4}} class="deep"{{end}}><a href="#{{.ID}}">{{.Text}}</a></li>
+{{- end}}
+</ol>
+</nav>
+{{- end}}
+<dl class="meta">
+{{- if .Draft}}<div><dt>draft</dt><dd><strong>true</strong>, only this preview can see it</dd></div>{{end}}
+<div><dt>date</dt><dd><time datetime="{{.Published}}">{{.Published}}</time></dd></div>
+{{- if not .Updated.IsZero}}<div><dt>updated</dt><dd><time datetime="{{.Updated}}">{{.Updated}}</time></dd></div>{{end}}
+<div><dt>length</dt><dd>{{thousands .Words}} words, {{.Minutes}} min</dd></div>
+{{- with .Project}}{{template "project" .}}{{end}}
+{{- with .Tags}}<div><dt>tags</dt><dd>{{template "tags" .}}</dd></div>{{end}}
+<div><dt>source</dt><dd><a href="{{.SourcePath}}">{{.Slug}}.md</a></dd></div>
+<div><dt>licence</dt><dd><a href="{{$.Site.Licence.URL}}" rel="license">{{$.Site.Licence.Name}}</a>, my own work only</dd></div>
+</dl>
+</header>
+<div class="prose">
+{{trusted .Document.HTML}}
+</div>
+{{- with .Document.References}}
+<section class="references" aria-labelledby="site.references:text">
+<h2 id="site.references" aria-labelledby="site.references:text"><span id="site.references:text">References</span><a class="anchor" href="#site.references" aria-label="Link to this section">§</a></h2>
+<dl>
+{{- range .}}
+<div id="ref.{{.Label}}">
+<dt>[{{.Label}}]</dt>
+<dd>{{.Byline}} {{if .URL}}<a href="{{.URL}}">{{.Title}}</a>{{else}}<cite>{{.Title}}</cite>{{end}}. {{.Imprint}}.{{range .Citations}} <a class="back" href="#{{.}}" aria-label="Back to the text">↩</a>{{end}}</dd>
+</div>
+{{- end}}
+</dl>
+</section>
+{{- end}}
+</article>
+{{- end}}
+<footer class="after">
+{{- if or .Body.Newer .Body.Older}}
+<nav aria-label="Neighbouring posts">
+<dl class="meta">
+{{- with .Body.Newer}}<div><dt>newer</dt><dd><a href="{{.Path}}" rel="next">{{.Title}}</a></dd></div>{{end}}
+{{- with .Body.Older}}<div><dt>older</dt><dd><a href="{{.Path}}" rel="prev">{{.Title}}</a></dd></div>{{end}}
+</dl>
+</nav>
+{{- end}}
+{{template "subscribe" .Site.Newsletter}}
+<section class="comments" aria-labelledby="site.comments:text">
+<h2 id="site.comments" aria-labelledby="site.comments:text"><span id="site.comments:text">Comments</span><a class="anchor" href="#site.comments" aria-label="Link to this section">§</a></h2>
+<p>Kept as <a href="{{.Site.Giscus.DiscussionsURL}}">GitHub discussions</a>, where they can be edited, quoted and regretted.</p>
+{{- if .Site.Giscus.Configured}}{{with .Site.Giscus}}
+<div class="giscus" data-repo="{{.Repository}}" data-repo-id="{{.RepositoryID}}" data-category="{{.Category}}" data-category-id="{{.CategoryID}}" data-mapping="specific" data-term="{{$.Body.DiscussionTerm}}"></div>
+{{- end}}{{end}}
+</section>
+</footer>
+{{end}}

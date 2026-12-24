@@ -1,0 +1,239 @@
+# Curriculum vitae: single source for the /cv/ timeline and the PDF.
+#
+# Conventions
+#   dates      quoted ISO "YYYY-MM", or "YYYY" where only the year is known;
+#              `end: present` marks an ongoing entry
+#   order      every list is newest first, except authors and skills
+#   markdown   only `summary` and `details[].text` hold inline Markdown
+#   authors    "Initials Surname", in published order
+#   optional   keys marked ? are left out when unknown, never empty
+#
+# Schema
+#   name, headline
+#   email
+#   links[]         label, url
+#   experience[]    role, organization, abbreviation?, unit?, location?, url?,
+#                   start, end, summary
+#   education[]     degree, institution, location, start, end,
+#                   details[]: label, text
+#   publications[]  title, authors[], date, journal, volume, issue?, pages, doi
+#                   (pages holds a page range or an article number)
+#   conferences[]   title, authors[], date, event, location, dates?, pages?,
+#                   doi? or link?: label, url
+#   skills[]        group, items[]: name, level
+#                   (level is the old site's 0-100 self-rating; use it to order
+#                   or group, not to draw percentage bars)
+
+name: Dániel Terbe
+headline: AI Researcher & Developer
+email: daniel@terbe.dev
+links:
+  - label: linkedin.com/in/terbed
+    url: https://www.linkedin.com/in/terbed
+  - label: github.com/terbed
+    url: https://github.com/terbed
+  - label: orcid.org/0000-0003-3548-4685
+    url: https://orcid.org/0000-0003-3548-4685
+  - label: terbe.dev/resume
+    url: https://terbe.dev/resume
+
+experience:
+  - role: Developer & Researcher
+    organization: Institute for Computer Science and Control
+    abbreviation: MTA SZTAKI
+    unit: Optical Sensing and Processing Laboratory
+    location: Budapest, Hungary
+    start: "2017-08"
+    end: present
+    summary: >-
+      During my MSc studies, I began working here part-time on a project to detect
+      subtle skin color changes related to the cardiac cycle using regular cameras,
+      enabling **remote pulse-rate measurement**. This work became the foundation of
+      my MSc thesis. After graduating, I transitioned to a full-time role and joined
+      the **digital holography** project in 2020 – where I am responsible for the
+      AI-related tasks. This project eventually led to the founding of a startup,
+      **HoloDetect**. Learn more at: [holodetect.com](http://holodetect.com).
+
+  - role: Self-Employed AI Consultant
+    organization: University of Szeged
+    abbreviation: SZTE
+    unit: Department of Computer Algorithms and Artificial Intelligence
+    location: Szeged, Hungary
+    start: "2020-10"
+    end: "2021-01"
+    summary: >-
+      Involved in a project aimed at improving impaired speech using deep learning
+      tools. The main focus was on leveraging **Generative Adversarial Networks
+      (GANs)** and exploring **transformer-based voice conversion models** to enhance
+      the speech quality of dysarthric patients.
+
+  - role: Research Intern
+    organization: Turbine
+    location: Budapest, Hungary
+    url: http://turbine.ai
+    start: "2016-03"
+    end: "2016-06"
+    summary: >-
+      Turbine’s goal is to design effective and personalised cancer combination
+      therapies using artificial intelligence and computer simulations. My task was to
+      explore machine learning (deep learning) applications in the field of
+      computational biology.
+
+  - role: Student Researcher
+    organization: Institute of Experimental Medicine
+    abbreviation: MTA KOKI
+    unit: Computational Neuroscience Workgroup
+    location: Budapest, Hungary
+    start: "2015-09"
+    end: "2020-01"
+    summary: >-
+      I've started working in this role during my BSc studies, focusing on the
+      statistical inference of realistic neuron model parameters through computer
+      simulations and Bayesian statistical tools. This work formed the basis of my BSc
+      thesis and continued for several years after my graduation.
+
+education:
+  - degree: MSc in Financial Engineering
+    institution: World Quant University
+    location: New Orleans, USA
+    start: "2025-01"
+    end: present
+    details:
+      - label: May 2025
+        text: "[Foundations of Financial Engineering Certificate](https://www.credly.com/badges/8711de3f-a53a-4fcd-bde6-d8b48f7cb536/public_url) earned"
+      - label: Capstone Project
+        text: In Progress...
+
+  - degree: MSc in Info-Bionics Engineering
+    institution: Pázmány Péter Catholic University
+    location: Budapest, Hungary
+    start: "2017"
+    end: "2021"
+    details:
+      - label: Specialization
+        text: Bionic Interfaces and Integrated Structures.
+      - label: Thesis
+        text: Remote camera-based pulse estimation using deep learning tools.
+
+  - degree: BSc in Physics
+    institution: Eötvös Loránd University
+    location: Budapest, Hungary
+    start: "2013"
+    end: "2017"
+    details:
+      - label: Specialization
+        text: Theoretical Physics.
+      - label: Thesis
+        text: Estimating the biophysical parameters of neurons using computer simulations and probabilistic models.
+
+publications:
+  - title: Automatic multifocusing in digital holographic microscopy
+    authors: [D. Terbe, L. Orzó, Á. Zarándy]
+    date: "2026-05"
+    journal: Optics Express
+    volume: "34"
+    issue: "10"
+    pages: "17598"
+    doi: 10.1364/OE.586494
+
+  - title: Hologram Noise Model for Data Augmentation and Deep Learning
+    authors: [D. Terbe, L. Orzó, B. Bicsák, Á. Zarándy]
+    date: "2024-01"
+    journal: Sensors
+    volume: "24"
+    pages: "948"
+    doi: 10.3390/s24030948
+
+  - title: Classification of Holograms with 3D-CNN
+    authors: [D. Terbe, L. Orzó, Á. Zarándy]
+    date: "2022-10"
+    journal: Sensors
+    volume: "22"
+    pages: "8366"
+    doi: 10.3390/s22218366
+
+  - title: Deep-learning-based bright-field image generation from a single hologram using an unpaired dataset
+    authors: [D. Terbe, O. László, Á. Zarándy]
+    date: "2021-10"
+    journal: Optics Letters
+    volume: "46"
+    issue: "22"
+    pages: 5567–5570
+    doi: 10.1364/OL.440900
+
+  - title: Continuous Camera-Based Premature-Infant Monitoring Algorithms for NICU
+    authors: [Á. Nagy, P. Földesy, I. Jánoki, D. Terbe, M. Siket, M. Szabó, J. Varga, Á. Zarándy]
+    date: "2021-07"
+    journal: Applied Sciences
+    volume: "11"
+    issue: "16"
+    pages: "7215"
+    doi: 10.3390/app11167215
+
+conferences:
+  - title: Reliable estimation of neuronal biophysical parameters from electrophysiological recordings
+    authors: [D. Terbe, M. Szoboszlay, Z. Nusser, Sz. Káli]
+    date: "2022-12"
+    event: 2022 Society for Neuroscience (SfN) Conference
+    location: San Diego, CA, USA
+    link:
+      label: https://bit.ly/sfn-presentation
+      url: https://www.dropbox.com/scl/fi/hiyrkns48ke4v36z8t769/SfN_2022_Kali_v2.mp4?rlkey=axt4y9vg67fr7nc35ljw5bvsh&st=thqeahyv&dl=0
+
+  - title: The application of voice conversion methods to improve the speech quality of dysarthric patients
+    authors: [D. Terbe, L. Tóth, L. Ivaskó]
+    date: "2022-01"
+    event: XVIII. Hungarian Conference on Computational Linguistics
+    location: Szeged
+    dates: January 27–28, 2022
+    link:
+      label: https://acta.bibl.u-szeged.hu/75872/
+      url: https://acta.bibl.u-szeged.hu/75872/
+
+  - title: Multi-Level Optimization for Enabling Life Critical Visual Inspections of Infants in Resource Limited Environment
+    authors: [Á. Zarándy, P. Földesy, Á. Nagy, I. Jánoki, D. Terbe, M. Siket, M. Szabó, J. Varga]
+    date: "2020-10"
+    event: 2020 IEEE International Symposium on Circuits and Systems (ISCAS)
+    location: Seville, Spain
+    pages: 1–5
+    doi: 10.1109/ISCAS45731.2020.9181040
+
+  - title: Remote camera based heart rate estimation
+    authors: [D. Terbe, Á. Zarándy]
+    date: "2019-01"
+    event: Hungarian Association for Image Processing and Pattern Recognition, 12th National Conference (KÉPAF 2019)
+    location: Debrecen
+    dates: January 28–31, 2019
+    link:
+      label: https://eprints.sztaki.hu/9703/
+      url: https://eprints.sztaki.hu/9703/
+
+  - title: Remote camera based measurement of human vital signs
+    authors: [D. Terbe, Á. Zarándy]
+    date: "2018-08"
+    event: The 16th International Workshop on Cellular Nanoscale Networks and their Applications
+    location: Budapest, Hungary
+    dates: August 28–30, 2018
+    pages: 1–5
+    link:
+      label: https://ieeexplore.ieee.org/document/8470476
+      url: https://ieeexplore.ieee.org/document/8470476
+
+skills:
+  - group: Research & Communication
+    items:
+      - {name: Research, level: 90}
+      - {name: Publication, level: 85}
+  - group: Data & Modeling
+    items:
+      - {name: Python, level: 90}
+      - {name: ML / DL, level: 90}
+      - {name: Quantitative Finance, level: 85}
+      - {name: Bayesian Inference, level: 85}
+  - group: Systems & Infrastructure
+    items:
+      - {name: Rust, level: 80}
+      - {name: Go, level: 65}
+      - {name: DevOps, level: 65}
+      - {name: MLOps, level: 75}
+      - {name: Big Data, level: 90}
