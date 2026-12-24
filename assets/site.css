@@ -293,10 +293,9 @@ main { flex: 1; padding-bottom: calc(3 * var(--line)); }
 .honeypot { position: absolute; left: -200vw; }
 input { border: 0; border-radius: 0; background: var(--wash); color: inherit; padding-inline: var(--ch); appearance: none; }
 
-.man-head { display: flex; justify-content: space-between; margin-bottom: var(--line); }
 .man h1, .man h2 { text-transform: uppercase; }
 .man h2 { margin-top: var(--line); }
-.man > :not(h1, h2, .man-head) { margin-left: var(--indent); }
+.man > :not(h1, h2) { margin-left: var(--indent); }
 
 /* Posts and prose */
 
@@ -531,7 +530,7 @@ dialog:focus { outline: none; }
 @media print, (width >= 74rem) {
   .top, main { width: calc(var(--measure) + var(--gutter) + var(--margin)); }
   .post, .after, .grep, .found, .matches, .uniq, .subscribe, .missing { max-width: var(--measure); }
-  .man > p:not(.man-head) { max-width: calc(var(--measure) - var(--indent)); }
+  .man > p { max-width: calc(var(--measure) - var(--indent)); }
   .ls { --offset: 0ch; }
   .man .ls { --offset: var(--indent); }
   .ls li { grid-template-columns: calc(10 * var(--ch)) calc(6 * var(--ch)) calc(var(--measure) + var(--gutter) - calc(22 * var(--ch)) - var(--offset)) 1fr; }
@@ -606,7 +605,6 @@ dialog:focus { outline: none; }
   .meta > div, .cv .skills > div { grid-template-columns: calc(8 * var(--ch)) 1fr; }
   .cv .skills > div { grid-template-columns: 1fr; }
   .grep .files { display: none; }
-  .man-head span:nth-child(2) { display: none; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
