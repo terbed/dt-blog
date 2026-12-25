@@ -10,9 +10,11 @@
 <p>{{template "counted" .Body.Tags}}</p>
 <h2>Projects</h2>
 {{template "listing" .Body.Projects}}
+<h2>Subscribe</h2>
+{{template "subscribe" .Site.Newsletter}}
 <h2>See also</h2>
 <p class="see-also"><a href="/feed.xml">feed.xml</a>, <a href="/cv.txt">cv.txt</a>, <a href="/tags/">tags</a>, {{with .Site.Social}}<a href="{{.GitHub}}" rel="me">github</a>, <a href="{{.LinkedIn}}" rel="me">linkedin</a>, <a href="{{.X}}" rel="me">x</a>{{end}}</p>
-<h2>Bugs</h2>
-<p>Report them to <a href="mailto:{{.Site.Social.Email}}">{{.Site.Social.Email}}</a>. Known ones are called opinions.</p>
+<h2>Contact</h2>
+<p>Write to me at <a href="mailto:{{.Site.Social.Email}}">{{.Site.Social.Email}}</a>.</p>
 </article>
 {{end}}

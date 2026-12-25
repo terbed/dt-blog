@@ -287,7 +287,6 @@ main { flex: 1; padding-bottom: calc(3 * var(--line)); }
 .giscus { margin-top: var(--line); }
 .comments iframe { width: calc(100% + 2 * var(--ch)); margin-inline: calc(-1 * var(--ch)); color-scheme: inherit; } /* giscus.css pads by as much, for focus rings */
 
-.log + .subscribe { margin-top: calc(3 * var(--line)); }
 .subscribe form { display: flex; gap: calc(2 * var(--ch)); margin-top: var(--line); }
 .subscribe input[type="email"] { flex: 1; min-width: 0; }
 .honeypot { position: absolute; left: -200vw; }

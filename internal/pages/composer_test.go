@@ -130,21 +130,42 @@ func TestComments(t *testing.T) {
 	})
 }
 
+func home(t *testing.T, site blog.Site) string {
+	t.Helper()
+	html, err := composer(t, &pages.ComposerConfig{Site: site}).Home(pages.Home{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(html)
+}
+
 func TestTheNewsletterForm(t *testing.T) {
+	configured := site()
+	configured.Newsletter = blog.Newsletter{Action: "https://example.com/list", EmailField: "field_0", HoneypotField: "hp"}
 	t.Run("is absent without an endpoint", func(t *testing.T) {
-		page := post(t, &pages.ComposerConfig{Site: site()}, markdown.Document{})
+		page := home(t, site())
 		assertLacks(t, page, "<form")
 		assertLacks(t, page, "<input")
 		assertLacks(t, page, "honeypot")
 	})
-	t.Run("posts plain HTML to the provider", func(t *testing.T) {
-		configured := site()
-		configured.Newsletter = blog.Newsletter{Action: "https://example.com/list", EmailField: "field_0", HoneypotField: "hp"}
-		page := post(t, &pages.ComposerConfig{Site: configured}, markdown.Document{})
+	t.Run("posts plain HTML to the provider from the home page", func(t *testing.T) {
+		page := home(t, configured)
 		assertContains(t, page, `<form action="https://example.com/list" method="post">`)
 		assertContains(t, page, `type="email" name="field_0"`)
 		assertContains(t, page, `name="hp" tabindex="-1"`)
 	})
+	t.Run("is not repeated under posts", func(t *testing.T) {
+		assertLacks(t, post(t, &pages.ComposerConfig{Site: configured}, markdown.Document{}), "<form")
+	})
+}
+
+func TestTheHomePageGivesAContactAddress(t *testing.T) {
+	reachable := site()
+	reachable.Social.Email = "a@b.c"
+	page := home(t, reachable)
+	assertContains(t, page, `<h2>Contact</h2>`)
+	assertContains(t, page, `<a href="mailto:a@b.c">a@b.c</a>`)
+	assertLacks(t, page, "Bugs")
 }
 
 func TestThePreviewIsNotIndexed(t *testing.T) {
