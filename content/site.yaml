@@ -38,11 +38,13 @@ giscus:
   category_id: DIC_kwDOMsxgc84CiOJo
 
 # Newsletter: a plain HTML form POST; an empty action means no form is rendered.
-# The README says where EmailOctopus shows these values.
+# The values come from the embed code of an EmailOctopus form: action is the
+# action of its <form>, email_field the name of its email field, and
+# honeypot_field the name of its hidden text field.
 newsletter:
-  action: ""
+  action: https://eocampaign1.com/form/c6928596-7826-11ef-bf1b-7de4d9011016
   email_field: field_0
-  honeypot_field: ""
+  honeypot_field: hpc4b27b6e-eb38-11e9-be00-06b4694bee2a
 
 # Addresses where this CV used to live. cv.yaml may still list them; the web page
 # leaves them out, and the PDF and cv.txt print the address of /cv/ instead.
