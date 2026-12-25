@@ -1,7 +1,7 @@
 # How the site works
 
-The parts of [README.md](README.md) that you do not need every week: the program,
-what it depends on, and the reasons behind the design.
+What [README.md](README.md) leaves out: how the program is put together, what it
+depends on, and the reasons behind the design.
 
 ## Architecture
 
@@ -62,10 +62,28 @@ stops with `dist/` as it was, and a running Typst is stopped too.
 **Private comments** are found with the site's own Markdown parser, never by
 guessing at backticks. After each cut the text is parsed again, since what a
 comment holds can change what follows it, and the build fails on anything that
-still looks like one outside code (`internal/content/comments.go`).
+still looks like one outside code (`internal/content/comments.go`). A comment
+inside a code span or a closed fence is code, and stays. Each post is also
+published as its `.md`, with the front matter and its `#` comments, and an SVG
+file is published as it is.
 
 **Ids** that the site makes contain a dot (`site.comments`, `note.1`,
 `ref.Nash50`). A heading's id never does, so any heading is allowed.
+
+## Extending
+
+| To add | Edit |
+|---|---|
+| a callout kind | one word in `calloutLabels`, `internal/markdown/callouts.go` |
+| a key or palette command | one entry in `actions`, `assets/keys.js` |
+| a front-matter key | the field in `internal/content/post.go`, the field on `Post` in `internal/blog/post.go`, and where it shows, usually `templates/post.html` |
+| a mark for maths | the class in `assets/math.css`; its colour name in `internal/mathml/refine.go`; its Typst helper |
+| a navigation link | one line in `navigation`, `internal/pages/composer.go` |
+
+Keys and commands are one list. An entry with `keys` is bound and shows under
+`?`, or under `g` if its keys start with `g `; every entry without `keyOnly` is
+in the palette, with the posts and tags that `/palette.json` adds. `space` is
+not bound, because readers page through long posts with it.
 
 ## CV
 
@@ -107,6 +125,13 @@ the navigation.
   table is in `internal/mathml/refine.go`. Inverse video was tried for orange and
   dropped: inside a matrix it was louder than the result.
 - A list with fractions in it is set with a line between its items.
+- **The look is declared once**, in `:root` of `assets/site.css`: type size and
+  line height, the measures, the margin column and six colours, each a
+  `light-dark()` pair. Phones and print set their own size. The light colours
+  are repeated under `@supports not` for browsers without `light-dark()`, and in
+  three files that are seen without the stylesheet: `assets/feed.css`,
+  `assets/favicon.svg` and `assets/giscus.css`, the theme of the comments.
+  `just test` fails when any of them differs.
 - Plots on white paper (all four corners white) turn dark in the dark theme and
   keep their hues, through a colour matrix in `templates/post.html`. Photographs
   are left alone.
@@ -149,6 +174,39 @@ has a character outside the `unicode-range` in `assets/math.css`. Checked in
 Chrome with ℵ. `assets/fonts/.maths-common.inputs` is a hash of that list and
 the original font, and `just test` fails when either has changed since the cut.
 
+## Hosting
+
+- `_headers` has seven rules however many posts there are (Cloudflare reads at
+  most 100). Two let giscus.app load the comments theme and the fonts; three
+  serve `/cv.txt`, `/writing/*.md` and `/projects/*.md` as UTF-8 text.
+- "Today" is the day in the `timezone` of `content/site.yaml`, whatever the
+  clock of the host is set to.
+- A post's comment thread is named by the first of its `aliases`, or by its own
+  path without the outer slashes, and only an exact name matches. Keep the first
+  alias of a post that has comments.
+- giscus loads `assets/giscus.css` into its own page from the address the site
+  is read at, so deploy previews use their own copy. If it cannot load, the
+  thread is unstyled but readable. That is what the preview shows in Chrome,
+  which keeps public sites such as giscus.app away from `127.0.0.1`.
+- The build adds the host of the newsletter form to the Content-Security-Policy.
+
+## Typst maths
+
+`just typst` alone writes `typst-math.json`. `just build` only reads it, and
+`just test` fails when it does not match the content exactly.
+
+- `marked` `solid` `dashed` `dotted` `double` `dim` are the marks that LaTeX
+  posts reach through `\color`, and `#tag("1.3")` numbers a display formula.
+  Typst's own colours stop the build. A new mark is a line in
+  `internal/typst/helpers.typ`, its assertion in `helpers_test.go` and its `.m-`
+  rule in `assets/math.css`.
+- The preview says when the installed Typst is not the version the file was made
+  with (0.15.1). Run `just typst` and review the diff and the specimen post.
+- Not matched to LaTeX: delimiters grow only around fractions, matrices and the
+  like, where LaTeX obeys `\left`; sub- and superscripts are set tighter; `:=`
+  is one character; `mat(align: …)` is ignored; a number is always centred on
+  its block; a long inline formula finds fewer places to break on a phone.
+
 ## Removing Typst
 
 Delete `internal/typst`, `cmd/site/typst.go`, `typst-math.json`, the `typst`
@@ -158,3 +216,20 @@ recipe and the Typst posts, then follow the compiler: `newTypesetter`,
 `internal/markdown/renderer.go`, and `formulas.go` beside it; `TypstCache` and
 `RefreshTypst` in `internal/publishing`; `Notation` in
 `internal/blog` and `internal/content`.
+
+## Known gaps
+
+- The newsletter form has never run against the real service.
+- Long posts exceed 70 KB of uncompressed HTML, CSS and JS, those with maths
+  most: MathML is verbose. The two longest are about 135 KB and 181 KB, of which
+  44 KB are CSS and JS; their HTML compresses to about 15 KB and 19 KB.
+- The feed is styled with CSS rather than XSLT, which browsers are retiring, so
+  addresses shown in it are not clickable.
+- The layout was checked in Chrome, Safari 27 and Firefox 151 on a Mac, at
+  desktop width and in a 390 px frame, and in Mobile Safari on an iOS 17.2
+  simulator; not on a physical phone, and not on iOS 18. Firefox shows no scroll
+  percentage in the status line.
+- Browsers from before mid-2024, which lack `light-dark()`, get the light theme
+  only and no theme switch. Safari before 26 lets a tall inline formula widen
+  its line.
+- Chrome leaves a little too much room after a square root.
