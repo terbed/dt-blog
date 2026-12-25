@@ -1,12 +1,11 @@
 ---
 title: Digital Holographic Microscopy
-date: 2024-11-26
+date: 2026-12-25
 summary: In this post, I introduce my project where we develop a digital holographic microscope.
-draft: true
 aliases: [/blog/projects/holodetect]
 ---
 
-Digital holography is a technique that allows the numerical reconstruction of the 3D volume from a 2D image capturing the interference pattern of coherent light scattered from the sample – called the hologram. Normal lighting conditions are not sufficient, the Sun emits incoherent light. But if we illuminate the sample with a laser it displays an unusual pattern (see examples below). It turns out, if we capture this pattern -- the amplitude of the light front at a plane -- then we can propagate it forward or backward numerically, simulating the light propagation. This enables reconstructing the space at different depths.
+Digital holography is a technique that allows the numerical reconstruction of the 3D volume from a 2D image capturing the interference pattern of coherent light scattered from the sample – called the hologram. Ordinary light is not enough, because sunlight is incoherent. But if we illuminate the sample with a laser it displays an unusual pattern (see examples below). It turns out, if we capture this pattern -- the intensity of the light at a plane -- then we can propagate it forward or backward numerically, simulating the light propagation. This enables reconstructing the space at different depths.
 
 ## Numerical refocusing
 
