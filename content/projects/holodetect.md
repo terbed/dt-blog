@@ -1,6 +1,6 @@
 ---
 title: Digital Holographic Microscopy
-date: 2026-12-25
+date: 2024-11-26
 summary: In this post, I introduce my project where we develop a digital holographic microscope.
 aliases: [/blog/projects/holodetect]
 ---
