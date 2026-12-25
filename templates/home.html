@@ -1,3 +1,8 @@
+{{define "head"}}
+{{- if .Site.Newsletter.Configured}}
+<script src="{{asset "subscribe.js"}}" defer></script>
+{{- end}}
+{{- end}}
 {{define "main"}}
 <article class="man">
 <h1>Name</h1>

@@ -289,6 +289,7 @@ main { flex: 1; padding-bottom: calc(3 * var(--line)); }
 
 .subscribe form { display: flex; gap: calc(2 * var(--ch)); margin-top: var(--line); }
 .subscribe input[type="email"] { flex: 1; min-width: 0; }
+.subscribe .answer:empty { display: none; }
 .honeypot { position: absolute; left: -200vw; }
 input { border: 0; border-radius: 0; background: var(--wash); color: inherit; padding-inline: var(--ch); appearance: none; }
 

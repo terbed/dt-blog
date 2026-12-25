@@ -1,0 +1,24 @@
+{
+  const form = document.querySelector(".subscribe form");
+  const answer = document.querySelector(".subscribe .answer");
+  const button = form.querySelector("button");
+
+  form.addEventListener("submit", async event => {
+    event.preventDefault();
+    button.disabled = true;
+    answer.textContent = "Appending…";
+    let reply = {};
+    try {
+      reply = await (await fetch(form.action, { method: "POST", body: new FormData(form) })).json();
+    } catch {}
+    if (!reply.success) {
+      button.disabled = false;
+      answer.textContent = reply.error?.message ?? "That did not go through. Please try again.";
+      return;
+    }
+    form.remove();
+    answer.textContent = reply.contact?.status === "PENDING"
+      ? "Almost there. Confirm your address from the email that is on its way."
+      : "Appended. New posts will reach your inbox.";
+  });
+}

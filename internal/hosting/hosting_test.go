@@ -66,6 +66,9 @@ func TestHeaders(t *testing.T) {
 		if !strings.Contains(got, "form-action 'self' https://eocampaign1.com;") {
 			t.Errorf("got %s", got)
 		}
+		if !strings.Contains(got, "connect-src 'self' https://eocampaign1.com;") {
+			t.Errorf("got %s", got)
+		}
 	})
 	t.Run("serve sources as text", func(t *testing.T) {
 		got := headers(t, blog.Newsletter{})

@@ -154,6 +154,12 @@ func TestTheNewsletterForm(t *testing.T) {
 		assertContains(t, page, `type="email" name="field_0"`)
 		assertContains(t, page, `name="hp" tabindex="-1"`)
 	})
+	t.Run("answers in the page", func(t *testing.T) {
+		assertLacks(t, home(t, site()), "subscribe.js")
+		page := home(t, configured)
+		assertContains(t, page, `<script src="/assets/subscribe.js" defer></script>`)
+		assertContains(t, page, `<p class="answer" role="status"></p>`)
+	})
 	t.Run("is not repeated under posts", func(t *testing.T) {
 		assertLacks(t, post(t, &pages.ComposerConfig{Site: configured}, markdown.Document{}), "<form")
 	})

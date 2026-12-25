@@ -51,13 +51,13 @@ var plainText = []string{"/cv.txt", blog.Writing.Path() + "*.md", blog.Projects.
 var sharedWithGiscus = []string{"/assets/giscus.*", "/assets/fonts/*"}
 
 func WriteHeaders(newsletter blog.Newsletter) ([]byte, error) {
-	formTargets := "'self'"
+	newsletterTargets := "'self'"
 	if newsletter.Configured() {
 		action, err := url.Parse(newsletter.Action)
 		if err != nil {
 			return nil, fmt.Errorf("newsletter.action: %w", err)
 		}
-		formTargets += " https://" + action.Host
+		newsletterTargets += " https://" + action.Host
 	}
 	policy := strings.Join([]string{
 		"default-src 'none'",
@@ -65,9 +65,9 @@ func WriteHeaders(newsletter blog.Newsletter) ([]byte, error) {
 		"style-src 'self' " + blog.GiscusOrigin,
 		"img-src 'self' data:",
 		"font-src 'self'",
-		"connect-src 'self'",
+		"connect-src " + newsletterTargets,
 		"frame-src " + blog.GiscusOrigin,
-		"form-action " + formTargets,
+		"form-action " + newsletterTargets,
 		"base-uri 'none'",
 		"frame-ancestors 'none'",
 	}, "; ")
