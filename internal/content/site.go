@@ -9,6 +9,7 @@ import (
 
 type siteFields struct {
 	Title       string     `yaml:"title"`
+	Wordmark    string     `yaml:"wordmark"`
 	Tagline     proseValue `yaml:"tagline"`
 	Manual      proseValue `yaml:"manual"`
 	Description proseValue `yaml:"description"`
@@ -49,8 +50,8 @@ func parseSite(file string, data []byte) (blog.Site, error) {
 		return blog.Site{}, err
 	}
 	switch {
-	case fields.Title == "" || fields.Author == "" || fields.Manual == "" || fields.Description == "" || fields.Language == "" || fields.Timezone.Location == nil || fields.Feed.Title == "":
-		return blog.Site{}, fmt.Errorf("%s:1: title, author, manual, description, language, timezone and feed.title are required", file)
+	case fields.Title == "" || fields.Wordmark == "" || fields.Author == "" || fields.Manual == "" || fields.Description == "" || fields.Language == "" || fields.Timezone.Location == nil || fields.Feed.Title == "":
+		return blog.Site{}, fmt.Errorf("%s:1: title, wordmark, author, manual, description, language, timezone and feed.title are required", file)
 	case !strings.HasPrefix(fields.BaseURL, "https://") || strings.HasSuffix(fields.BaseURL, "/"):
 		return blog.Site{}, fmt.Errorf("%s:1: base_url must start with https:// and not end with /", file)
 	case fields.Licence.Name == "" || !strings.HasPrefix(fields.Licence.URL, "https://"):
@@ -63,7 +64,7 @@ func parseSite(file string, data []byte) (blog.Site, error) {
 		return blog.Site{}, fmt.Errorf("%s:1: newsletter.email_field is required with an action", file)
 	}
 	return blog.Site{
-		Title: fields.Title, Tagline: string(fields.Tagline), Manual: string(fields.Manual), Description: string(fields.Description), Author: fields.Author,
+		Title: fields.Title, Wordmark: fields.Wordmark, Tagline: string(fields.Tagline), Manual: string(fields.Manual), Description: string(fields.Description), Author: fields.Author,
 		BaseURL: fields.BaseURL, Language: fields.Language, Zone: fields.Timezone.Location, FeedTitle: fields.Feed.Title, FormerCVs: fields.FormerCVs,
 		Licence:    blog.Licence(fields.Licence),
 		Social:     blog.Social(fields.Social),

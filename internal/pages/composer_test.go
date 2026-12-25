@@ -25,7 +25,7 @@ func composer(t *testing.T, cfg *pages.ComposerConfig) *pages.Composer {
 }
 
 func site() blog.Site {
-	return blog.Site{Title: "dt", Author: "Dániel Terbe", BaseURL: "https://terbe.dev", Language: "en", Description: "D", Giscus: blog.Giscus{Repository: "a/b"}}
+	return blog.Site{Title: "dt research blog", Wordmark: "dt", Author: "Dániel Terbe", BaseURL: "https://terbe.dev", Language: "en", Description: "D", Giscus: blog.Giscus{Repository: "a/b"}}
 }
 
 func post(t *testing.T, cfg *pages.ComposerConfig, document markdown.Document) string {
@@ -65,6 +65,33 @@ func TestPostMetadata(t *testing.T) {
 	if strings.Count(page, "</script>") != strings.Count(page, "<script") {
 		t.Error("the title escapes its script")
 	}
+}
+
+func TestTheTabIsTitledAfterTheSite(t *testing.T) {
+	t.Run("alone on the home page", func(t *testing.T) {
+		html, err := composer(t, &pages.ComposerConfig{Site: site()}).Home(pages.Home{})
+		if err != nil {
+			t.Fatal(err)
+		}
+		assertContains(t, string(html), `<title>dt research blog</title>`)
+		assertContains(t, string(html), `<meta property="og:site_name" content="dt research blog">`)
+	})
+	t.Run("after the page everywhere else", func(t *testing.T) {
+		html, err := composer(t, &pages.ComposerConfig{Site: site()}).Tags(nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		assertContains(t, string(html), `<title>tags – dt research blog</title>`)
+	})
+}
+
+func TestTheWordmarkIsNotTheTitle(t *testing.T) {
+	html, err := composer(t, &pages.ComposerConfig{Site: site()}).Home(pages.Home{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertContains(t, string(html), `aria-label="dt, home">dt</a>`)
+	assertContains(t, string(html), `<p>dt – Dániel Terbe, `)
 }
 
 func TestPostsStateTheirLicence(t *testing.T) {

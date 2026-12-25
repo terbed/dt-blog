@@ -4,6 +4,7 @@ import "time"
 
 type Site struct {
 	Title       string
+	Wordmark    string
 	Tagline     string
 	Manual      string
 	Description string

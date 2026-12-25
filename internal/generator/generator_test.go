@@ -52,7 +52,7 @@ func generateAt(ctx context.Context, cfg *generator.Config, contents fs.FS, mome
 
 func small() fstest.MapFS {
 	return fstest.MapFS{
-		"site.yaml":              {Data: []byte("title: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev\nlicence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")},
+		"site.yaml":              {Data: []byte("title: dt research blog\nwordmark: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev\nlicence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")},
 		"cv.yaml":                {Data: []byte("name: D\nheadline: H\nemail: d@e.f\n")},
 		"references.bib":         {Data: []byte("")},
 		"media/unfinished.txt":   {Data: []byte("")},

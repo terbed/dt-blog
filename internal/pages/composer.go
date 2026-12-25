@@ -114,7 +114,7 @@ func (f frame) Canonical() string { return f.Site.URL(f.Path) }
 
 func (f frame) HeadTitle() string {
 	if f.Title == "" {
-		return f.Site.Title + " – " + f.Site.Author
+		return f.Site.Title
 	}
 	return f.Title + " – " + f.Site.Title
 }

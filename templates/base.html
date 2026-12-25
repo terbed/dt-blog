@@ -43,7 +43,7 @@
 <body>
 <a class="skip" href="#site.main">Skip to the text</a>
 <header class="top">
-<a class="wordmark" href="/"{{if eq .Path "/"}} aria-current="page"{{end}} aria-label="dt, home">{{.Site.Title}}</a>
+<a class="wordmark" href="/"{{if eq .Path "/"}} aria-current="page"{{end}} aria-label="{{.Site.Wordmark}}, home">{{.Site.Wordmark}}</a>
 <nav aria-label="Site">
 {{- range .Nav}}
 <a href="{{.Path}}"{{if .Name}} aria-label="{{.Name}}"{{end}}{{if .Current}} aria-current="{{if eq .Path $.Path}}page{{else}}true{{end}}"{{end}}>{{.Label}}</a>

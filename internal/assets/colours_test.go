@@ -33,8 +33,8 @@ func TestTheFeedAndTheIconRepeatThePageColours(t *testing.T) {
 	assertRepeats(t, "feed.css", "rss { background: "+darkPaper+"; color: "+darkInk+"; }")
 	assertRepeats(t, "feed.css", "channel > description::after { color: "+darkDim+"; }")
 
-	assertRepeats(t, "favicon.svg", "<style>.b{fill:"+ink+"}.t{stroke:"+paper+"}")
-	assertRepeats(t, "favicon.svg", "{.b{fill:"+darkInk+"}.t{stroke:"+darkPaper+"}}")
+	assertRepeats(t, "favicon.svg", "<style>.b{fill:"+ink+"}.t{fill:"+paper+"}")
+	assertRepeats(t, "favicon.svg", "{.b{fill:"+darkInk+"}.t{fill:"+darkPaper+"}}")
 }
 
 func TestBrowsersWithoutLightDarkGetTheLightColours(t *testing.T) {

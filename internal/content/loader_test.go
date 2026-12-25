@@ -11,7 +11,7 @@ import (
 
 func site() fstest.MapFS {
 	return fstest.MapFS{
-		"site.yaml": {Data: []byte("title: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev\nlicence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")},
+		"site.yaml": {Data: []byte("title: dt research blog\nwordmark: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev\nlicence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")},
 		"cv.yaml":   {Data: []byte("name: D\nheadline: H\nemail: d@e.f\n")},
 
 		"references.bib": {Data: []byte("@book{Xie2016, title={B}, author={Xie, Yihui}, year={2016}}")},
@@ -119,16 +119,33 @@ func TestEveryBrokenFileIsReportedAtOnce(t *testing.T) {
 	assertFails(t, err, "posts/b.md:1: ")
 }
 
+func TestTheSiteHasATitleAndAWordmark(t *testing.T) {
+	loaded, err := content.NewLoader(&content.LoaderDeps{Files: site()}).Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	if loaded.Site.Title != "dt research blog" || loaded.Site.Wordmark != "dt" {
+		t.Errorf("got %q and %q", loaded.Site.Title, loaded.Site.Wordmark)
+	}
+}
+
+func TestASiteWithoutAWordmarkIsRefused(t *testing.T) {
+	files := site()
+	files["site.yaml"] = &fstest.MapFile{Data: []byte("title: dt research blog\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev\nlicence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")}
+	_, err := content.NewLoader(&content.LoaderDeps{Files: files}).Load()
+	assertFails(t, err, "content/site.yaml:1: title, wordmark, author")
+}
+
 func TestSiteAddressMustBeUsableAsAPrefix(t *testing.T) {
 	files := site()
-	files["site.yaml"] = &fstest.MapFile{Data: []byte("title: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev/\nlicence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")}
+	files["site.yaml"] = &fstest.MapFile{Data: []byte("title: dt research blog\nwordmark: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev/\nlicence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")}
 	_, err := content.NewLoader(&content.LoaderDeps{Files: files}).Load()
 	assertFails(t, err, "base_url")
 }
 
 func TestTheLicenceNeedsAnAddress(t *testing.T) {
 	files := site()
-	files["site.yaml"] = &fstest.MapFile{Data: []byte("title: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev\nlicence: {name: L}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")}
+	files["site.yaml"] = &fstest.MapFile{Data: []byte("title: dt research blog\nwordmark: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\ntimezone: Europe/Budapest\nbase_url: https://terbe.dev\nlicence: {name: L}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")}
 	_, err := content.NewLoader(&content.LoaderDeps{Files: files}).Load()
 	assertFails(t, err, "content/site.yaml:1: licence needs a name and a url")
 }
@@ -139,18 +156,18 @@ func loadFiles(files fstest.MapFS) (content.Content, error) {
 
 func withZone(line string) fstest.MapFS {
 	files := site()
-	files["site.yaml"] = &fstest.MapFile{Data: []byte("title: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\nbase_url: https://terbe.dev\n" + line + "licence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")}
+	files["site.yaml"] = &fstest.MapFile{Data: []byte("title: dt research blog\nwordmark: dt\nauthor: D\nmanual: M\ndescription: X\nlanguage: en\nbase_url: https://terbe.dev\n" + line + "licence: {name: L, url: 'https://example.com/by/'}\ngiscus: {repo: a/b}\nfeed: {title: F}\n")}
 	return files
 }
 
 func TestTheTimezoneIsCheckedAtItsLine(t *testing.T) {
 	t.Run("a zone that does not exist", func(t *testing.T) {
 		_, err := loadFiles(withZone("timezone: Europe/Budapset\n"))
-		assertFails(t, err, `content/site.yaml:7: "Europe/Budapset" is not a time zone like Europe/Budapest`)
+		assertFails(t, err, `content/site.yaml:8: "Europe/Budapset" is not a time zone like Europe/Budapest`)
 	})
 	t.Run("the zone of whatever machine builds", func(t *testing.T) {
 		_, err := loadFiles(withZone("timezone: Local\n"))
-		assertFails(t, err, `content/site.yaml:7: "Local" is not a time zone like Europe/Budapest`)
+		assertFails(t, err, `content/site.yaml:8: "Local" is not a time zone like Europe/Budapest`)
 	})
 	t.Run("no zone", func(t *testing.T) {
 		_, err := loadFiles(withZone(""))

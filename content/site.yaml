@@ -1,6 +1,8 @@
-# Identity. The tagline follows the author on the home page and the manual fills
+# Identity. The title names the site in the browser tab and the wordmark in the
+# top bar. The tagline follows the author on the home page and the manual fills
 # its DESCRIPTION; the description is the site's meta description.
-title: dt
+title: dt research blog
+wordmark: dt
 tagline: in small increments
 manual: >-
   Welcome to my research blog. This is where I write about mostly technical
