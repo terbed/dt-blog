@@ -46,6 +46,34 @@ func TestRasterFigures(t *testing.T) {
 	})
 }
 
+func TestAnimatedWebP(t *testing.T) {
+	header := []byte("RIFF\x16\x00\x00\x00WEBPVP8X\x0a\x00\x00\x00\x02\x00\x00\x00\x2b\x01\x00\xc7\x00\x00")
+	still := bytes.Clone(header)
+	still[20] = 0
+	library := media.NewLibrary(&media.LibraryDeps{Files: fstest.MapFS{
+		"sweep.webp": {Data: header},
+		"still.webp": {Data: still},
+		"cut.webp":   {Data: header[:29]},
+	}})
+
+	t.Run("an animation has the size of its canvas", func(t *testing.T) {
+		figure, err := library.Figure("/media/sweep.webp")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if figure != (media.Figure{Kind: media.Raster, Width: 300, Height: 200}) {
+			t.Errorf("got %+v", figure)
+		}
+	})
+	t.Run("a still or truncated file is an error", func(t *testing.T) {
+		for _, name := range []string{"still.webp", "cut.webp"} {
+			if _, err := library.Figure("/media/" + name); err == nil {
+				t.Errorf("%s was accepted", name)
+			}
+		}
+	})
+}
+
 func TestDrawingsKeepOnlyTheirMarkup(t *testing.T) {
 	library := media.NewLibrary(&media.LibraryDeps{Files: fstest.MapFS{
 		"a.svg": {Data: []byte("<?xml version=\"1.0\"?>\n<svg viewBox=\"0 0 1 1\"></svg>\n")},

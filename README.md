@@ -70,6 +70,7 @@ The body is CommonMark and GFM, with:
 | Maths | `$x$` on one line, `$$` on lines of their own; `\tag{1.3}`, `align*` |
 | Abbreviation | `<abbr title="Exponential moving average">EMA</abbr>` |
 | Figure | `![what it shows](/media/<slug>/plot.png "Caption")` |
+| Animation | an animated WebP, as a figure or in a table cell |
 | Callout | `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION` |
 | Code | ```` ```python title="a.py" hl="4-5,9" ```` |
 | Private note | `<!-- … -->` is left out of the site, though not out of the repository |

@@ -71,6 +71,9 @@ func (l *Library) load(url string) (Figure, error) {
 	if path.Ext(name) == ".svg" {
 		return drawing(url, data)
 	}
+	if path.Ext(name) == ".webp" {
+		return animation(url, data)
+	}
 	decoded, _, err := image.Decode(bytes.NewReader(data))
 	if err != nil {
 		return Figure{}, fmt.Errorf("image %s: %w", url, err)
@@ -88,6 +91,22 @@ func drawing(url string, data []byte) (Figure, error) {
 		return Figure{}, fmt.Errorf("image %s has a <style> element or a style attribute, which the Content-Security-Policy blocks; use attributes such as fill", url)
 	}
 	return Figure{Kind: Drawing, Markup: strings.TrimSpace(string(data[start:]))}, nil
+}
+
+// animation reads the canvas size from the VP8X header, as the standard library has no WebP decoder.
+func animation(url string, data []byte) (Figure, error) {
+	const (
+		headerSize   = 30
+		animatedFlag = 0x02
+	)
+	if len(data) < headerSize || string(data[:4]) != "RIFF" || string(data[8:16]) != "WEBPVP8X" || data[20]&animatedFlag == 0 {
+		return Figure{}, fmt.Errorf("image %s is not an animated WebP; use PNG or JPEG for still images", url)
+	}
+	return Figure{Kind: Raster, Width: 1 + uint24(data[24:27]), Height: 1 + uint24(data[27:30])}, nil
+}
+
+func uint24(data []byte) int {
+	return int(data[0]) | int(data[1])<<8 | int(data[2])<<16
 }
 
 // onPaper recognises plots: all four corners are white or transparent.
