@@ -9,11 +9,11 @@
     answer.textContent = "Appending…";
     let reply = {};
     try {
-      reply = await (await fetch(form.action, { method: "POST", body: new FormData(form) })).json();
+      reply = await (await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) })).json();
     } catch {}
     if (!reply.success) {
       button.disabled = false;
-      answer.textContent = reply.error?.message ?? "That did not go through. Please try again.";
+      answer.textContent = reply.error?.code === "INVALID_PARAMETERS" ? "That address does not look right." : "That did not go through. Please try again.";
       return;
     }
     form.remove();
