@@ -32,10 +32,10 @@ social:
 # Giscus: ids come from https://giscus.app; while any is empty, posts link to
 # the repository's discussions instead.
 giscus:
-  repo: terbed/devblog
-  repo_id: R_kgDOMsxgcw
+  repo: terbed/dt-blog
+  repo_id: R_kgDOWgRi6A
   category: Announcements
-  category_id: DIC_kwDOMsxgc84CiOJo
+  category_id: DIC_kwDOWgRi6M4DObj0
 
 # Newsletter: a plain HTML form POST; an empty action means no form is rendered.
 # The values come from the embed code of an EmailOctopus form: action is the
