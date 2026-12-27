@@ -10,6 +10,7 @@ type Site struct {
 	Description string
 	Author      string
 	BaseURL     string
+	Source      string
 	Language    string
 	Zone        *time.Location
 	Licence     Licence

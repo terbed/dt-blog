@@ -11,6 +11,9 @@ manual: >-
 description: Long notes on machine learning, computer vision, holography and quantitative finance by Dániel Terbe, set in plain text with the maths left in.
 author: Dániel Terbe
 base_url: https://terbe.dev
+
+# The repository of this site, linked from the home page.
+source: https://github.com/terbed/dt-blog
 language: en-US
 
 # A post dated today is out from midnight here, wherever the site is built.

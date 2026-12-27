@@ -15,6 +15,7 @@ type siteFields struct {
 	Description proseValue `yaml:"description"`
 	Author      string     `yaml:"author"`
 	BaseURL     string     `yaml:"base_url"`
+	Source      string     `yaml:"source"`
 	Language    string     `yaml:"language"`
 	Timezone    zoneValue  `yaml:"timezone"`
 	Licence     struct {
@@ -54,6 +55,8 @@ func parseSite(file string, data []byte) (blog.Site, error) {
 		return blog.Site{}, fmt.Errorf("%s:1: title, wordmark, author, manual, description, language, timezone and feed.title are required", file)
 	case !strings.HasPrefix(fields.BaseURL, "https://") || strings.HasSuffix(fields.BaseURL, "/"):
 		return blog.Site{}, fmt.Errorf("%s:1: base_url must start with https:// and not end with /", file)
+	case fields.Source != "" && !strings.HasPrefix(fields.Source, "https://"):
+		return blog.Site{}, fmt.Errorf("%s:1: source must start with https://", file)
 	case fields.Licence.Name == "" || !strings.HasPrefix(fields.Licence.URL, "https://"):
 		return blog.Site{}, fmt.Errorf("%s:1: licence needs a name and a url that starts with https://", file)
 	case fields.Giscus.Repo == "":
@@ -65,7 +68,7 @@ func parseSite(file string, data []byte) (blog.Site, error) {
 	}
 	return blog.Site{
 		Title: fields.Title, Wordmark: fields.Wordmark, Tagline: string(fields.Tagline), Manual: string(fields.Manual), Description: string(fields.Description), Author: fields.Author,
-		BaseURL: fields.BaseURL, Language: fields.Language, Zone: fields.Timezone.Location, FeedTitle: fields.Feed.Title, FormerCVs: fields.FormerCVs,
+		BaseURL: fields.BaseURL, Source: fields.Source, Language: fields.Language, Zone: fields.Timezone.Location, FeedTitle: fields.Feed.Title, FormerCVs: fields.FormerCVs,
 		Licence:    blog.Licence(fields.Licence),
 		Social:     blog.Social(fields.Social),
 		Giscus:     blog.Giscus{Repository: fields.Giscus.Repo, RepositoryID: fields.Giscus.RepoID, Category: fields.Giscus.Category, CategoryID: fields.Giscus.CategoryID},

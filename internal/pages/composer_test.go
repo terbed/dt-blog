@@ -174,6 +174,15 @@ func TestTheHomePageGivesAContactAddress(t *testing.T) {
 	assertLacks(t, page, "Bugs")
 }
 
+func TestSeeAlsoLinksTheSourceAndRepeatsNothingAbove(t *testing.T) {
+	open := site()
+	open.Source = "https://example.com/source"
+	_, seeAlso, _ := strings.Cut(home(t, open), `<h2>See also</h2>`)
+	assertContains(t, seeAlso, `<a href="/cv.txt">cv.txt</a>, <a href="https://example.com/source">source</a>, `)
+	assertLacks(t, seeAlso, `href="/feed.xml"`)
+	assertLacks(t, seeAlso, `href="/tags/"`)
+}
+
 func TestThePreviewIsNotIndexed(t *testing.T) {
 	assertContains(t, post(t, &pages.ComposerConfig{Site: site(), Preview: true}, markdown.Document{}), `<meta name="robots" content="noindex">`)
 }
