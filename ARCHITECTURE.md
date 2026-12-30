@@ -116,8 +116,7 @@ follow.
 - **IBM Plex Mono** was chosen over JetBrains Mono, Commit Mono and iA Writer
   Mono after setting the same paragraphs of the moving-average post in each. Its
   slab serifs fill the holes monospacing leaves around `i`, `l` and `r`, so
-  lines read as words; it has a true italic; and **IBM Plex Math** is drawn to
-  match it.
+  lines read as words, and it has a true italic.
 - **Sentences are set in iA Writer Duo**, the same drawing with a cell and a
   half for `m`, `w`, `M` and `W`: paragraphs, lists, quotations, callouts,
   captions and margin notes in the body of a post or page. Whatever the
@@ -143,6 +142,23 @@ follow.
   caption. Running text starts on the line under a subsection heading; an
   equation, a figure or a listing keeps its line of space there. The level
   under a subsection is semibold italic.
+- **Formulas are set in Concrete Math**, at 1.1 times the size of the text. It
+  is Knuth's Computer Modern with strokes of nearly one thickness, made for the
+  book Concrete Mathematics, and the sentences are drawn the same way. At that
+  size its stems weigh what the text's do, its lowercase stands a little lower
+  than the text's and its digits a little taller. It was compared on the same
+  pages with IBM Plex Math, New Computer Modern, Latin Modern, STIX Two,
+  Libertinus, TeX Gyre Pagella, Euler and Fira.
+- **LaTeX and Typst reach the page as the same MathML**, repaired where a
+  browser would set it badly. A prime is a superscript, because maths fonts draw
+  it large and low and raise a smaller one there. Signs and relations close up
+  in an index, a power or a limit, and a slash takes no space, as in TeX. The
+  accent of one letter is a mark with a width of its own, since Chrome sets a
+  combining mark beside its letter; over several letters a hat or an arrow
+  stretches, a bar is a rule drawn by the stylesheet, and a tilde stays small.
+  Chrome also sets a bar or a hat on its letter, in every font tried, so the
+  letter under an accent is padded above. The repairs are in `internal/mathml`,
+  and what only Typst needs is in `internal/typst/adapt.go`.
 - **A display equation is centred on the text column**, numbered or not, so
   every one has the same centre. Its number stands in the six columns between
   the text and the block measure. An equation wider than the column starts at
@@ -203,8 +219,9 @@ zone database.
 ## Fonts
 
 SIL OFL 1.1, from
-[github.com/IBM/plex](https://github.com/IBM/plex) and
-[github.com/iaolo/iA-Fonts](https://github.com/iaolo/iA-Fonts), licences beside
+[github.com/IBM/plex](https://github.com/IBM/plex),
+[github.com/iaolo/iA-Fonts](https://github.com/iaolo/iA-Fonts) and
+[ctan.org/pkg/concmath-otf](https://ctan.org/pkg/concmath-otf), licences beside
 them. `P` is `https://raw.githubusercontent.com/IBM/plex/master/packages` and `A`
 is `https://raw.githubusercontent.com/iaolo/iA-Fonts/master`.
 
@@ -212,19 +229,20 @@ is `https://raw.githubusercontent.com/iaolo/iA-Fonts/master`.
 |---|---|
 | `assets/fonts/IBMPlexMono-{Regular,SemiBold}-{Latin1,Latin2,Pi}.woff2`, `…-{Italic,SemiBoldItalic}-{Latin1,Latin2}.woff2` | `P/plex-mono/fonts/split/woff2/` (same names) |
 | `assets/fonts/iAWriterDuoV.woff2`, `iAWriterDuoV-Italic.woff2` | `A/iA Writer Duo/Variable/` (same names, `.ttf`), each compressed by `fonttools ttLib.woff2 compress`: outlines, names and every other table are as published, and only the digital signature, which WOFF2 cannot carry, is gone |
-| `assets/fonts/IBMPlexMath-Regular.woff2` | `P/plex-math/fonts/complete/woff2/` |
-| `assets/fonts/maths-common.woff2` | cut by `just mathfont` from the file above, which is the unmodified original. The licence reserves the name "Plex", so neither this file nor its CSS family, `Maths`, uses it. |
+| `assets/fonts/Concrete-Math.otf` | the concmath-otf package, version 0.25 (same name) |
+| `assets/fonts/maths-common.woff2` | cut by `just mathfont` from the file above, which is the unmodified original. The licence reserves the name "Concrete Math", so neither this file nor its CSS family, `Maths`, uses it. |
 | `internal/cvpdf/fonts/IBMPlexMono-{Regular,SemiBold}.ttf` | `P/plex-mono/fonts/complete/ttf/` |
 
-The Plex files are unmodified but for `maths-common.woff2`. Latin2 covers Latin
-Extended-A, Pi the box-drawing characters. Duo's two files hold every weight
-from 400 to 700 and are whole, 51 and 50 KB; only a post, a project or the about
-page fetches them, the upright one ahead of the text. Of the Plex files the
-browser fetches only the ranges a page uses, and maths only on pages with maths: the
-common characters in 68 KB, and the complete font (402 KB) as well if a formula
-has a character outside the `unicode-range` in `assets/math.css`. Checked in
-Chrome with ℵ. `assets/fonts/.maths-common.inputs` is a hash of that list and
-the original font, and `just test` fails when either has changed since the cut.
+The Plex and Concrete files are unmodified but for `maths-common.woff2`. Latin2
+covers Latin Extended-A, Pi the box-drawing characters. Duo's two files hold
+every weight from 400 to 700 and are whole, 51 and 50 KB; only a post, a project
+or the about page fetches them, the upright one ahead of the text. Of the Plex
+files the browser fetches only the ranges a page uses, and maths only on pages
+with maths: the common characters in 49 KB, and the complete font (228 KB) as
+well if a formula has a character outside the `unicode-range` in
+`assets/math.css`. Checked in Chrome with ℚ. `assets/fonts/.maths-common.inputs`
+is a hash of that list and the original font, and `just test` fails when either
+has changed since the cut.
 
 ## Hosting
 
@@ -249,7 +267,8 @@ the original font, and `just test` fails when either has changed since the cut.
 
 - `marked` `solid` `dashed` `dotted` `double` `dim` are the marks that LaTeX
   posts reach through `\color`, and `#tag("1.3")` numbers a display formula.
-  Typst's own colours stop the build. A new mark is a line in
+  `overline` and `underline` are the site's too, because Typst leaves its own
+  out of the MathML. Typst's own colours stop the build. A new mark is a line in
   `internal/typst/helpers.typ`, its assertion in `helpers_test.go` and its `.m-`
   rule in `assets/math.css`.
 - The preview says when the installed Typst is not the version the file was made

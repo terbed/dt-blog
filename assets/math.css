@@ -1,7 +1,7 @@
 @font-face {
   font-family: "Maths";
   font-display: swap;
-  src: url("fonts/IBMPlexMath-Regular.woff2") format("woff2");
+  src: url("fonts/Concrete-Math.otf") format("opentype");
 }
 
 /* Declared last, so it serves every character it lists. After changing the list, run just mathfont. */
@@ -9,11 +9,11 @@
   font-family: "Maths";
   font-display: swap;
   src: url("fonts/maths-common.woff2") format("woff2");
-  unicode-range: U+20-7E, U+A0-FF, U+391-3F5, U+2016, U+2026, U+2032-2033, U+210E, U+2115, U+211D, U+2124, U+2190-2195, U+21D0-21D4, U+2200-222E, U+2243-2265, U+226A-226B, U+2282-2287, U+2295-2297, U+22A2-22A5, U+22C0-22C5, U+22EE-22F1, U+2308-230B, U+23DE-23DF, U+27E8-27E9, U+27F5-27FA, U+1D400-1D467, U+1D6FC-1D71B;
+  unicode-range: U+20-7E, U+A0-FF, U+2C7, U+2D8-2DA, U+302, U+391-3F5, U+2016, U+2026, U+2032-2034, U+20D7, U+210E, U+2115, U+211D, U+2124, U+2190-2195, U+21D0-21D4, U+2200-222E, U+2243-2265, U+226A-226B, U+2282-2287, U+2295-2297, U+22A2-22A5, U+22C0-22C5, U+22EE-22F1, U+2308-230B, U+23DE-23DF, U+27E8-27E9, U+27F5-27FA, U+1D400-1D467, U+1D6FC-1D71B;
 }
 
 /* Safari hangs an opening bracket out of its token when the paragraph hangs punctuation. */
-math { font-family: "Maths", "STIX Two Math", math; font-size: 1.05em; font-weight: 400; word-spacing: normal; hanging-punctuation: none; }
+math { font-family: "Maths", "STIX Two Math", math; font-size: 1.1em; font-weight: 400; word-spacing: normal; hanging-punctuation: none; }
 math[display="inline"] { margin-block: -0.6em; }
 /* Safari before 26 sets a formula with a negative margin above its line; there it keeps its own height. */
 @supports (font: -apple-system-body) and (not (text-wrap: pretty)) { math[display="inline"] { margin-block: 0; } }

@@ -23,7 +23,7 @@ func TestTheMathsFontIsCutToTheListInTheStylesheet(t *testing.T) {
 	if len(lists) != 1 {
 		t.Fatalf("assets/math.css has %d unicode-range lines, and just mathfont expects one", len(lists))
 	}
-	inputs := sha256.Sum256(append(lists[0][1], read(t, "fonts/IBMPlexMath-Regular.woff2")...))
+	inputs := sha256.Sum256(append(lists[0][1], read(t, "fonts/Concrete-Math.otf")...))
 	if recorded := strings.TrimSpace(string(read(t, "fonts/.maths-common.inputs"))); recorded != hex.EncodeToString(inputs[:]) {
 		t.Error("assets/fonts/maths-common.woff2 was cut from another character list or font; run `just mathfont`")
 	}

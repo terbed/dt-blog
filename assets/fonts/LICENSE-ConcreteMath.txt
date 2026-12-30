@@ -1,8 +1,17 @@
-Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+CMUConcrete-Roman  (cmunorm.otf) converted by Andrey V. Panov from TeX fonts.
+CMUConcrete-Italic (cmunoti.otf) converted by Andrey V. Panov from TeX fonts.
+CMUConcrete-Bold   (cmunobx.otf) converted by Andrey V. Panov from TeX fonts.
+CMUConcrete-BoldItalic (cmunobi.otf) converted by Andrey V. Panov from TeX fonts.
+Copyright (c) 1999, concmath package v2 Math fonts by Ulrik Vieth.
+
+Concrete-Math (c) 2022-2023 Daniel Flipo
+
+Copyright (c) 2022-2023, Daniel Flipo (<URL|email>),
+with Reserved Font Name Concrete Math.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
-
-This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
 
 
 -----------------------------------------------------------

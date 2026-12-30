@@ -59,11 +59,11 @@ mathfont:
     #!/usr/bin/env bash
     set -euo pipefail
     characters="$(sed -n 's/^ *unicode-range: \(.*\);$/\1/p' assets/math.css)"
-    uv run --no-project --with fonttools==4.69.1 --with brotli==1.2.1 pyftsubset assets/fonts/IBMPlexMath-Regular.woff2 \
+    uv run --no-project --with fonttools==4.69.1 --with brotli==1.2.1 pyftsubset assets/fonts/Concrete-Math.otf \
         --unicodes="$characters" \
         --layout-features=ssty,dtls,flac,ccmp,kern,mark,mkmk --name-IDs=0,13,14 --drop-tables+=meta \
         --flavor=woff2 --output-file=assets/fonts/maths-common.woff2
-    { printf '%s' "$characters"; cat assets/fonts/IBMPlexMath-Regular.woff2; } | shasum -a 256 | cut -c1-64 > assets/fonts/.maths-common.inputs
+    { printf '%s' "$characters"; cat assets/fonts/Concrete-Math.otf; } | shasum -a 256 | cut -c1-64 > assets/fonts/.maths-common.inputs
 
 # Link Helix to the preview; the editor starts this itself
 lsp: _compile
