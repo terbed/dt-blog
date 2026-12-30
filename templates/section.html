@@ -6,11 +6,7 @@
 
 {{define "main"}}
 {{- with .Body}}
-<h1 class="path"><a href="/" aria-label="Home">~</a>/{{.Section.Name}}</h1>
-{{- with .Tags}}
-<p class="filter"><a class="counted" href="{{$.Body.Section.Path}}" data-tag="" aria-current="true">all</a>({{len $.Body.Posts}}), {{template "counted" .}}</p>
-{{- end}}
-<p class="total" role="status">total {{len .Posts}}, {{thousands .Words}} words</p>
+<h1 class="visually-hidden">{{.Section.Name}}</h1>
 <ol class="log">
 {{- range .Posts}}
 <li data-tags="{{join .Tags " "}}" data-words="{{.Words}}">
@@ -26,5 +22,9 @@
 </li>
 {{- end}}
 </ol>
+<p class="total" role="status">total {{len .Posts}}, {{thousands .Words}} words</p>
+{{- with .Tags}}
+<p class="filter"><a class="counted" href="{{$.Body.Section.Path}}" data-tag="" aria-current="true">all</a>({{len $.Body.Posts}}), {{template "counted" .}}</p>
+{{- end}}
 {{- end}}
 {{end}}

@@ -216,7 +216,7 @@ button { border: 0; background: none; color: inherit; cursor: pointer; }
 .top nav a { color: var(--dim); }
 .top nav [aria-current] { color: var(--ink); font-weight: 600; }
 .top nav a:hover { color: var(--paper); }
-.wordmark { font-weight: 600; }
+.top .wordmark { margin-right: 0; background: var(--ink); color: var(--paper); font-weight: 600; }
 .top .theme { margin-left: auto; color: var(--dim); }
 .theme:hover { color: var(--paper); }
 
@@ -283,7 +283,8 @@ main { flex: 1; padding-bottom: calc(3 * var(--line)); }
 .counted:hover, .counted[aria-current] { background: var(--ink); color: var(--paper); }
 .path a { text-decoration: none; }
 .path + * { margin-top: var(--line); }
-.filter, .total { margin-bottom: var(--line); }
+.total { margin-top: calc(2 * var(--line)); }
+.filter { margin-top: var(--line); }
 
 .ls li { display: grid; grid-template-columns: calc(10 * var(--ch)) calc(6 * var(--ch)) 1fr; column-gap: calc(2 * var(--ch)); }
 :is(.ls, .log h2, .matches h2) a { text-decoration-color: transparent; }
