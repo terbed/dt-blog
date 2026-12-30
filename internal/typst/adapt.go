@@ -13,11 +13,8 @@ import (
 const heightOfExponents = "math-shift:"
 
 func adapt(node *mathml.Node) error {
-	if style, styled := node.Attributes["style"]; styled {
-		if !strings.HasPrefix(style, heightOfExponents) {
-			return fmt.Errorf("typst wants the inline style %q, which the site does not allow", style)
-		}
-		delete(node.Attributes, "style")
+	if style, styled := node.Attributes["style"]; styled && !strings.HasPrefix(style, heightOfExponents) {
+		return fmt.Errorf("typst wants the inline style %q, which the site does not allow", style)
 	}
 	switch {
 	case node.Name == "math" && node.Attributes["display"] == "":

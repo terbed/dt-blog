@@ -2,7 +2,6 @@ package mathml
 
 import (
 	"slices"
-	"strconv"
 	"strings"
 	"unicode/utf8"
 )
@@ -16,7 +15,7 @@ const (
 )
 
 var narrowAccents = map[string]string{
-	"`": "`", "\u0300": "`", "´": "´", "\u0301": "´", hat: hat, "\u0302": hat, "~": "~", "\u0303": "~", "\u0360": "~",
+	"`": "`", "\u0300": "`", "´": "´", "\u0301": "´", hat: hat, wideHat: hat, "~": "~", "\u0303": "~", "\u0360": "~",
 	bar: bar, "\u0304": bar, "\u0305": bar, "‾": bar, "˘": "˘", "\u0306": "˘", "˙": "˙", "\u0307": "˙",
 	"¨": "¨", "\u0308": "¨", "˚": "˚", "\u030A": "˚", "ˇ": "ˇ", "\u030C": "ˇ", "\u20D7": "\u20D7", "→": "\u20D7",
 }
@@ -26,10 +25,6 @@ func (n *Node) isRow() bool {
 }
 
 func (n *Node) repairRow() {
-	if !n.isRow() {
-		return
-	}
-	n.groupBraces()
 	var children []*Node
 	for _, child := range n.Children {
 		last := len(children) - 1
@@ -66,7 +61,7 @@ func (n *Node) groupBraces() {
 			open = append(open, len(children))
 		case len(open) > 0 && child.isOperator("}"):
 			open = open[:len(open)-1]
-		case len(open) > 0 && child.isScriptOn("}"):
+		case len(open) > 0 && child.isScript() && child.Children[0].isOperator("}"):
 			start := open[len(open)-1]
 			open = open[:len(open)-1]
 			child.Children[0] = element("mrow", append(slices.Clone(children[start:]), child.Children[0])...)
@@ -77,15 +72,13 @@ func (n *Node) groupBraces() {
 	n.Children = children
 }
 
-func (n *Node) isScriptOn(operator string) bool {
-	return (n.Name == "msub" || n.Name == "msup" || n.Name == "msubsup") && n.Children[0].isOperator(operator)
-}
+func (n *Node) isScript() bool { return n.Name == "msub" || n.Name == "msup" || n.Name == "msubsup" }
 
 func (n *Node) isOperator(text string) bool { return n.Name == "mo" && n.Text == text }
 
 // Treeblood reads the full stop in x^2. as the decimal point of the exponent.
 func (n *Node) releaseFullStop() bool {
-	if n.Name != "msup" && n.Name != "msub" && n.Name != "msubsup" {
+	if !n.isScript() {
 		return false
 	}
 	script := n.Children[len(n.Children)-1]
@@ -115,7 +108,7 @@ func (n *Node) sizeDelimiter() {
 		n.Attributes["lspace"], n.Attributes["rspace"] = "0.1em", "0.1em"
 	}
 	operator := *n
-	*n = Node{Name: "mrow", Attributes: map[string]string{}, Children: []*Node{&operator}}
+	*n = *element("mrow", &operator)
 }
 
 // Chrome sets a combining mark, which has no width, to the left of its letter,
@@ -136,14 +129,14 @@ func (n *Node) fitAccent() {
 	if !known {
 		return
 	}
-	wide := utf8.RuneCountInString(base.plainText()) > 1
-	switch {
+	mark.Text, mark.Attributes["stretchy"] = narrow, "true"
+	switch wide := utf8.RuneCountInString(base.plainText()) > 1; {
 	case wide && narrow == bar:
 		n.drawAsRule("m-over")
 	case wide && narrow == hat:
-		mark.Text, mark.Attributes["stretchy"] = wideHat, "true"
-	default:
-		mark.Text, mark.Attributes["stretchy"] = narrow, strconv.FormatBool(!strings.Contains(missingInTheFont, narrow))
+		mark.Text = wideHat
+	case strings.Contains(missingInTheFont, narrow):
+		mark.Attributes["stretchy"] = "false"
 	}
 }
 

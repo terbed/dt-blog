@@ -36,8 +36,11 @@ func (n *Node) Refine() error {
 	n.unwrapSemantics()
 	n.sizeDelimiter()
 	n.fitAccent()
-	n.repairRow()
-	n.raisePrimes()
+	if n.isRow() {
+		n.groupBraces()
+		n.repairRow()
+		n.raisePrimes()
+	}
 	n.promoteNamedFunctions()
 	n.markPrimes()
 	n.tightenSigns()
@@ -101,9 +104,6 @@ func (n *Node) promoteNamedFunctions() {
 // superscript, so a prime is always set as one. Treeblood writes it beside its
 // letter, and hangs on it the index or the power that follows.
 func (n *Node) raisePrimes() {
-	if !n.isRow() {
-		return
-	}
 	var children []*Node
 	for _, child := range n.Children {
 		if last := len(children) - 1; last >= 0 && children[last].takesPrime() {
@@ -139,7 +139,7 @@ func element(name string, children ...*Node) *Node {
 }
 
 func (n *Node) takesPrime() bool {
-	return n.Name != "mspace" && (n.Name != "mo" || n.Text != "" && strings.Contains(")]}|", n.Text))
+	return n.isOperand() || n.Name == "mo" && n.Text != "" && strings.Contains(")]}|", n.Text)
 }
 
 func (n *Node) markPrimes() {

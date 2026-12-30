@@ -39,7 +39,7 @@ func (n *Node) isRelation() bool {
 }
 
 func (n *Node) nesting() int {
-	if n.Name == "msup" || n.Name == "msub" || n.Name == "msubsup" {
+	if n.isScript() {
 		return n.Children[0].nesting()
 	}
 	switch {
