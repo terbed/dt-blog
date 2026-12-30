@@ -49,6 +49,9 @@
 <a href="{{.Path}}"{{if .Name}} aria-label="{{.Name}}"{{end}}{{if .Current}} aria-current="{{if eq .Path $.Path}}page{{else}}true{{end}}"{{end}}>{{.Label}}</a>
 {{- end}}
 </nav>
+{{- with .Site.Source}}
+<a class="source" href="{{.}}" aria-label="Source of this site">source</a>
+{{- end}}
 <button class="theme" type="button" hidden>dark</button>
 </header>
 <main id="site.main" tabindex="-1">
