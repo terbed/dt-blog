@@ -28,6 +28,11 @@ func TestTextPutsAFormulaOnOneLine(t *testing.T) {
 	t.Run("accents and braces", func(t *testing.T) {
 		assertText(t, `<mover><mi>y</mi><mo>^</mo></mover>`, "y\u0302")
 		assertText(t, `<munder><munder><mi>a</mi><mo>⏟</mo></munder><mi>n</mi></munder>`, "a_n")
+		assertText(t, `<mover accent="true"><mrow><mi>x</mi><mi>y</mi></mrow><mo>^</mo></mover>`, "xy\u0302")
+	})
+	t.Run("primes", func(t *testing.T) {
+		assertText(t, `<mi>f</mi><mo>′</mo><mo>(</mo><mi>x</mi><mo>)</mo>`, "f′(x)")
+		assertText(t, `<mi>x</mi><msub><mo>'</mo><mi>n</mi></msub>`, "x′_n")
 	})
 	t.Run("rows", func(t *testing.T) {
 		assertText(t, `<mtable><mtr><mtd><mi>a</mi></mtd><mtd><mo>=</mo><mi>b</mi></mtd></mtr><mtr><mtd><mi>c</mi></mtd></mtr></mtable>`, "a = b; c")

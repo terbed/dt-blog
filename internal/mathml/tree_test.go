@@ -47,3 +47,10 @@ func TestOnlyOneFormulaIsRead(t *testing.T) {
 		t.Error("accepted an open element")
 	}
 }
+
+func TestTheBraceOverATermIsRead(t *testing.T) {
+	got := parse(t, `<mover><mi>a</mi><mo>&OverBrace;</mo></mover>`).String()
+	if got != `<math><mrow><mover><mi>a</mi><mo>⏞</mo></mover></mrow></math>` {
+		t.Errorf("got %s", got)
+	}
+}

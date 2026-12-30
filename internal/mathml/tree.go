@@ -16,8 +16,10 @@ type Node struct {
 	Text       string
 }
 
+var braceEntities = strings.NewReplacer("&UnderBrace;", "⏟", "&OverBrace;", "⏞")
+
 func Parse(markup string) (*Node, error) {
-	decoder := xml.NewDecoder(strings.NewReader(strings.ReplaceAll(markup, "&UnderBrace;", "⏟")))
+	decoder := xml.NewDecoder(strings.NewReader(braceEntities.Replace(markup)))
 	decoder.Entity = xml.HTMLEntity
 	document := &Node{}
 	open := []*Node{document}

@@ -12,7 +12,7 @@ const (
 	brace              = "⏟"
 )
 
-var accents = map[string]string{"^": "\u0302", "¯": "\u0304", "‾": "\u0304"}
+var accents = map[string]string{hat: wideHat, wideHat: wideHat, bar: "\u0304"}
 
 // linear writes a formula on one line, as it is typed in a search: y_t = αx_t.
 func (n *Node) linear() string {
@@ -27,8 +27,14 @@ func (n *Node) line() string {
 		}
 		return n.Children[0].line() + "_" + n.Children[1].script()
 	case "msup":
+		if n.Children[1].isPrime() {
+			return n.Children[0].line() + n.Children[1].Text
+		}
 		return n.Children[0].line() + "^" + n.Children[1].script()
 	case "msubsup", "munderover":
+		if n.Children[2].isPrime() {
+			return n.Children[0].line() + n.Children[2].Text + "_" + n.Children[1].script()
+		}
 		return n.Children[0].line() + "_" + n.Children[1].script() + "^" + n.Children[2].script()
 	case "mover":
 		if accent, known := accents[n.Children[1].plainText()]; known {

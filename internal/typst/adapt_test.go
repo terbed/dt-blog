@@ -43,3 +43,13 @@ func TestDelimitersStretchOnlyAroundTallContents(t *testing.T) {
 		assertContains(t, markup, `<mrow><mo>(</mo><mfrac>`)
 	})
 }
+
+func TestLettersAreWrittenPlainAsLaTeXWritesThem(t *testing.T) {
+	markup := adapted(t, `<msub><mi>𝑓</mi><mn>0</mn></msub><mi>𝛼</mi><mi>ℎ</mi><mi>𝜖</mi><mi>𝑋</mi><mi mathvariant="normal">𝑑</mi><mi>𝐰</mi>`)
+	assertContains(t, markup, `<msub><mi>f</mi><mn>0</mn></msub><mi>α</mi><mi>h</mi><mi>ϵ</mi><mi>X</mi><mi mathvariant="normal">𝑑</mi><mi>𝐰</mi>`)
+}
+
+func TestTheHeightOfExponentsIsLeftToTheBrowser(t *testing.T) {
+	markup := adapted(t, `<mover><mover accent="true"><mrow><mi style="math-shift: normal">x</mi></mrow><mo>⏞</mo></mover><mn>2</mn></mover>`)
+	assertContains(t, markup, `<mrow><mi>x</mi></mrow><mo>⏞</mo>`)
+}

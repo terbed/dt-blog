@@ -23,3 +23,8 @@ func TestSizedDelimitersStretchAroundTheAxis(t *testing.T) {
 		t.Errorf("got %s", markup)
 	}
 }
+
+func TestBracesThatCarryAnIndexStretchTogether(t *testing.T) {
+	got := refined(t, `<mo stretchy="true">{</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><msub><mo stretchy="true">}</mo><mi>n</mi></msub><mo>+</mo><mn>1</mn>`).String()
+	assertContains(t, got, `<msub><mrow><mo stretchy="true">{</mo><mfrac><mn>1</mn><mi>n</mi></mfrac><mo stretchy="true">}</mo></mrow><mi>n</mi></msub><mo>+</mo>`)
+}

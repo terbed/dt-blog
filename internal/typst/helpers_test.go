@@ -30,12 +30,21 @@ func TestMarksCarryTheirClass(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	assertContains(t, markup, `<mrow class="m-marked"><mi>𝑎</mi>`)
-	assertContains(t, markup, `<mrow class="m-solid"><mi>𝑏</mi>`)
-	assertContains(t, markup, `<mrow class="m-dashed"><mi>𝑐</mi>`)
-	assertContains(t, markup, `<mrow class="m-dotted"><mi>𝑑</mi>`)
-	assertContains(t, markup, `<mrow class="m-double"><mi>𝑒</mi>`)
-	assertContains(t, markup, `<mrow class="m-dim"><mi>𝑓</mi>`)
+	assertContains(t, markup, `<mrow class="m-marked"><mi>a</mi>`)
+	assertContains(t, markup, `<mrow class="m-solid"><mi>b</mi>`)
+	assertContains(t, markup, `<mrow class="m-dashed"><mi>c</mi>`)
+	assertContains(t, markup, `<mrow class="m-dotted"><mi>d</mi>`)
+	assertContains(t, markup, `<mrow class="m-double"><mi>e</mi>`)
+	assertContains(t, markup, `<mrow class="m-dim"><mi>f</mi>`)
+}
+
+func TestRulesOverAndUnderATermAreDrawnByTheSite(t *testing.T) {
+	markup, err := typesetWithTypst(t, "overline(x + y) underline(z)")
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertContains(t, markup, `<mrow class="m-over"><mi>x</mi><mo>+</mo><mi>y</mi></mrow>`)
+	assertContains(t, markup, `<mrow class="m-under"><mi>z</mi></mrow>`)
 }
 
 func TestColourIsRefusedAtItsFormula(t *testing.T) {

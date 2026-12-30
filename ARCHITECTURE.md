@@ -274,9 +274,9 @@ has changed since the cut.
 - The preview says when the installed Typst is not the version the file was made
   with (0.15.1). Run `just typst` and review the diff and the specimen post.
 - Not matched to LaTeX: delimiters grow only around fractions, matrices and the
-  like, where LaTeX obeys `\left`; sub- and superscripts are set tighter; `:=`
-  is one character; `mat(align: …)` is ignored; a number is always centred on
-  its block; a long inline formula finds fewer places to break on a phone.
+  like, where LaTeX obeys `\left`; `:=` is one character; `mat(align: …)` is
+  ignored; a number is always centred on its block; a long inline formula finds
+  fewer places to break on a phone.
 
 ## Removing Typst
 

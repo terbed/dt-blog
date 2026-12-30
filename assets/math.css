@@ -18,6 +18,8 @@ math[display="inline"] { margin-block: -0.6em; }
 /* Safari before 26 sets a formula with a negative margin above its line; there it keeps its own height. */
 @supports (font: -apple-system-body) and (not (text-wrap: pretty)) { math[display="inline"] { margin-block: 0; } }
 .prose :is(ul, ol):has(> li math[display="inline"] mfrac) > li + li { margin-top: var(--line); }
+/* Chrome sets a bar or a hat on its letter, whatever the font. */
+mover[accent="true"] > :first-child { padding-top: 0.1em; }
 mfrac { margin-inline: 0.12em; }
 mtd { padding: 0.25em 0.5em; }
 
@@ -40,6 +42,8 @@ mtd { padding: 0.25em 0.5em; }
 .m-double { border-bottom: 3px double; }
 .m-solid, .m-dashed, .m-dotted, .m-double { padding-bottom: 0.2em; }
 .m-dim { color: var(--dim); }
+.m-over { padding-top: 0.12em; border-top: 0.04em solid; }
+.m-under { padding-bottom: 0.12em; border-bottom: 0.04em solid; }
 
 @media print {
   .m-marked { background: none; border: 0.75pt solid; }

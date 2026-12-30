@@ -35,10 +35,13 @@ func (n *Node) Refine() error {
 	n.dropRedundantAttributes()
 	n.unwrapSemantics()
 	n.sizeDelimiter()
+	n.fitAccent()
 	n.repairRow()
+	n.raisePrimes()
 	n.promoteNamedFunctions()
-	n.attachPrimes()
+	n.markPrimes()
 	n.tightenSigns()
+	n.tightenScripts()
 	for _, child := range n.Children {
 		if err := child.Refine(); err != nil {
 			return err
@@ -94,17 +97,62 @@ func (n *Node) promoteNamedFunctions() {
 	}
 }
 
-// Fonts draw the prime already raised, so it must not be set as a superscript.
-func (n *Node) attachPrimes() {
-	if n.Name == "msup" && n.Children[1].isPrime() {
-		n.Name = "mrow"
+// Maths fonts draw a prime large and low, and a smaller one raised for a
+// superscript, so a prime is always set as one. Treeblood writes it beside its
+// letter, and hangs on it the index or the power that follows.
+func (n *Node) raisePrimes() {
+	if !n.isRow() {
+		return
 	}
+	var children []*Node
 	for _, child := range n.Children {
-		if child.isPrime() {
-			child.Name = "mo"
-			child.Attributes["form"] = "postfix"
-			child.Attributes["lspace"] = "0"
-			child.Attributes["rspace"] = "0"
+		if last := len(children) - 1; last >= 0 && children[last].takesPrime() {
+			if primed := child.primed(children[last]); primed != nil {
+				children[last] = primed
+				continue
+			}
+		}
+		children = append(children, child)
+	}
+	n.Children = children
+}
+
+func (n *Node) primed(base *Node) *Node {
+	switch {
+	case n.isPrime():
+		return element("msup", base, n)
+	case len(n.Children) == 0 || !n.Children[0].isPrime():
+		return nil
+	case n.Name == "msub":
+		return element("msubsup", base, n.Children[1], n.Children[0])
+	case n.Name == "msup":
+		return element("msup", base, element("mrow", n.Children...))
+	case n.Name == "msubsup":
+		return element("msubsup", base, n.Children[1], element("mrow", n.Children[0], n.Children[2]))
+	default:
+		return nil
+	}
+}
+
+func element(name string, children ...*Node) *Node {
+	return &Node{Name: name, Attributes: map[string]string{}, Children: children}
+}
+
+func (n *Node) takesPrime() bool {
+	return n.Name != "mspace" && (n.Name != "mo" || n.Text != "" && strings.Contains(")]}|", n.Text))
+}
+
+func (n *Node) markPrimes() {
+	for _, child := range n.Children {
+		if !child.isPrime() {
+			continue
+		}
+		child.Name = "mo"
+		child.Attributes["form"] = "postfix"
+		child.Attributes["lspace"] = "0"
+		child.Attributes["rspace"] = "0"
+		if child.Text == "'" {
+			child.Text = "′"
 		}
 	}
 }
@@ -119,10 +167,35 @@ func (n *Node) tightenSigns() {
 			if index > 0 && n.Children[index-1].expectsOperand() {
 				child.Attributes["form"] = "prefix"
 			}
-		case ".":
+		case ".", "/":
 			child.Attributes["lspace"] = "0"
 			child.Attributes["rspace"] = "0"
 		}
+	}
+}
+
+// As in TeX, the space around a sign or a relation closes up in an index, a
+// power or a limit. What stands alone over or under a term is an accent, a
+// brace or an arrow, and keeps its own.
+func (n *Node) tightenScripts() {
+	switch n.Name {
+	case "munder", "mover":
+		if n.Children[1].Name != "mo" {
+			n.Children[1].closeUp()
+		}
+	case "msub", "msup", "msubsup", "munderover":
+		for _, script := range n.Children[1:] {
+			script.closeUp()
+		}
+	}
+}
+
+func (n *Node) closeUp() {
+	if n.Name == "mo" && n.Attributes["lspace"] == "" && n.Attributes["rspace"] == "" && n.Attributes["largeop"] == "" {
+		n.Attributes["lspace"], n.Attributes["rspace"] = "0", "0"
+	}
+	for _, child := range n.Children {
+		child.closeUp()
 	}
 }
 
@@ -131,7 +204,8 @@ func (n *Node) expectsOperand() bool {
 }
 
 func (n *Node) isPrime() bool {
-	return n.plainText() == "′"
+	text := n.plainText()
+	return text == "'" || text != "" && strings.Contains("′″‴⁗", text)
 }
 
 func (n *Node) opensGroup() bool {
