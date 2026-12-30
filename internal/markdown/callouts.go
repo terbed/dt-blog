@@ -3,6 +3,7 @@ package markdown
 import (
 	"regexp"
 	"slices"
+	"strings"
 
 	"github.com/yuin/goldmark/ast"
 )
@@ -12,7 +13,7 @@ var (
 	calloutMarker = regexp.MustCompile(`^\[!([A-Za-z]+)\]\s*$`)
 )
 
-var calloutLabels = []string{"NOTE", "TIP", "IMPORTANT", "WARNING", "CAUTION"}
+var calloutLabels = []string{"TLDR", "REMARK", "CAVEAT", "TAKEAWAY", "QUESTION"}
 
 type callout struct {
 	ast.BaseBlock
@@ -32,9 +33,9 @@ func (r *resolver) blockquote(quote *ast.Blockquote) (ast.Node, error) {
 	if match == nil {
 		return quote, nil
 	}
-	label := string(match[1])
+	label := strings.ToUpper(string(match[1]))
 	if !slices.Contains(calloutLabels, label) {
-		return nil, r.failuref(marker.Start, "unknown callout [!%s]", label)
+		return nil, r.failuref(marker.Start, "unknown callout [!%s]: the kinds are %s", match[1], strings.Join(calloutLabels, ", "))
 	}
 	for child := first.FirstChild(); child != nil; {
 		next := child.NextSibling()

@@ -72,7 +72,7 @@ The body is CommonMark and GFM, with:
 | Abbreviation | `<abbr title="Exponential moving average">EMA</abbr>` |
 | Figure | `![what it shows](/media/<slug>/plot.png "Caption")` |
 | Animation | an animated WebP, as a figure or in a table cell |
-| Callout | `> [!NOTE]`, `TIP`, `IMPORTANT`, `WARNING`, `CAUTION` |
+| Callout | `> [!TLDR]`, `REMARK`, `CAVEAT`, `TAKEAWAY`, `QUESTION`, in either case |
 | Code | ```` ```python title="a.py" hl="4-5,9" ```` |
 | Private note | `<!-- … -->` is left out of the site, though not out of the repository |
 

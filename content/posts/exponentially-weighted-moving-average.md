@@ -36,7 +36,7 @@ $$
 
 where $y_t$ is the exponentially weighted moving average at time $t$; and $\alpha \in (0, 1)$ is the smoothing factor. The term $(1-\alpha)$ decides the impact of the old EMA $y_{t-1}$ on the moving average. If $\alpha$ is small, then $(1-\alpha)$ becomes large, consequently $y_{t-1}$ has a large impact, while the new observation $x_t$ has a smaller influence on the moving average (large memory). If $\alpha$ were one, the EMA would be equal to the observations. If $\alpha$ were zero, then the EMA would not incorporate new observations and would solely output the initial value. This is why we limit this parameter to the range $(0,1)$.
 
-> [!CAUTION]
+> [!CAVEAT]
 > It is important to note a confusing aspect of this topic: some individuals use the EMA formula with an inverse parametrization $(\alpha^{\prime} = 1 - \alpha)$ interchangeably, frequently with the same $\alpha$ naming, and there is no consensus about it:
 >
 > $$
@@ -132,7 +132,7 @@ $$
 
 where $s$ denotes the span, representing the number of recent observations that effectively contribute to the EMA. For example, in the first row of Fig. 2., the span is set to $30$, and we can observe that the weights rapidly diminish after the $30$th observation. The last row of the figure shows the case where the span equals the number of observations – and where the initialization term holds significant influence, accounting for nearly $14\%$ of the total weight. When the span is half the number of observations, the influence of the initialization term is reduced, accounting for approximately $2\%$ of the total weight. We can see that **the initialization bias becomes more pronounced as the span size approaches the number of observations**.
 
-> [!IMPORTANT]
+> [!TAKEAWAY]
 > The initialization bias is prominent when the number of observations is close to or below the span size.
 
 It would be useful to determine when the influence of the initial term becomes negligible. This defines a so-called **warmup period** for the EMA, during which estimates should be discarded due to initialization bias.
@@ -162,7 +162,7 @@ This formula defines the warmup period for a give span and $\epsilon$. If we plo
 
 which shows an increasing tendency for smaller spans and saturates around a value of $2.3$ after a span size of approximately $10$. We can conclude that a warmup period of approximately $2.3$ times the span size is required to reduce the initialization term’s weight to less than $1\%$ of the total influence. Although **in practice, a longer warmup period is often advised, with a general rule of thumb being 3-5 times the span**.
 
-> [!IMPORTANT]
+> [!TAKEAWAY]
 > Our findings suggest that a warmup period of approximately $2.3$ times the span is needed to reduce the impact of the initialization bias to approx. $1\%$.
 
 Consequently, for large span sizes, a significant amount of data would need to be discarded, as the EMA remains heavily corrupted by the initial term for up to three times the span length, leading to suboptimal results. Therefore, I suggest avoiding this method altogether in favor of using the adjusted formula. **There is little reason to continue using this formula, as we will soon see, yet it remains ingrained in public consciousness.** We will explore the adjusted formula in the next section.

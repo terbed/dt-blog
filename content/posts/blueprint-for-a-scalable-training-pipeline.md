@@ -131,7 +131,7 @@ trainer.test(model, datamodule=data_module)
 
 Both `LightningModule` and `LightningDataModule` come with well-defined methods that structure the training process efficiently. In `LightningModule`, methods like `forward()`, `training_step()`, `validation_step()`, and `test_step()` define how data flows through the model and how the training, validation, and test steps are executed. Meanwhile, the `configure_optimizers()` method sets up the optimizer and learning rate scheduler. The `LightningDataModule` provides methods like `prepare_data()` for downloading and preparing data, and `setup()` for initializing and splitting the dataset. Importantly, these methods are designed to ensure compatibility with distributed training environments, such as multi-GPU or TPU setups. PyTorch Lightning abstracts away the complexity of device management, automatically handling things like data parallelism, gradient synchronization, and checkpointing, allowing one to scale from a single GPU to large clusters with minimal code changes. Specifically, the **`prepare_data()`** method is only **called once per machine**, ensuring that tasks like data downloading or unzipping files are not repeated across multiple GPU processes, saving time and resources. Note that **each process requires its own dataloader**, which is why we initialize the actual datasets in the `setup()` method. This ensures that each GPU or process has its own independent access to data, allowing for efficient parallel processing during training without duplicating the data preparation steps performed by `prepare_data()` those are common to the processes.
 
-> [!CAUTION]
+> [!CAVEAT]
 > `prepare_data` is called from the main process once per machine. It is not recommended to assign state here (e.g. `self.x = y`) since it is called on a single process and if you assign states here then they won’t be available for other processes. For state assignment use the `setup()` method.
 
 ![Flowchart: prepare_data runs once per machine, setup runs on each process and hands dataloaders to the model steps](/media/blueprint-for-a-scalable-training-pipeline/datamodule-lifecycle.svg "Fig.2.: Time-consuming stateless data preparation tasks (like donwloading, unzipping) should be done inside the prepare_data() function.")
@@ -296,7 +296,7 @@ class ImageClassificationModel(L.LightningModule):
 
 If you run the CLI script with `--help` (e.g., `python main.py --model path.to.LightningModule --data path.to.LightningDataModule --help`), the linked parameters will be listed but won’t appear as explicit arguments for the model.
 
-> [!IMPORTANT]
+> [!CAVEAT]
 > Note that **the linked parameters must be JSON serializable**, meaning they should be basic Python types like lists or floats – complex objects like PyTorch tensors cannot be passed as arguments and linked between modules.
 
 ## Wrapping it up

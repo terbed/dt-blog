@@ -156,7 +156,7 @@ func TestMath(t *testing.T) {
 		assertContains(t, render(t, "$$\na = b \\tag{1.1}\n$$\n").HTML, `</math></div><span class="number">(1.1)</span></div>`)
 	})
 	t.Run("works inside a callout", func(t *testing.T) {
-		document := render(t, "> [!NOTE]\n> Text:\n>\n> $$\n> a\n> $$\n")
+		document := render(t, "> [!REMARK]\n> Text:\n>\n> $$\n> a\n> $$\n")
 		assertContains(t, document.HTML, `<div class="equation">`)
 	})
 	t.Run("reports the line it cannot read", func(t *testing.T) {
@@ -182,11 +182,21 @@ func TestFigures(t *testing.T) {
 
 func TestCallouts(t *testing.T) {
 	t.Run("are labelled", func(t *testing.T) {
-		assertContains(t, render(t, "> [!WARNING]\n> Mind the *gap*.").HTML,
-			"<aside class=\"callout\" role=\"note\" aria-label=\"WARNING\"><p class=\"label\">WARNING</p><div>\n<p>Mind the <em>gap</em>.</p>")
+		assertContains(t, render(t, "> [!CAVEAT]\n> Mind the *gap*.").HTML,
+			"<aside class=\"callout\" role=\"note\" aria-label=\"CAVEAT\"><p class=\"label\">CAVEAT</p><div>\n<p>Mind the <em>gap</em>.</p>")
 	})
-	t.Run("have a closed set of kinds", func(t *testing.T) {
-		assertFails(t, "> [!DANGER]\n> x", "unknown callout [!DANGER]")
+	t.Run("say what a block is for", func(t *testing.T) {
+		document := render(t, "> [!TLDR]\n> a\n\n> [!REMARK]\n> b\n\n> [!TAKEAWAY]\n> c\n\n> [!QUESTION]\n> d\n")
+		assertContains(t, document.HTML, `<p class="label">TLDR</p>`)
+		assertContains(t, document.HTML, `<p class="label">REMARK</p>`)
+		assertContains(t, document.HTML, `<p class="label">TAKEAWAY</p>`)
+		assertContains(t, document.HTML, `<p class="label">QUESTION</p>`)
+	})
+	t.Run("take their kind in either case", func(t *testing.T) {
+		assertContains(t, render(t, "> [!tldr]\n> Short.").HTML, `<p class="label">TLDR</p>`)
+	})
+	t.Run("have a closed set of kinds and name it", func(t *testing.T) {
+		assertFails(t, "> [!note]\n> x", "unknown callout [!note]: the kinds are TLDR, REMARK, CAVEAT, TAKEAWAY, QUESTION")
 	})
 	t.Run("leave plain quotations alone", func(t *testing.T) {
 		assertContains(t, render(t, "> Words.").HTML, "<blockquote>")

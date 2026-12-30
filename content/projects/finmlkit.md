@@ -9,7 +9,7 @@ project:
   stack: [Python, Numba]
 ---
 
-> [!IMPORTANT]
+> [!TLDR]
 > **FinMLKit** is an open-source toolbox for **financial machine learning on raw trades**. It tackles three chronic causes of unreliable results in the field—**time-based sampling bias**, **weak labels**, and **throughput constraints** that make rigorous methods hard to apply at scale—with information-driven bars, robust labeling (Triple Barrier & meta-labeling–ready), rich microstructure features (volume profile & footprint), and **Numba**-accelerated cores. The aim is simple: **help practitioners and researchers produce faster, fairer, and more reproducible studies**.
 
 ---

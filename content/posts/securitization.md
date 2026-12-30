@@ -13,7 +13,7 @@ The cornerstones of the fiat money system are debt and credit. In the fractional
 
 [^reserve-ratio]: In the US since March 26, 2020, the Federal Reserve has set the reserve ratio to **zero percent**, effectively eliminating mandatory reserve requirements for all depository institutions in the United States. This policy change was implemented to support the economy during the COVID-19 pandemic by allowing banks greater flexibility in managing their funds. Despite the absence of reserve requirements, banks are still subject to other regulatory measures, such as **capital requirements**, so that equity capital can act as a buffer against loss.
 
-> [!NOTE]
+> [!TAKEAWAY]
 > Securitization allows the monetization of debt instruments by pooling illiquid assets and transforming them into marketable securities.
 
 A _Special Purpose Vehicle (SPV)_ is a legally separate entity created by an investment bank (or other originators) to hold the underlying asset being securitized. By isolating these assets from the bank’s main balance sheet, the SPV is meant to provide a so-called “bankruptcy remote” structure. The theory is that if the bank goes under, the SPV remains unaffected, which can protect investors’ interests.

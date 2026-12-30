@@ -12,7 +12,7 @@ Imagine computers that not only perform tasks but also learn and adapt over time
 
 There is a concise yet comprehensive definition of machine learning capturing all of its important components – through which we can dissect the approach. It goes like this:
 
-> [!IMPORTANT]
+> [!TAKEAWAY]
 > Machine learning is an approach to **(1) learn** **(2) complex patterns** in **(3) existing data** and then utilize this knowledge to **(4) make predictions** on **(5) unseen data**.
 
 Now, let's unpack this definition:

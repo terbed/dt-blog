@@ -57,20 +57,20 @@ Real sources get real citations. John Nash needed two pages to change economics 
 
 There are five kinds of callout. A post that needs all five needs an editor instead.
 
-> [!NOTE]
-> Something true that did not fit in the sentence.
+> [!TLDR]
+> The whole post, for the reader who will not stay to hear it said.
 
-> [!TIP]
-> Something useful that you could have found out by reading the manual, as could I.
+> [!REMARK]
+> Something true that did not fit in the sentence, and was too long for the margin.
 
-> [!IMPORTANT]
+> [!CAVEAT]
+> Something that will go wrong. It has already gone wrong, to me, which is how I know.
+
+> [!TAKEAWAY]
 > The one line to keep if you keep only one. It may contain **emphasis**, `code`, and even $\alpha = 2/(s+1)$.
 
-> [!WARNING]
-> Something that will go wrong if you skip this.
-
-> [!CAUTION]
-> Something that has already gone wrong, to me, which is how I know.
+> [!QUESTION]
+> Something I have not worked out yet. If you have, the comments are at the end.
 
 ## Numbers
 
