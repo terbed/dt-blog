@@ -183,14 +183,6 @@ func TestSeeAlsoLinksTheSourceAndRepeatsNothingAbove(t *testing.T) {
 	assertLacks(t, seeAlso, `href="/tags/"`)
 }
 
-func TestEveryPageLinksTheSourceBesideTheThemeSwitch(t *testing.T) {
-	open := site()
-	open.Source = "https://example.com/source"
-	assertContains(t, post(t, &pages.ComposerConfig{Site: open}, markdown.Document{}),
-		"<a class=\"source\" href=\"https://example.com/source\" aria-label=\"Source of this site\">source</a>\n<button class=\"theme\"")
-	assertLacks(t, post(t, &pages.ComposerConfig{Site: site()}, markdown.Document{}), `class="source"`)
-}
-
 func TestThePreviewIsNotIndexed(t *testing.T) {
 	assertContains(t, post(t, &pages.ComposerConfig{Site: site(), Preview: true}, markdown.Document{}), `<meta name="robots" content="noindex">`)
 }

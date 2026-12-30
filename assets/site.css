@@ -216,9 +216,8 @@ button { border: 0; background: none; color: inherit; cursor: pointer; }
 .top nav [aria-current] { color: var(--ink); font-weight: 600; }
 .top nav a:hover { color: var(--paper); }
 .top .wordmark { margin-right: 0; background: var(--ink); color: var(--paper); font-weight: 600; }
-.top :is(.source, .theme) { color: var(--dim); }
-.top :is(.source, nav + .theme) { margin-left: auto; }
-.top :is(.source, .theme):hover { color: var(--paper); }
+.top .theme { margin-left: auto; color: var(--dim); }
+.theme:hover { color: var(--paper); }
 
 main { flex: 1; padding-bottom: calc(3 * var(--line)); }
 .missing > * + * { margin-top: var(--line); }
