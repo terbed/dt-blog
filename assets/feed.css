@@ -8,4 +8,4 @@ item > title { display: block; font-weight: 600; }
 item > link { display: block; color: #64666b; }
 item > description { display: block; }
 channel > link, language, creator, rights, guid, pubDate, category, item > :nth-last-child(1) { display: none; }
-@media (prefers-color-scheme: dark) { rss { background: #17181b; color: #dcdde0; } item > link, channel > description::after { color: #9b9da4; } }
+@media (prefers-color-scheme: dark) { rss { background: #17181b; color: #dcdde0; } item > link, channel > description::after { color: #adafb6; } }

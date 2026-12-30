@@ -102,8 +102,9 @@ One monospace face at one size; widths are whole columns and heights are whole
 lines. Margin notes are one step smaller, and on a phone so are code and tables.
 Hierarchy comes from weight, rules, dimming, space and inverse video, never from
 size or colour. **Inverse video marks a label or a choice**: the title (a bar as
-wide as the page), a section heading (as wide as its words), the mode, and
-whatever you point at, select, match or filter by. The current page is bold in
+wide as the page), a section heading (as wide as its words), a mode other than
+the normal one, and whatever you point at, select or filter by. What a search
+matched takes the grey of a highlighted code line. The current page is bold in
 the navigation.
 
 - **72 columns** is the measure of code, tables, equations and figures: the
