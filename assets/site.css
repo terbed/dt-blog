@@ -316,8 +316,6 @@ main { flex: 1; padding-bottom: calc(3 * var(--line)); }
 .subscribe form { display: grid; grid-template-columns: calc(10 * var(--ch)) calc(34 * var(--ch)) max-content; column-gap: calc(2 * var(--ch)); margin-top: var(--line); }
 .subscribe label { color: var(--dim); }
 .subscribe .answer:empty { display: none; }
-.after .subscribe { max-width: none; margin-inline: calc(-1 * var(--ch)); padding: calc(var(--line) / 2) var(--ch); background: var(--wash); }
-.after .subscribe input { background: var(--paper); }
 .honeypot { position: absolute; left: -200vw; }
 input { border: 0; border-radius: 0; background: var(--wash); color: inherit; padding-inline: var(--ch); appearance: none; }
 
