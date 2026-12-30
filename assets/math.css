@@ -13,7 +13,7 @@
 }
 
 /* Safari hangs an opening bracket out of its token when the paragraph hangs punctuation. */
-math { font-family: "Maths", "STIX Two Math", math; font-size: 1.1em; font-weight: 400; hanging-punctuation: none; }
+math { font-family: "Maths", "STIX Two Math", math; font-size: 1.05em; font-weight: 400; hanging-punctuation: none; }
 math[display="inline"] { margin-block: -0.6em; }
 /* Safari before 26 sets a formula with a negative margin above its line; there it keeps its own height. */
 @supports (font: -apple-system-body) and (not (text-wrap: pretty)) { math[display="inline"] { margin-block: 0; } }
@@ -21,11 +21,11 @@ math[display="inline"] { margin-block: -0.6em; }
 mfrac { margin-inline: 0.12em; }
 mtd { padding: 0.25em 0.5em; }
 
-.equation { display: flex; align-items: center; gap: 2ch; block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
+.equation { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2ch; block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
 .equation.last-row { align-items: flex-end; }
-.formula { flex: 1; min-width: 0; overflow: auto hidden; margin-block: -0.5rem; padding-block: 0.5rem; }
+.formula { flex: 1 1 auto; min-width: 0; overflow: auto hidden; margin-block: -0.5rem; padding-block: 0.5rem; }
 .formula > math { width: max-content; margin-left: var(--equation-indent); }
-.number { color: var(--dim); }
+.number { margin-left: auto; color: var(--dim); }
 
 /* Safari and Firefox align a cell by text-align, Chrome only by justify-items. -webkit-right misplaces subscripts in Safari. */
 .m-right { padding: 0.3em 0 0.3em 1em; text-align: right; justify-items: end; }

@@ -99,7 +99,8 @@ entry (`internal/pagination`). Only an entry taller than a page is split.
 ## Design
 
 One monospace face at one size; widths are whole columns and heights are whole
-lines. Hierarchy comes from weight, rules, dimming and inverse video, never from
+lines. Margin notes are one step smaller, and on a phone so are code and tables.
+Hierarchy comes from weight, rules, dimming, space and inverse video, never from
 size or colour. **Inverse video marks a label or a choice**: the title (a bar as
 wide as the page), a section heading (as wide as its words), the mode, and
 whatever you point at, select, match or filter by. The current page is bold in
@@ -114,6 +115,11 @@ the navigation.
   slab serifs fill the holes monospacing leaves around `i`, `l` and `r`, so
   lines read as words; it has a true italic; and **IBM Plex Math** is drawn to
   match it.
+- **Space says how large a break is**: three lines before a section, two before
+  a subsection, one before a paragraph, half a line between a figure and its
+  caption. Running text starts on the line under a subsection heading; an
+  equation, a figure or a listing keeps its line of space there. The level
+  under a subsection is semibold italic.
 - **Colour appears only inside code blocks**, where it tells kinds of token
   apart: keywords, the names a block declares, what the language provides,
   strings, and numbers with constants. The five hues share one lightness, and

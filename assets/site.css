@@ -305,7 +305,7 @@ input { border: 0; border-radius: 0; background: var(--wash); color: inherit; pa
 
 /* Posts and prose */
 
-.prose > h4 { font-weight: 400; font-style: italic; }
+.prose > h4 { font-style: italic; }
 
 .anchor { position: absolute; margin-left: var(--ch); color: var(--dim); font-weight: 400; text-decoration: none; opacity: 0; user-select: none; }
 :hover > .anchor, .anchor:focus-visible { opacity: 1; }
@@ -333,8 +333,10 @@ input { border: 0; border-radius: 0; background: var(--wash); color: inherit; pa
 
 .prose > * + *, .prose li > p ~ *, .prose li > :is(figure, blockquote, aside, .equation, .code, .table):not(:first-child), .prose blockquote > * + *, .callout > div > * + *, details > * + * { margin-top: var(--line); }
 .prose p, .prose li, .references dd { text-wrap: pretty; hanging-punctuation: first last; }
-.prose > h2, .references h2 { margin-top: calc(2 * var(--line)); }
-.prose > h2:first-child, .prose > :is(h3, h4) + :not(h4) { margin-top: 0; }
+.prose > h2, .references h2 { margin-top: calc(3 * var(--line)); }
+.prose > h3 { margin-top: calc(2 * var(--line)); }
+.prose > :is(h2, h3) + :is(h3, h4) { margin-top: var(--line); }
+.prose > :is(h2, h3):first-child, .prose > :is(h3, h4) + :is(p, ul, ol, blockquote) { margin-top: 0; }
 .references h2 + * { margin-top: var(--line); }
 
 .prose ul > li, .prose ol > li { position: relative; padding-left: calc(2 * var(--ch)); }
@@ -365,7 +367,7 @@ input { border: 0; border-radius: 0; background: var(--wash); color: inherit; pa
 .callout .label { font-weight: 600; }
 
 code { background: var(--wash); }
-kbd { background: var(--wash); box-shadow: inset 0 -1px var(--rule); }
+kbd { background: var(--wash); box-shadow: inset 0 -1px var(--rule); white-space: nowrap; }
 kbd, :not(pre) > code { padding-inline: calc(0.25 * var(--ch)); }
 .code pre, .table, .formula, .drawing {
   --ground: var(--paper);
@@ -400,17 +402,25 @@ th { font-weight: 600; }
 thead th { box-shadow: inset 0 1px var(--rule), inset 0 -1px var(--rule); }
 tbody tr:last-child td { box-shadow: inset 0 -1px var(--rule); }
 td > img:only-child { display: block; width: calc(22 * var(--ch)); height: auto; height: calc-size(auto, round(down, size, var(--line))); object-fit: cover; }
+.table:has(td:first-child > img:only-child) { overflow: clip; }
+.table:has(td:first-child > img:only-child) > table { table-layout: fixed; width: calc(100% + 3 * var(--ch)); }
+.table:has(td:first-child > img:only-child) :is(th, td):last-child { padding-right: calc(3 * var(--ch)); }
+.table:has(td:first-child > img:only-child) th { white-space: normal; overflow-wrap: break-word; }
+.table:has(td:first-child > img:only-child) th:not(:last-child) { padding-right: var(--ch); }
+.table:has(td:first-child > img:only-child) td > img:only-child { width: 100%; }
 
-.prose figure:not(.code) img { display: block; max-width: 100%; height: auto; height: calc-size(auto, round(down, size, var(--line))); object-fit: contain; object-position: left; }
+.prose figure:not(.code) { block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
+.prose figure:not(.code) img { display: block; max-width: 100%; height: auto; }
 /* The filter in post.html turns white paper dark and keeps hues; hue-rotate() would bleach pure blue and red. */
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .paper { filter: url("#site.dark-paper") opacity(0.9); mix-blend-mode: screen; } }
 :root[data-theme="dark"] .paper { filter: url("#site.dark-paper") opacity(0.9); mix-blend-mode: screen; }
 
+.prose figure:not(.code) a { display: block; width: fit-content; max-width: 100%; cursor: zoom-in; }
 .prose figure a:hover { background: none; }
 .filters { position: absolute; }
-.drawing { overflow: auto hidden; block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
+.drawing { overflow: auto hidden; }
 .drawing svg { display: block; width: 100%; min-width: 34rem; height: auto; font-family: inherit; }
-figure:not(.code) figcaption { margin-top: var(--line); padding-left: var(--indent); color: var(--dim); text-wrap: pretty; }
+figure:not(.code) figcaption { margin-top: calc(var(--line) / 2); padding-left: var(--indent); color: var(--dim); font-style: italic; text-wrap: pretty; }
 
 .abbr { position: relative; cursor: help; }
 .abbr > abbr { text-decoration: underline dotted var(--dim); text-underline-offset: 0.3em; pointer-events: none; }
@@ -427,6 +437,7 @@ figure:not(.code) figcaption { margin-top: var(--line); padding-left: var(--inde
   font: 400 1rem/var(--line) var(--mono);
 }
 summary { cursor: pointer; list-style: none; }
+details[open] > :not(summary) { padding-left: calc(4 * var(--ch)); }
 summary::before { content: "[+] "; color: var(--dim); }
 [open] > summary::before { content: "[-] "; }
 del { color: var(--dim); }
@@ -571,7 +582,10 @@ dialog:focus { outline: none; }
     clear: right;
     width: var(--margin);
     max-height: none;
-    margin: 0 calc(-1 * (var(--margin) + var(--gutter) + var(--spare, 0ch))) var(--line) 0;
+    --note-line: calc(0.75 * var(--line));
+    margin: calc((var(--line) - var(--note-line)) / 2) calc(-1 * (var(--margin) + var(--gutter) + var(--spare, 0ch))) calc((var(--line) + var(--note-line)) / 2) 0;
+    block-size: calc-size(auto, round(up, size, var(--line)));
+    line-height: var(--note-line);
     padding: 0;
     border: 0;
     background: none;
@@ -580,6 +594,7 @@ dialog:focus { outline: none; }
     text-indent: 0;
     font-size: var(--note-size);
   }
+  .note > span + span + span { margin-top: var(--note-line); }
 
   .cv { max-width: none; }
   .cv > * { max-width: var(--measure); }
@@ -599,7 +614,7 @@ dialog:focus { outline: none; }
 }
 
 @media (width < 40rem) {
-  :root { --size: 93.75%; --leading: 1.6; --equation-indent: 0ch; }
+  :root { --size: 93.75%; --leading: 1.6; --indent: calc(2 * var(--ch)); --equation-indent: 0ch; }
   input { font-size: 16px; }
   .mode, .count { display: none; }
   .status { padding-left: calc(2 * var(--ch)); }
@@ -617,6 +632,13 @@ dialog:focus { outline: none; }
   .meta > div, .cv .skills > div { grid-template-columns: calc(8 * var(--ch)) 1fr; }
   .cv .skills > div { grid-template-columns: 1fr; }
   .grep .files { display: none; }
+  .references dl, .references dl > div { display: block; }
+  .references dd { padding-left: var(--indent); }
+  .table, .code pre { font-size: var(--note-size); }
+  .table :is(th, td):not(:last-child) { padding-right: calc(2 * var(--ch)); }
+  .code { block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
+  .code pre { line-height: calc(0.8 * var(--line)); }
+  .code pre { margin-inline: calc(-2 * var(--ch)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -634,5 +656,6 @@ dialog:focus { outline: none; }
   .code pre { white-space: pre-wrap; }
   .paper { filter: none !important; mix-blend-mode: normal !important; }
   h2, h3, h4 { break-after: avoid; }
+  .prose figure:not(.code) { block-size: auto; }
   figure, .equation, .callout, table, .timeline li { break-inside: avoid; }
 }
