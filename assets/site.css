@@ -307,6 +307,7 @@ main { flex: 1; padding-bottom: calc(3 * var(--line)); }
 .after { margin-top: calc(3 * var(--line)); }
 .after > * + * { margin-top: calc(2 * var(--line)); }
 .after h2 + * { margin-top: var(--line); }
+.after p { max-width: var(--text); text-wrap: pretty; }
 
 .giscus { margin-top: var(--line); }
 .comments iframe { width: calc(100% + 2 * var(--ch)); margin-inline: calc(-1 * var(--ch)); color-scheme: inherit; } /* giscus.css pads by as much, for focus rings */
