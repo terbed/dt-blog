@@ -98,8 +98,8 @@ entry (`internal/pagination`). Only an entry taller than a page is split.
 
 ## Design
 
-One monospace face at one size; widths are whole columns and heights are whole
-lines. Margin notes are one step smaller, and on a phone so are code and tables.
+One drawing at one size; widths are whole columns and heights are whole lines.
+Margin notes are one step smaller, and on a phone so are code and tables.
 Hierarchy comes from weight, rules, dimming, space and inverse video, never from
 size or colour. **Inverse video marks a label or a choice**: the title (a bar as
 wide as the page), a section heading (as wide as its words), a mode other than
@@ -116,6 +116,26 @@ the navigation.
   slab serifs fill the holes monospacing leaves around `i`, `l` and `r`, so
   lines read as words; it has a true italic; and **IBM Plex Math** is drawn to
   match it.
+- **Sentences are set in iA Writer Duo**, the same drawing with a cell and a
+  half for `m`, `w`, `M` and `W`: paragraphs, lists, quotations, callouts,
+  captions and margin notes in the body of a post or page. Whatever the
+  generator writes, whatever aligns and whatever is typed literally stays in the
+  mono: navigation, labels, headings, metadata, the contents tree, list markers,
+  citations, code, tables, references, the status line, the home page and the
+  CV. The grid is measured in the mono. The three rules above `.prose > h4` in
+  `assets/site.css` say which is which, and `--duo` names the face. It was
+  compared on the same pages with Plex Mono alone, JetBrains Mono, iA Writer
+  Quattro, IBM Plex Sans and IBM Plex Serif, and changes the look least.
+- **Sentences are tuned in three places**, all in those rules. Their word
+  space is half an em, not the cell's 0.6: words sit closer to each other and to
+  the formulas between them, whose own spaces are narrower still, and a line
+  holds as many characters as it did in the mono. Bold is weight
+  550 of Duo's variable font: its bold, 700, shouted in essays that embolden one
+  word in fourteen, and 550 still reads as bold on a phone. Inside a heading or
+  a table the mono has no 550 and the browser takes its semibold. The regular
+  weight stays 400 and the browser's own smoothing is left alone: Chrome on a
+  Mac then draws text with about a sixth more ink, which the thin strokes of the
+  maths need.
 - **Space says how large a break is**: three lines before a section, two before
   a subsection, one before a paragraph, half a line between a figure and its
   caption. Running text starts on the line under a subsection heading; an
@@ -171,23 +191,29 @@ zone database.
 
 | Maintainer's tool | Why |
 |---|---|
-| `uv`, which fetches `fonttools` 4.69.1 and `brotli` 1.2.1 | `just mathfont` only. Without it nothing changes: builds, tests and hosts never run it, and the complete font covers what the cut one lacks. |
+| `uv`, which fetches `fonttools` 4.69.1 and `brotli` 1.2.1 | `just mathfont`, and once to compress Duo's two files. Without it nothing changes: builds, tests and hosts never run it, and the complete font covers what the cut one lacks. |
 
 ## Fonts
 
-SIL OFL 1.1, all but `maths-common.woff2` unmodified, from
-[github.com/IBM/plex](https://github.com/IBM/plex), licences beside them. `P` is
-`https://raw.githubusercontent.com/IBM/plex/master/packages`.
+SIL OFL 1.1, from
+[github.com/IBM/plex](https://github.com/IBM/plex) and
+[github.com/iaolo/iA-Fonts](https://github.com/iaolo/iA-Fonts), licences beside
+them. `P` is `https://raw.githubusercontent.com/IBM/plex/master/packages` and `A`
+is `https://raw.githubusercontent.com/iaolo/iA-Fonts/master`.
 
 | Files | Source |
 |---|---|
 | `assets/fonts/IBMPlexMono-{Regular,SemiBold}-{Latin1,Latin2,Pi}.woff2`, `…-{Italic,SemiBoldItalic}-{Latin1,Latin2}.woff2` | `P/plex-mono/fonts/split/woff2/` (same names) |
+| `assets/fonts/iAWriterDuoV.woff2`, `iAWriterDuoV-Italic.woff2` | `A/iA Writer Duo/Variable/` (same names, `.ttf`), each compressed by `fonttools ttLib.woff2 compress`: outlines, names and every other table are as published, and only the digital signature, which WOFF2 cannot carry, is gone |
 | `assets/fonts/IBMPlexMath-Regular.woff2` | `P/plex-math/fonts/complete/woff2/` |
 | `assets/fonts/maths-common.woff2` | cut by `just mathfont` from the file above, which is the unmodified original. The licence reserves the name "Plex", so neither this file nor its CSS family, `Maths`, uses it. |
 | `internal/cvpdf/fonts/IBMPlexMono-{Regular,SemiBold}.ttf` | `P/plex-mono/fonts/complete/ttf/` |
 
-Latin2 covers Latin Extended-A, Pi the box-drawing characters. The browser
-fetches only the ranges a page uses, and maths only on pages with maths: the
+The Plex files are unmodified but for `maths-common.woff2`. Latin2 covers Latin
+Extended-A, Pi the box-drawing characters. Duo's two files hold every weight
+from 400 to 700 and are whole, 51 and 50 KB; only a post, a project or the about
+page fetches them, the upright one ahead of the text. Of the Plex files the
+browser fetches only the ranges a page uses, and maths only on pages with maths: the
 common characters in 68 KB, and the complete font (402 KB) as well if a formula
 has a character outside the `unicode-range` in `assets/math.css`. Checked in
 Chrome with ℵ. `assets/fonts/.maths-common.inputs` is a hash of that list and
@@ -240,14 +266,17 @@ recipe and the Typst posts, then follow the compiler: `newTypesetter`,
 
 - The newsletter form has never run against the real service.
 - Long posts exceed 70 KB of uncompressed HTML, CSS and JS, those with maths
-  most: MathML is verbose. The two longest are about 135 KB and 181 KB, of which
-  44 KB are CSS and JS; their HTML compresses to about 15 KB and 19 KB.
+  most: MathML is verbose. The two longest are about 141 KB and 186 KB, of which
+  49 KB are CSS and JS; their HTML compresses to about 15 KB and 19 KB.
 - The feed is styled with CSS rather than XSLT, which browsers are retiring, so
   addresses shown in it are not clickable.
 - The layout was checked in Chrome, Safari 27 and Firefox 151 on a Mac, at
   desktop width and in a 390 px frame, and in Mobile Safari on an iOS 17.2
   simulator; not on a physical phone, and not on iOS 18. Firefox shows no scroll
   percentage in the status line.
+- Sentences in Duo, the colours of code, the copy control, the space around
+  headings and captions, and equation numbers that move to their own line on a
+  phone were checked in Chrome only, at 1440 and 390 px, light and dark.
 - Browsers from before mid-2024, which lack `light-dark()`, get the light theme
   only and no theme switch. Safari before 26 lets a tall inline formula widen
   its line.

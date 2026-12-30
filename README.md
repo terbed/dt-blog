@@ -7,8 +7,9 @@ result is static HTML, and nothing needs a JavaScript toolchain.
 - **Markdown for long posts:** sidenotes, BibTeX citations, callouts, figures,
   highlighted code that can be copied, and maths rendered to MathML at build
   time from LaTeX or, optionally, Typst.
-- **One monospace face on a 72-column grid**, light and dark, with tags, search,
-  a command palette and Helix-style keys (`?` on any page lists them).
+- **One drawing on a 72-column grid:** IBM Plex Mono for structure and code,
+  its duospace cut for sentences. Light and dark, with tags, search, a command
+  palette and Helix-style keys (`?` on any page lists them).
 - **RSS, giscus comments, a newsletter form**, and a CV kept in one YAML file and
   published as a page, as plain text and as a PDF.
 - **A live preview** that follows the editor, drafts and scheduled posts, and a
@@ -139,5 +140,5 @@ daily if you use them.
   [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/);
   [`content/LICENSE.md`](content/LICENSE.md) says how to give credit and what is
   left out.
-- **The fonts**, IBM Plex, are under the SIL Open Font License 1.1, with its text
-  beside them.
+- **The fonts**, IBM Plex and iA Writer Duo, are under the SIL Open Font License
+  1.1, with its text beside them.

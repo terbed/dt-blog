@@ -13,7 +13,7 @@
 }
 
 /* Safari hangs an opening bracket out of its token when the paragraph hangs punctuation. */
-math { font-family: "Maths", "STIX Two Math", math; font-size: 1.05em; font-weight: 400; hanging-punctuation: none; }
+math { font-family: "Maths", "STIX Two Math", math; font-size: 1.05em; font-weight: 400; word-spacing: normal; hanging-punctuation: none; }
 math[display="inline"] { margin-block: -0.6em; }
 /* Safari before 26 sets a formula with a negative margin above its line; there it keeps its own height. */
 @supports (font: -apple-system-body) and (not (text-wrap: pretty)) { math[display="inline"] { margin-block: 0; } }

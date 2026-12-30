@@ -29,6 +29,7 @@
   --box: 1.2;
   --ch: 1ch;
   --mono: "Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --duo: "iA Writer Duo", var(--mono);
 
   font: 400 var(--size)/var(--line) var(--mono);
   font-variant-ligatures: none;
@@ -127,6 +128,22 @@
   font-display: swap;
   src: url("fonts/IBMPlexMono-SemiBoldItalic-Latin2.woff2") format("woff2");
   unicode-range: U+0100-0101, U+0104-0130, U+0132-0151, U+0154-017F, U+018F, U+0192, U+01A0-01A1, U+01AF-01B0, U+01FA-01FF, U+0218-021B, U+0237, U+0259, U+1E80-1E85, U+1E9E, U+20A1, U+20A4, U+20A6, U+20A8-20AA, U+20AD-20AE, U+20B1-20B2, U+20B4-20B5, U+20B8-20BA, U+20BD, U+20BF;
+}
+
+@font-face {
+  font-family: "iA Writer Duo";
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("fonts/iAWriterDuoV.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "iA Writer Duo";
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("fonts/iAWriterDuoV-Italic.woff2") format("woff2");
 }
 
 /* Page */
@@ -306,6 +323,9 @@ input { border: 0; border-radius: 0; background: var(--wash); color: inherit; pa
 
 /* Posts and prose */
 
+.prose > :is(p, ul, ol, blockquote, .callout, details), .prose figure:not(.code) > figcaption { font-family: var(--duo); word-spacing: -0.1em; }
+.prose :is(strong, b) { font-weight: 550; }
+.prose :is(h2, h3, h4, code, kbd, pre, table, figure, .equation, .table, .label, .task, .number, .note-number, .note-link, .cite, summary), .prose :is(ul, ol) > li::before, .prose blockquote::before { font-family: var(--mono); word-spacing: normal; }
 .prose > h4 { font-style: italic; }
 
 .anchor { position: absolute; margin-left: var(--ch); color: var(--dim); font-weight: 400; text-decoration: none; opacity: 0; user-select: none; }
