@@ -1,7 +1,7 @@
 ---
 title: WQU Quantitative Proficiency Test 1
 date: 2024-10-10
-tags: [wqu]
+tags: [quant, fundamentals]
 summary: This post contains a collection of World Quant University proficiency test examples along with their solutions, gathered from publicly available sources.
 aliases: [/blog/posts/quantitative-proficiency-test-1]
 ---

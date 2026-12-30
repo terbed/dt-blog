@@ -2,7 +2,7 @@
 title: Thought on the Fiat Money Systems and Decentralization
 date: 2025-01-16
 updated: 2025-01-17
-tags: [finance, thoughts]
+tags: [finance, essay]
 summary: This essay examines the role of trust in monetary systems, comparing fiat currencies and Bitcoin. Fiat relies on trust in governments, while Bitcoin derives value from its decentralized protocol and utility. It challenges the notion that Bitcoin lacks intrinsic value, arguing that all money depends on belief.
 aliases: [/blog/posts/thoughts-on-fiat-money]
 ---

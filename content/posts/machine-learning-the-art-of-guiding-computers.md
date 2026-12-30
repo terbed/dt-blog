@@ -1,7 +1,7 @@
 ---
 title: "Machine Learning: The Art of Guiding Computers to Learn and Evolve"
 date: 2024-01-31
-tags: [ml]
+tags: [ml, fundamentals]
 summary: Explore the transformative world of machine learning, where computers learn from data, uncover patterns, and make decisions without explicit programming. Discover the core components of machine learning and its historical evolution.
 aliases: [/blog/posts/machine-learning-the-art-of-guiding-computers]
 ---

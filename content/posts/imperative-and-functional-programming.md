@@ -1,7 +1,7 @@
 ---
 title: The Union of Imperative and Functional Programming
 date: 2026-08-16
-tags: [coding, rust, computation]
+tags: [coding]
 summary: What are the main differences between imperative and functional programming? What are the pros and cons? When should be used which?
 draft: true
 aliases: [/blog/posts/imperative-and-functional-programming]

@@ -19,6 +19,7 @@ type Site struct {
 	Newsletter  Newsletter
 	FeedTitle   string
 	FormerCVs   []string
+	Tags        []string
 }
 
 func (s Site) Today(now time.Time) Date { return DateOf(now.In(s.Zone)) }

@@ -1,7 +1,7 @@
 ---
 title: "PyTorch LightningCLI: Blueprint for a Scalable Training Pipeline"
 date: 2024-09-26
-tags: [pytorch, lightning, lightning-cli, blueprint]
+tags: [ml, coding]
 summary: This guide explores building a scalable training pipeline using PyTorch Lightning and LightningCLI. It covers handling dataset preparation, where different transformations for training and validation are applied. The post details how Lightning organizes code into data and model modules, streamlining training but complicating parameter sharing. By using LightningCLI and link_arguments, key parameters are passed between modules. Based on the discussed aspects a final blueprint is proposed.
 aliases: [/blog/posts/blueprint-for-a-scalable-training-pipeline]
 ---

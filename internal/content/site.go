@@ -39,7 +39,8 @@ type siteFields struct {
 		EmailField    string `yaml:"email_field"`
 		HoneypotField string `yaml:"honeypot_field"`
 	} `yaml:"newsletter"`
-	FormerCVs []string `yaml:"former_cvs"`
+	FormerCVs []string   `yaml:"former_cvs"`
+	Tags      []tagValue `yaml:"tags"`
 	Feed      struct {
 		Title string `yaml:"title"`
 	} `yaml:"feed"`
@@ -66,6 +67,10 @@ func parseSite(file string, data []byte) (blog.Site, error) {
 	case fields.Newsletter.Action != "" && fields.Newsletter.EmailField == "":
 		return blog.Site{}, fmt.Errorf("%s:1: newsletter.email_field is required with an action", file)
 	}
+	tags := make([]string, len(fields.Tags))
+	for index, tag := range fields.Tags {
+		tags[index] = string(tag)
+	}
 	return blog.Site{
 		Title: fields.Title, Wordmark: fields.Wordmark, Tagline: string(fields.Tagline), Manual: string(fields.Manual), Description: string(fields.Description), Author: fields.Author,
 		BaseURL: fields.BaseURL, Source: fields.Source, Language: fields.Language, Zone: fields.Timezone.Location, FeedTitle: fields.Feed.Title, FormerCVs: fields.FormerCVs,
@@ -73,5 +78,6 @@ func parseSite(file string, data []byte) (blog.Site, error) {
 		Social:     blog.Social(fields.Social),
 		Giscus:     blog.Giscus{Repository: fields.Giscus.Repo, RepositoryID: fields.Giscus.RepoID, Category: fields.Giscus.Category, CategoryID: fields.Giscus.CategoryID},
 		Newsletter: blog.Newsletter{Action: fields.Newsletter.Action, EmailField: fields.Newsletter.EmailField, HoneypotField: fields.Newsletter.HoneypotField},
+		Tags:       tags,
 	}, nil
 }

@@ -54,7 +54,7 @@ title: Exploring Exponential Moving Average   # required
 date: 2024-10-20                               # required
 summary: One or two sentences.                 # required
 updated: 2025-01-03
-tags: [fundamentals, quant]
+tags: [quant, fundamentals]      # only tags that content/site.yaml lists
 draft: true
 math: typst                      # default: latex
 toc: false                       # default: shown from three ## headings
@@ -120,8 +120,9 @@ content/      everything the site says
 static/       the generated CV PDF
 ```
 
-- `content/site.yaml` holds the title, author, address, social links, and the
-  giscus and newsletter settings. Each key is explained in the file.
+- `content/site.yaml` holds the title, author, address, social links, the set
+  of tags, and the giscus and newsletter settings. Each key is explained in the
+  file.
 - `content/cv.yaml` is the only source of the CV, and its head documents the
   fields. Run `just cv` after changing it and commit the PDF, whose address is
   `PDFPath` in `internal/cv/cv.go`.

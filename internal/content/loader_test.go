@@ -174,3 +174,15 @@ func TestTheTimezoneIsCheckedAtItsLine(t *testing.T) {
 		assertFails(t, err, "timezone")
 	})
 }
+
+func TestPostsKeepToTheTagsTheSiteLists(t *testing.T) {
+	files := site()
+	files["site.yaml"] = &fstest.MapFile{Data: append(files["site.yaml"].Data, "tags: [finance, coding]\n"...)}
+	files["posts/a.md"] = &fstest.MapFile{Data: []byte("---\n" + minimal + "tags: [coding]\n---\n\nBody.\n")}
+	if _, err := loadFiles(files); err != nil {
+		t.Fatal(err)
+	}
+	files["posts/b.md"] = &fstest.MapFile{Data: []byte("---\n" + minimal + "tags: [finance, rust]\n---\n\nBody.\n")}
+	_, err := loadFiles(files)
+	assertFails(t, err, `content/posts/b.md:1: tag "rust" is not in the set that content/site.yaml lists: finance, coding`)
+}

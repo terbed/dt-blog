@@ -1,7 +1,7 @@
 ---
 title: The Securitization Process in Finance
 date: 2025-02-16
-tags: [finance, credit]
+tags: [finance, fundamentals]
 summary: What is securitization in finance? What is the rationale behind its existence? Mortgages and the great financial crisis.
 draft: true
 aliases: [/blog/posts/securitization]

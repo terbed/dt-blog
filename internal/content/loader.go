@@ -4,6 +4,8 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"slices"
+	"strings"
 
 	"terbe.dev/site/internal/bibtex"
 	"terbe.dev/site/internal/blog"
@@ -45,7 +47,25 @@ func (l *Loader) Load() (Content, error) {
 		return Content{}, err
 	}
 	library := blog.Library{Posts: append(writing, projects...), About: about}
+	if err := keepToTheSet(site.Tags, library.Posts); err != nil {
+		return Content{}, err
+	}
 	return Content{Site: site, Library: library, CV: resume, Bibliography: bibliography}, nil
+}
+
+func keepToTheSet(tags []string, posts []blog.Post) error {
+	if len(tags) == 0 {
+		return nil
+	}
+	var problems []error
+	for _, post := range posts {
+		for _, tag := range post.Tags {
+			if !slices.Contains(tags, tag) {
+				problems = append(problems, fmt.Errorf("%s:1: tag %q is not in the set that %s/site.yaml lists: %s", post.Source.File, tag, Folder, strings.Join(tags, ", ")))
+			}
+		}
+	}
+	return errors.Join(problems...)
 }
 
 func (l *Loader) Site() (blog.Site, error) { return load(l.files, "site.yaml", parseSite) }

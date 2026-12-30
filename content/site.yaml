@@ -40,6 +40,20 @@ giscus:
   category: Announcements
   category_id: DIC_kwDOWgRi6M4DObj0
 
+# Tags: the whole set. A post takes one or two subjects and a kind where it
+# fits, and the build stops at a tag that is not listed here. An empty list
+# leaves tags free.
+tags:
+  - finance         # money, credit, institutions, instruments
+  - microstructure  # how markets trade: order books, price formation, liquidity
+  - complexity      # econophysics, complexity economics, agent-based models
+  - quant           # the quantitative toolbox: time series, statistics, the maths
+  - ml              # machine learning
+  - coding          # programming and software engineering
+  - fundamentals    # kind: a building block explained from first principles
+  - essay           # kind: an argument or opinion, not a derivation
+  - meta            # about this site
+
 # Newsletter: a plain HTML form POST; an empty action means no form is rendered.
 # The values come from the embed code of an EmailOctopus form: action is the
 # action of its <form>, email_field the name of its email field, and
