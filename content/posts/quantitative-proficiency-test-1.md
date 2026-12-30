@@ -16,7 +16,7 @@ Let’s begin the fun, shall we?
 
 ## Q1
 
-If $f: (0, \infty) \rightarrow \mathbb{R}$ is defined by $f(x) = \frac{x}{ln(2x)}$ for every $x \in (0, \infty)$, then $f'(e/2)$ is …
+If $f: (0, \infty) \rightarrow \mathbb{R}$ is defined by $f(x) = \frac{x}{\ln(2x)}$ for every $x \in (0, \infty)$, then $f'(e/2)$ is …
 
 ---
 
@@ -24,9 +24,9 @@ To solve this problem we have to apply some key derivation rules:
 
 1. Chain-rule: $\frac{d}{dx}f(g(x)) = \frac{df}{dg}\frac{dg}{dx}$
 2. Quotient-rule: $f'(\frac{u}{v})=\frac{u'v-uv'}{v^2}$
-3. Logarithm-derivation: $\frac{d}{dx}ln(x)=1/x$
+3. Logarithm-derivation: $\frac{d}{dx}\ln(x)=1/x$
 
-, and the following identity: $ln(e)=1$.
+, and the following identity: $\ln(e)=1$.
 
 First, lets compute the derivative of the given function:
 
@@ -35,7 +35,7 @@ f'(x) = \frac{u}{v} = \frac{u'v-uv'}{v^2} \tag{1.1}
 $$
 
 $$
-u = x, \quad v = ln(2x)
+u = x, \quad v = \ln(2x)
 $$
 
 $$
@@ -45,20 +45,20 @@ $$
 Substitute these back to E.q. (1.1):
 
 $$
-f'(x) = \frac{ln(2x) - x/x}{ln(2x)^2} \tag{1.2}
+f'(x) = \frac{\ln(2x) - x/x}{\ln(2x)^2} \tag{1.2}
 $$
 
 And finally, substitute $x = e/2$ into E.q. (1.2)
 
 $$
-f'\left(\frac{e}{2}\right) = \frac{ln(e) - 1}{ln(e)^2} = \frac{1 - 1}{1} = 0
+f'\left(\frac{e}{2}\right) = \frac{\ln(e) - 1}{\ln(e)^2} = \frac{1 - 1}{1} = 0
 $$
 
 So the correct answer to this question is $0$.
 
 ## Q2
 
-Let $x_0 \in (0, \infty)$ be the value of $x \in (0,\infty)$ that maximizes the function $f:(0, \infty) \rightarrow \mathbb{R}$ defined by $f(x) := ln(x)/x$ for every $x \in (0, \infty)$, and $y_0:=f(x_0)$ be the value of this maximum. Then the product $x_0y_0$ is…
+Let $x_0 \in (0, \infty)$ be the value of $x \in (0,\infty)$ that maximizes the function $f:(0, \infty) \rightarrow \mathbb{R}$ defined by $f(x) := \ln(x)/x$ for every $x \in (0, \infty)$, and $y_0:=f(x_0)$ be the value of this maximum. Then the product $x_0y_0$ is…
 
 ---
 
@@ -68,7 +68,7 @@ $$
 \lim_{x\to0}f(x) = -\infty \tag{2.1}
 $$
 
-In the other asymptotic direction, $ln(x)$ grows, but the denominator ($x$) grows much faster and the whole term eventually approaches zero.
+In the other asymptotic direction, $\ln(x)$ grows, but the denominator ($x$) grows much faster and the whole term eventually approaches zero.
 
 $$
 \lim_{x\to\infty}f(x) = 0 \tag{2.2}
