@@ -99,14 +99,15 @@ entry (`internal/pagination`). Only an entry taller than a page is split.
 ## Design
 
 One drawing at one size; widths are whole columns and heights are whole lines.
-Margin notes are one step smaller, and on a phone so are code and tables.
-Hierarchy comes from weight, rules, dimming, space and inverse video, never from
-size or colour. **Inverse video marks a label or a choice**: the site's name, the
-title (a bar as wide as the page), a section heading (as wide as its words), a
-mode other than the normal one, and whatever you point at, select or filter by.
-What a search matched takes the grey of a highlighted code line. The current
-page is bold in the navigation, so a listing has no heading of its own: it opens
-with its entries, and its count and the tags that filter it follow.
+Margin notes, captions and tables are one step smaller, and on a phone so is
+code. Hierarchy comes from weight, rules, dimming, space and inverse video,
+never from size or colour. **Inverse video marks a label or a choice**: the
+site's name, the title (a bar as wide as the page), a section heading (as wide
+as its words), a mode other than the normal one, and whatever you point at,
+select or filter by. What a search matched takes the grey of a highlighted code
+line. The current page is bold in the navigation, so a listing has no heading of
+its own: it opens with its entries, and its count and the tags that filter it
+follow.
 
 - **72 columns** is the measure of code, tables, equations and figures: the
   width of RFC text and of a wrapped commit message. **Prose stops at 66**, which

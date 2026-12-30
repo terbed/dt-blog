@@ -422,6 +422,7 @@ kbd, :not(pre) > code { padding-inline: calc(0.25 * var(--ch)); }
 figure.code > .copy { top: calc(1.5 * var(--line)); }
 @media (hover: hover) { .code:not(:hover, :focus-within) > .copy { opacity: 0; } }
 
+.table { font-size: var(--note-size); }
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding-right: calc(3 * var(--ch)); text-align: left; white-space: nowrap; vertical-align: top; }
 th:last-child, td:last-child { padding-right: 0; }
@@ -449,7 +450,7 @@ td > img:only-child { display: block; width: calc(22 * var(--ch)); height: auto;
 .filters { position: absolute; }
 .drawing { overflow: auto hidden; }
 .drawing svg { display: block; width: 100%; min-width: 34rem; height: auto; font-family: inherit; }
-figure:not(.code) figcaption { margin-top: calc(var(--line) / 2); padding-left: var(--indent); color: var(--dim); font-style: italic; text-wrap: pretty; }
+figure:not(.code) figcaption { margin-top: calc(var(--line) / 2); padding-left: var(--indent); color: var(--dim); font-size: var(--note-size); font-style: italic; line-height: calc(0.75 * var(--line)); text-wrap: pretty; }
 
 .abbr { position: relative; cursor: help; }
 .abbr > abbr { text-decoration: underline dotted var(--dim); text-underline-offset: 0.3em; pointer-events: none; }
@@ -663,7 +664,7 @@ dialog:focus { outline: none; }
   .grep .files { display: none; }
   .references dl, .references dl > div { display: block; }
   .references dd { padding-left: var(--indent); }
-  .table, .code pre, .copy { font-size: var(--note-size); }
+  .code pre, .copy { font-size: var(--note-size); }
   .table :is(th, td):not(:last-child) { padding-right: calc(2 * var(--ch)); }
   .code { block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
   .code pre, .copy { line-height: calc(0.8 * var(--line)); }
