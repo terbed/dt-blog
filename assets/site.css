@@ -164,7 +164,7 @@ ol, ul { list-style: none; }
 cite { font-style: normal; }
 sup, sub { line-height: 0; }
 
-a {
+a, .subscribe button {
   color: inherit;
   text-decoration: underline;
   text-decoration-color: var(--dim);
@@ -311,9 +311,14 @@ main { flex: 1; padding-bottom: calc(3 * var(--line)); }
 .giscus { margin-top: var(--line); }
 .comments iframe { width: calc(100% + 2 * var(--ch)); margin-inline: calc(-1 * var(--ch)); color-scheme: inherit; } /* giscus.css pads by as much, for focus rings */
 
-.subscribe form { display: flex; gap: calc(2 * var(--ch)); margin-top: var(--line); }
-.subscribe input[type="email"] { flex: 1; min-width: 0; }
+.subscribe form { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: calc(2 * var(--ch)); margin-top: var(--line); }
+.subscribe label { color: var(--dim); }
 .subscribe .answer:empty { display: none; }
+.after .subscribe { max-width: none; margin-inline: calc(-1 * var(--ch)); padding: calc(var(--line) - 1px) calc(var(--ch) - 1px); border: 1px solid var(--rule); }
+@media (width >= 40rem) {
+  .subscribe form { grid-template-columns: calc(10 * var(--ch)) minmax(0, 1fr) max-content; }
+  .man .subscribe form { grid-template-columns: calc(10 * var(--ch)) calc(34 * var(--ch)) max-content; justify-content: start; }
+}
 .honeypot { position: absolute; left: -200vw; }
 input { border: 0; border-radius: 0; background: var(--wash); color: inherit; padding-inline: var(--ch); appearance: none; }
 
