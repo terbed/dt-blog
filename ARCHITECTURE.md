@@ -127,6 +127,10 @@ the navigation.
   line, in both themes. Comments stay grey and italic and definitions semibold,
   so a block reads without colour too. Sentences, links, labels and maths stay
   black and white.
+- **A code block offers its text**: `copy` appears at the end of its first line
+  while the pointer or the keyboard is in the block, and always on a touch
+  screen. The status line says how many lines were taken. Without scripts, or
+  where the browser has no clipboard, there is no control.
 - **Every block is a whole number of lines tall**, equations and figures
   included: `calc-size()` rounds them. Safari and Firefox do not have it yet,
   as far as I know, and show the same page with each equation and figure at its

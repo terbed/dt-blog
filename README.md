@@ -5,8 +5,8 @@ text file, and the small Go program that builds it. Posts are Markdown, the
 result is static HTML, and nothing needs a JavaScript toolchain.
 
 - **Markdown for long posts:** sidenotes, BibTeX citations, callouts, figures,
-  highlighted code, and maths rendered to MathML at build time from LaTeX or,
-  optionally, Typst.
+  highlighted code that can be copied, and maths rendered to MathML at build
+  time from LaTeX or, optionally, Typst.
 - **One monospace face on a 72-column grid**, light and dark, with tags, search,
   a command palette and Helix-style keys (`?` on any page lists them).
 - **RSS, giscus comments, a newsletter form**, and a CV kept in one YAML file and

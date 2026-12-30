@@ -393,6 +393,12 @@ kbd, :not(pre) > code { padding-inline: calc(0.25 * var(--ch)); }
 .code .c { color: var(--dim); font-style: italic; }
 .code mark .c { color: var(--ink); }
 
+.code { position: relative; }
+.copy { position: absolute; top: calc(var(--line) / 2); right: 0; padding-inline: var(--ch); background: var(--wash); color: var(--dim); }
+.copy::before { content: ""; position: absolute; inset: 0 100% 0 auto; width: calc(3 * var(--ch)); background: linear-gradient(90deg, transparent, var(--wash)); pointer-events: none; }
+figure.code > .copy { top: calc(1.5 * var(--line)); }
+@media (hover: hover) { .code:not(:hover, :focus-within) > .copy { opacity: 0; } }
+
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding-right: calc(3 * var(--ch)); text-align: left; white-space: nowrap; vertical-align: top; }
 th:last-child, td:last-child { padding-right: 0; }
@@ -634,11 +640,12 @@ dialog:focus { outline: none; }
   .grep .files { display: none; }
   .references dl, .references dl > div { display: block; }
   .references dd { padding-left: var(--indent); }
-  .table, .code pre { font-size: var(--note-size); }
+  .table, .code pre, .copy { font-size: var(--note-size); }
   .table :is(th, td):not(:last-child) { padding-right: calc(2 * var(--ch)); }
   .code { block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
-  .code pre { line-height: calc(0.8 * var(--line)); }
+  .code pre, .copy { line-height: calc(0.8 * var(--line)); }
   .code pre { margin-inline: calc(-2 * var(--ch)); }
+  .copy { right: calc(-2 * var(--ch)); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
