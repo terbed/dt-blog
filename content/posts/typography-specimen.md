@@ -70,7 +70,7 @@ There are five kinds of callout. A post that needs all five needs an editor inst
 > The one line to keep if you keep only one. It may contain **emphasis**, `code`, and even $\alpha = 2/(s+1)$.
 
 > [!QUESTION]
-> Something I have not worked out yet. If you have, the comments are at the end.
+> When did a block like this one last tell you something the text around it had not? The comments are at the end.
 
 ## Numbers
 

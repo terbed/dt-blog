@@ -79,6 +79,14 @@ The body is CommonMark and GFM, with:
 Two drafts show all of it in the preview: `content/posts/typography-specimen.md`
 and `typography-specimen-typst.md`.
 
+**Callouts** say what a block is for, and each should read on its own:
+
+- `TLDR`: the post in a few sentences.
+- `REMARK`: an aside too long for the margin.
+- `CAVEAT`: where something goes wrong, or stops holding.
+- `TAKEAWAY`: something important, to keep.
+- `QUESTION`: a question to the reader.
+
 **Typst maths.** A post with `math: typst` writes its formulas in Typst between
 the same dollar signs. New formulas need the `typst` command. Their MathML is
 kept in `typst-math.json`, which `just typst` and `just publish` refresh and
