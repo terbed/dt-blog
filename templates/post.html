@@ -2,9 +2,6 @@
 <link rel="preload" href="{{asset "fonts/iAWriterDuoV.woff2"}}" as="font" type="font/woff2" crossorigin>
 <script src="{{asset "copy.js"}}" defer></script>
 <link rel="license" href="{{.Site.Licence.URL}}">
-{{- if .Body.InvitesSubscribers .Site.Newsletter}}
-<script src="{{asset "subscribe.js"}}" defer></script>
-{{- end}}
 {{- end}}
 {{define "main"}}
 <svg class="filters" width="0" height="0" aria-hidden="true"><filter id="site.dark-paper" color-interpolation-filters="sRGB"><feColorMatrix values=".333 -.667 -.667 0 1  -.667 .333 -.667 0 1  -.667 -.667 .333 0 1  0 0 0 1 0"/></filter></svg>
@@ -59,12 +56,6 @@
 {{- with .Body.Older}}<div><dt>older</dt><dd><a href="{{.Path}}" rel="prev">{{.Title}}</a></dd></div>{{end}}
 </dl>
 </nav>
-{{- end}}
-{{- if .Body.InvitesSubscribers .Site.Newsletter}}
-<section class="subscribe" aria-label="Subscribe">
-<p>If you would like to receive more like this, subscribe to my newsletter:</p>
-{{- template "inbox" .Site.Newsletter}}
-</section>
 {{- end}}
 <section class="comments" aria-labelledby="site.comments:text">
 <h2 id="site.comments" aria-labelledby="site.comments:text"><span id="site.comments:text">Comments</span><a class="anchor" href="#site.comments" aria-label="Link to this section">§</a></h2>
