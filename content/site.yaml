@@ -25,12 +25,15 @@ licence:
   name: CC BY 4.0
   url: https://creativecommons.org/licenses/by/4.0/
 
-# Social: profile links and public contact address.
+# Social: profile links and public contact address. coffee is a page where a
+# reader can say thanks; the home page offers it under Contact, and leaves the
+# sentence out while it is empty.
 social:
   github: https://github.com/terbed
   x: https://x.com/t3rb3d4
   linkedin: https://www.linkedin.com/in/terbed/
   email: daniel@terbe.dev
+  coffee: https://ko-fi.com/t3rb3d
 
 # Giscus: ids come from https://giscus.app; while any is empty, posts link to
 # the repository's discussions instead.

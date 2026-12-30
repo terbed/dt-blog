@@ -186,3 +186,10 @@ func TestPostsKeepToTheTagsTheSiteLists(t *testing.T) {
 	_, err := loadFiles(files)
 	assertFails(t, err, `content/posts/b.md:1: tag "rust" is not in the set that content/site.yaml lists: finance, coding`)
 }
+
+func TestTheCoffeeLinkIsAnAddress(t *testing.T) {
+	files := site()
+	files["site.yaml"] = &fstest.MapFile{Data: append(files["site.yaml"].Data, "social: {coffee: ko-fi.com/x}\n"...)}
+	_, err := loadFiles(files)
+	assertFails(t, err, "content/site.yaml:1: social.coffee must start with https://")
+}

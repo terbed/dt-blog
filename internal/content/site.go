@@ -27,6 +27,7 @@ type siteFields struct {
 		X        string `yaml:"x"`
 		LinkedIn string `yaml:"linkedin"`
 		Email    string `yaml:"email"`
+		Coffee   string `yaml:"coffee"`
 	} `yaml:"social"`
 	Giscus struct {
 		Repo       string `yaml:"repo"`
@@ -58,6 +59,8 @@ func parseSite(file string, data []byte) (blog.Site, error) {
 		return blog.Site{}, fmt.Errorf("%s:1: base_url must start with https:// and not end with /", file)
 	case fields.Source != "" && !strings.HasPrefix(fields.Source, "https://"):
 		return blog.Site{}, fmt.Errorf("%s:1: source must start with https://", file)
+	case fields.Social.Coffee != "" && !strings.HasPrefix(fields.Social.Coffee, "https://"):
+		return blog.Site{}, fmt.Errorf("%s:1: social.coffee must start with https://", file)
 	case fields.Licence.Name == "" || !strings.HasPrefix(fields.Licence.URL, "https://"):
 		return blog.Site{}, fmt.Errorf("%s:1: licence needs a name and a url that starts with https://", file)
 	case fields.Giscus.Repo == "":

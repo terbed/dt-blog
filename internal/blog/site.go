@@ -36,6 +36,7 @@ type Social struct {
 	X        string
 	LinkedIn string
 	Email    string
+	Coffee   string
 }
 
 type Giscus struct {

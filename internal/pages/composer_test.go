@@ -188,6 +188,13 @@ func TestTheHomePageGivesAContactAddress(t *testing.T) {
 	assertLacks(t, page, "Bugs")
 }
 
+func TestAReaderCanSayThanksWithACoffee(t *testing.T) {
+	assertLacks(t, home(t, site()), "coffee")
+	thanked := site()
+	thanked.Social.Coffee = "https://example.com/coffee"
+	assertContains(t, home(t, thanked), `If something here was useful, you can <a href="https://example.com/coffee">buy me a coffee</a>.`)
+}
+
 func TestSeeAlsoLinksTheSourceAndRepeatsNothingAbove(t *testing.T) {
 	open := site()
 	open.Source = "https://example.com/source"
