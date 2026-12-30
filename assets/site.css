@@ -20,6 +20,7 @@
   --leading: calc(28 / 17);
   --line: calc(var(--leading) * 1rem);
   --note-size: 0.875rem;
+  --note-line: calc(0.75 * var(--line));
   --text: calc(66 * var(--ch));
   --measure: calc(72 * var(--ch));
   --indent: calc(4 * var(--ch));
@@ -312,10 +313,9 @@ main { flex: 1; padding-bottom: calc(3 * var(--line)); }
 .giscus { margin-top: var(--line); }
 .comments iframe { width: calc(100% + 2 * var(--ch)); margin-inline: calc(-1 * var(--ch)); color-scheme: inherit; } /* giscus.css pads by as much, for focus rings */
 
-.subscribe form { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content; column-gap: calc(2 * var(--ch)); margin-top: var(--line); }
+.subscribe form { display: grid; grid-template-columns: calc(10 * var(--ch)) calc(34 * var(--ch)) max-content; column-gap: calc(2 * var(--ch)); margin-top: var(--line); }
 .subscribe label { color: var(--dim); }
 .subscribe .answer:empty { display: none; }
-@media (width >= 40rem) { .subscribe form { grid-template-columns: calc(10 * var(--ch)) calc(34 * var(--ch)) max-content; justify-content: start; } }
 .honeypot { position: absolute; left: -200vw; }
 input { border: 0; border-radius: 0; background: var(--wash); color: inherit; padding-inline: var(--ch); appearance: none; }
 
@@ -451,7 +451,7 @@ td > img:only-child { display: block; width: calc(22 * var(--ch)); height: auto;
 .filters { position: absolute; }
 .drawing { overflow: auto hidden; }
 .drawing svg { display: block; width: 100%; min-width: 34rem; height: auto; font-family: inherit; }
-figure:not(.code) figcaption { margin-top: calc(var(--line) / 2); padding-left: var(--indent); color: var(--dim); font-size: var(--note-size); font-style: italic; line-height: calc(0.75 * var(--line)); text-wrap: pretty; }
+figure:not(.code) figcaption { margin-top: calc(var(--line) / 2); padding-left: var(--indent); color: var(--dim); font-size: var(--note-size); font-style: italic; line-height: var(--note-line); text-wrap: pretty; }
 
 .abbr { position: relative; cursor: help; }
 .abbr > abbr { text-decoration: underline dotted var(--dim); text-underline-offset: 0.3em; pointer-events: none; }
@@ -613,7 +613,6 @@ dialog:focus { outline: none; }
     clear: right;
     width: var(--margin);
     max-height: none;
-    --note-line: calc(0.75 * var(--line));
     margin: calc((var(--line) - var(--note-line)) / 2) calc(-1 * (var(--margin) + var(--gutter) + var(--spare, 0ch))) calc((var(--line) + var(--note-line)) / 2) 0;
     block-size: calc-size(auto, round(up, size, var(--line)));
     line-height: var(--note-line);
@@ -662,13 +661,13 @@ dialog:focus { outline: none; }
   .log .aside { grid-column: 1; }
   .meta > div, .cv .skills > div { grid-template-columns: calc(8 * var(--ch)) 1fr; }
   .cv .skills > div { grid-template-columns: 1fr; }
+  .subscribe form { grid-template-columns: max-content minmax(0, 1fr) max-content; }
   .grep .files { display: none; }
   .references dl, .references dl > div { display: block; }
   .references dd { padding-left: var(--indent); }
-  .code pre, .copy { font-size: var(--note-size); }
   .table :is(th, td):not(:last-child) { padding-right: calc(2 * var(--ch)); }
   .code { block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
-  .code pre, .copy { line-height: calc(0.8 * var(--line)); }
+  .code pre, .copy { font-size: var(--note-size); line-height: calc(0.8 * var(--line)); }
   .code pre { margin-inline: calc(-2 * var(--ch)); }
   .copy { right: calc(-2 * var(--ch)); }
 }
