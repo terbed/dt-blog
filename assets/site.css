@@ -23,7 +23,6 @@
   --text: calc(66 * var(--ch));
   --measure: calc(72 * var(--ch));
   --indent: calc(4 * var(--ch));
-  --equation-indent: var(--indent);
   --gutter: calc(4 * var(--ch));
   --margin: calc(32 * var(--ch));
   --box: 1.2;
@@ -643,7 +642,7 @@ dialog:focus { outline: none; }
 }
 
 @media (width < 40rem) {
-  :root { --size: 93.75%; --leading: 1.6; --indent: calc(2 * var(--ch)); --equation-indent: 0ch; }
+  :root { --size: 93.75%; --leading: 1.6; --indent: calc(2 * var(--ch)); }
   input { font-size: 16px; }
   .mode, .count { display: none; }
   .status { padding-left: calc(2 * var(--ch)); }

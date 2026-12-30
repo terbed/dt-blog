@@ -142,6 +142,11 @@ with its entries, and its count and the tags that filter it follow.
   caption. Running text starts on the line under a subsection heading; an
   equation, a figure or a listing keeps its line of space there. The level
   under a subsection is semibold italic.
+- **A display equation is centred on the text column**, numbered or not, so
+  every one has the same centre. Its number stands in the six columns between
+  the text and the block measure. An equation wider than the column starts at
+  its left edge and scrolls. On a phone the number takes the line under the
+  equation, which keeps the whole width and the one centre.
 - **Colour appears only inside code blocks**, where it tells kinds of token
   apart: keywords, the names a block declares, what the language provides,
   strings, and numbers with constants. The five hues share one lightness, and

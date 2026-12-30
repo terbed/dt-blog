@@ -21,11 +21,12 @@ math[display="inline"] { margin-block: -0.6em; }
 mfrac { margin-inline: 0.12em; }
 mtd { padding: 0.25em 0.5em; }
 
-.equation { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2ch; block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
+.equation { display: flex; flex-wrap: wrap; align-items: center; block-size: calc-size(auto, round(up, size - 1px, var(--line))); }
 .equation.last-row { align-items: flex-end; }
-.formula { flex: 1 1 auto; min-width: 0; overflow: auto hidden; margin-block: -0.5rem; padding-block: 0.5rem; }
-.formula > math { width: max-content; margin-left: var(--equation-indent); }
-.number { margin-left: auto; color: var(--dim); }
+.formula { flex: 1 1 auto; min-width: 0; max-width: var(--text); overflow: auto hidden; margin-block: -0.5rem; padding-block: 0.5rem; }
+.formula > math { width: max-content; margin-inline: auto; }
+.number { min-width: calc(var(--measure) - var(--text)); margin-left: auto; color: var(--dim); text-align: right; }
+@media (width < 40rem) { .formula { flex-basis: 100%; } }
 
 /* Safari and Firefox align a cell by text-align, Chrome only by justify-items. -webkit-right misplaces subscripts in Safari. */
 .m-right { padding: 0.3em 0 0.3em 1em; text-align: right; justify-items: end; }
