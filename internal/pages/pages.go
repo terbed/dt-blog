@@ -62,6 +62,10 @@ type Post struct {
 	Older    *blog.Post
 }
 
+func (p Post) InvitesSubscribers(newsletter blog.Newsletter) bool {
+	return newsletter.Configured() && p.Section == blog.Writing
+}
+
 func (p Post) Outline() []outline.Entry {
 	if !p.OutlineRule.ShownFor(outline.Sections(p.Document.Headings)) {
 		return nil

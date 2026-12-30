@@ -153,6 +153,7 @@ func TestTheNewsletterForm(t *testing.T) {
 		assertContains(t, page, `<form action="https://example.com/list" method="post">`)
 		assertContains(t, page, `type="email" name="field_0"`)
 		assertContains(t, page, `name="hp" tabindex="-1"`)
+		assertContains(t, page, `<button>subscribe</button>`)
 	})
 	t.Run("answers in the page", func(t *testing.T) {
 		assertLacks(t, home(t, site()), "subscribe.js")
@@ -160,8 +161,21 @@ func TestTheNewsletterForm(t *testing.T) {
 		assertContains(t, page, `<script src="/assets/subscribe.js" defer></script>`)
 		assertContains(t, page, `<p class="answer" role="status"></p>`)
 	})
-	t.Run("is not repeated under posts", func(t *testing.T) {
-		assertLacks(t, post(t, &pages.ComposerConfig{Site: configured}, markdown.Document{}), "<form")
+	t.Run("invites the reader of a post, above the comments", func(t *testing.T) {
+		page := post(t, &pages.ComposerConfig{Site: configured}, markdown.Document{})
+		assertContains(t, page, `<form action="https://example.com/list" method="post">`)
+		assertContains(t, page, `<script src="/assets/subscribe.js" defer></script>`)
+		if invitation, comments := strings.Index(page, `class="subscribe"`), strings.Index(page, `class="comments"`); invitation > comments {
+			t.Error("the invitation is below the comments")
+		}
+	})
+	t.Run("but not of a project, and not without an endpoint", func(t *testing.T) {
+		project, err := composer(t, &pages.ComposerConfig{Site: configured}).Post(pages.Post{Listed: pages.Listed{Post: blog.Post{Section: blog.Projects, Slug: "p", Title: "P"}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		assertLacks(t, string(project), "<form")
+		assertLacks(t, post(t, &pages.ComposerConfig{Site: site()}, markdown.Document{}), `class="subscribe"`)
 	})
 }
 

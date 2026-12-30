@@ -6,7 +6,7 @@
   form.addEventListener("submit", async event => {
     event.preventDefault();
     button.disabled = true;
-    answer.textContent = "Appending…";
+    answer.textContent = "Subscribing…";
     let reply = {};
     try {
       reply = await (await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) })).json();
@@ -19,6 +19,6 @@
     form.remove();
     answer.textContent = reply.contact?.status === "PENDING"
       ? "Almost there. Confirm your address from the email that is on its way."
-      : "Appended. New posts will reach your inbox.";
+      : "Subscribed. New posts will reach your inbox.";
   });
 }

@@ -28,16 +28,18 @@
 {{define "subscribe"}}
 <section class="subscribe" aria-label="Subscribe">
 <p>New posts are appended to <a href="/feed.xml">feed.xml</a>{{if .Configured}}, or to your inbox:{{else}}. That is the whole mailing list.{{end}}</p>
-{{- if .Configured}}
+{{- if .Configured}}{{template "inbox" .}}{{end}}
+</section>
+{{end}}
+
+{{define "inbox"}}
 <form action="{{.Action}}" method="post">
 <label for="site.email">email</label>
 <input id="site.email" type="email" name="{{.EmailField}}" autocomplete="email" required>
 {{- with .HoneypotField}}
 <input class="honeypot" type="text" name="{{.}}" tabindex="-1" autocomplete="off" aria-hidden="true">
 {{- end}}
-<button>append</button>
+<button>subscribe</button>
 </form>
 <p class="answer" role="status"></p>
 {{- end}}
-</section>
-{{end}}
