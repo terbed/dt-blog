@@ -175,9 +175,8 @@ main { padding: 4px 1ch; color: var(--ink); } /* room for focus rings; site.css 
   .gsc-pagination { justify-content: flex-start; margin: 0; padding: 0; background: none; }
   .gsc-pagination-button { flex-flow: wrap; gap: 0 2ch; padding: 0; background: none; text-decoration: underline; text-underline-offset: 0.3em; }
 
-  /* Reactions: grey, and words where giscus draws icons */
+  /* Reactions: words where giscus draws icons */
 
-  .gsc-emoji, .gsc-direct-reaction-button-emoji { filter: grayscale(1); }
   .gsc-social-reaction-summary-item { width: auto; height: auto; padding: 0; background: none; color: var(--dim); }
   .gsc-social-reaction-summary-item.has-reacted { padding-inline: 1ch; background: var(--ink); color: var(--paper); }
   .gsc-social-reaction-summary-item-count { margin: 0; padding: 0 0 0 1ch; }

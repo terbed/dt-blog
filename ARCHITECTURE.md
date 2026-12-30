@@ -127,7 +127,7 @@ the navigation.
   each is at least 5:1 against the block's ground and against a highlighted
   line, in both themes. Comments stay grey and italic and definitions semibold,
   so a block reads without colour too. Sentences, links, labels and maths stay
-  black and white.
+  black and white, and comment reactions keep the colours GitHub gives them.
 - **A code block offers its text**: `copy` appears at the end of its first line
   while the pointer or the keyboard is in the block, and always on a touch
   screen. The status line says how many lines were taken. Without scripts, or
