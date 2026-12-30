@@ -25,7 +25,7 @@ cmd/site ── wires ──▶ generator ──▶ content ▸ markdown ▸ pag
 | `latex` | LaTeX to MathML | `mathml`, treeblood |
 | `mathml` | Corrects MathML for this site: marks, spacing, line breaks; sets plain numbers as text; writes a formula on one line for search | – |
 | `typst` | Optional: Typst to MathML, cached | `markdown`, `mathml`, the `typst` command |
-| `highlight` | Code to monochrome spans | chroma |
+| `highlight` | Code to spans that name what each token is | chroma |
 | `media` | Image sizes, SVG markup, paper detection | an `fs.FS` |
 | `outline` | Table of contents as a tree | `markdown` |
 | `pages` | View models and templates | `blog`, `cv`, `markdown`, `outline`, `timeline` |
@@ -78,6 +78,7 @@ file is published as it is.
 | a key or palette command | one entry in `actions`, `assets/keys.js` |
 | a front-matter key | the field in `internal/content/post.go`, the field on `Post` in `internal/blog/post.go`, and where it shows, usually `templates/post.html` |
 | a mark for maths | the class in `assets/math.css`; its colour name in `internal/mathml/refine.go`; its Typst helper |
+| a kind of code token | its letter in `classOf`, `internal/highlight/highlighter.go`, and its rule under `.code` in `assets/site.css` |
 | a navigation link | one line in `navigation`, `internal/pages/composer.go` |
 
 Keys and commands are one list. An entry with `keys` is bound and shows under
@@ -113,6 +114,13 @@ the navigation.
   slab serifs fill the holes monospacing leaves around `i`, `l` and `r`, so
   lines read as words; it has a true italic; and **IBM Plex Math** is drawn to
   match it.
+- **Colour appears only inside code blocks**, where it tells kinds of token
+  apart: keywords, the names a block declares, what the language provides,
+  strings, and numbers with constants. The five hues share one lightness, and
+  each is at least 5:1 against the block's ground and against a highlighted
+  line, in both themes. Comments stay grey and italic and definitions semibold,
+  so a block reads without colour too. Sentences, links, labels and maths stay
+  black and white.
 - **Every block is a whole number of lines tall**, equations and figures
   included: `calc-size()` rounds them. Safari and Firefox do not have it yet,
   as far as I know, and show the same page with each equation and figure at its
@@ -126,12 +134,12 @@ the navigation.
   dropped: inside a matrix it was louder than the result.
 - A list with fractions in it is set with a line between its items.
 - **The look is declared once**, in `:root` of `assets/site.css`: type size and
-  line height, the measures, the margin column and six colours, each a
-  `light-dark()` pair. Phones and print set their own size. The light colours
-  are repeated under `@supports not` for browsers without `light-dark()`, and in
-  three files that are seen without the stylesheet: `assets/feed.css`,
-  `assets/favicon.svg` and `assets/giscus.css`, the theme of the comments.
-  `just test` fails when any of them differs.
+  line height, the measures, the margin column, six page colours and five code
+  colours, each a `light-dark()` pair. Phones and print set their own size. The
+  light colours are repeated under `@supports not` for browsers without
+  `light-dark()`, and the page colours in three files that are seen without the
+  stylesheet: `assets/feed.css`, `assets/favicon.svg` and `assets/giscus.css`,
+  the theme of the comments. `just test` fails when any of them differs.
 - Plots on white paper (all four corners white) turn dark in the dark theme and
   keep their hues, through a colour matrix in `templates/post.html`. Photographs
   are left alone.

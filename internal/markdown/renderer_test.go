@@ -195,9 +195,9 @@ func TestCallouts(t *testing.T) {
 
 func TestCode(t *testing.T) {
 	t.Run("may have a title and marked lines", func(t *testing.T) {
-		document := render(t, "```python title=\"a.py\" hl=\"2\"\nx = 1\ny = 2\n```\n")
+		document := render(t, "```python title=\"a.py\" hl=\"2\"\nx = a\ny = b\n```\n")
 		assertContains(t, document.HTML, `<figure class="code"><figcaption>a.py</figcaption>`)
-		assertContains(t, document.HTML, "<mark>y = 2\n</mark>")
+		assertContains(t, document.HTML, "<mark>y = b\n</mark>")
 	})
 	t.Run("rejects attributes nobody defined", func(t *testing.T) {
 		assertFails(t, "```python linenos=\"1\"\nx\n```", `unknown code fence attribute "linenos"`)

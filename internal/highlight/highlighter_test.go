@@ -15,9 +15,66 @@ func highlighted(t *testing.T, language, source string, marked ...highlight.Line
 	return markup
 }
 
-func TestHighlightMarksOnlyWhatMonochromeCanShow(t *testing.T) {
-	got := highlighted(t, "python", "return 1 # one\n")
-	if got != "<span class=\"k\">return</span> 1 <span class=\"c\"># one</span>\n" {
+func TestHighlightNamesKeywordsDefinitionsBuiltinsNumbersAndComments(t *testing.T) {
+	got := highlighted(t, "python", "def area(r: float):\n    return 3.14 * r  # roughly\n")
+	want := "<span class=\"k\">def</span> <span class=\"d\">area</span>(r: <span class=\"b\">float</span>):\n" +
+		"    <span class=\"k\">return</span> <span class=\"n\">3.14</span> * r  <span class=\"c\"># roughly</span>\n"
+	if got != want {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestWhatAStringInterpolatesIsNotString(t *testing.T) {
+	got := highlighted(t, "python", "f\"{r} px\"\n")
+	if got != "<span class=\"s\">f</span><span class=\"s\">&#34;</span>{r}<span class=\"s\"> px&#34;</span>\n" {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestConstantsReadAsNumbers(t *testing.T) {
+	if got := highlighted(t, "python", "on = None\n"); got != "on = <span class=\"n\">None</span>\n" {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestAPythonDocstringIsAComment(t *testing.T) {
+	got := highlighted(t, "python", "def area():\n    \"\"\"The area\n    of a disc.\"\"\"\n")
+	want := "<span class=\"k\">def</span> <span class=\"d\">area</span>():\n" +
+		"    <span class=\"c\">&#34;&#34;&#34;The area</span>\n" +
+		"<span class=\"c\">    of a disc.&#34;&#34;&#34;</span>\n"
+	if got != want {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestATripleQuotedValueStaysAString(t *testing.T) {
+	got := highlighted(t, "python", "text = \"\"\"kept\"\"\"\n")
+	if got != "text = <span class=\"s\">&#34;&#34;&#34;kept&#34;&#34;&#34;</span>\n" {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestDecoratorsKeysAndAttributesReadAsNames(t *testing.T) {
+	if got := highlighted(t, "python", "@cache\n"); got != "<span class=\"a\">@cache</span>\n" {
+		t.Errorf("python: got %q", got)
+	}
+	if got := highlighted(t, "yaml", "epochs: 10\n"); got != "<span class=\"a\">epochs</span>: <span class=\"n\">10</span>\n" {
+		t.Errorf("yaml: got %q", got)
+	}
+	if got := highlighted(t, "rust", "#[derive(Debug)]\n"); got != "<span class=\"a\">#[derive(Debug)]</span>\n" {
+		t.Errorf("rust: got %q", got)
+	}
+}
+
+func TestDocumentationCommentsAreComments(t *testing.T) {
+	if got := highlighted(t, "rust", "/// Adds.\n"); got != "<span class=\"c\">/// Adds.</span>\n" {
+		t.Errorf("got %q", got)
+	}
+}
+
+func TestShellVariablesAreMarkedInsideStrings(t *testing.T) {
+	got := highlighted(t, "sh", "echo \"$HOME\"\n")
+	if got != "<span class=\"b\">echo</span> <span class=\"s\">&#34;</span><span class=\"v\">$HOME</span><span class=\"s\">&#34;</span>\n" {
 		t.Errorf("got %q", got)
 	}
 }

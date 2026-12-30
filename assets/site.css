@@ -10,6 +10,12 @@
   --wash: light-dark(#f3f4f5, #1f2125);
   --mark: light-dark(#dfe1e4, #34363b);
 
+  --code-keyword: light-dark(#894674, #d494be);
+  --code-name: light-dark(#2e5e9a, #7eaae2);
+  --code-builtin: light-dark(#126768, #63b5b4);
+  --code-string: light-dark(#904a1d, #da9873);
+  --code-number: light-dark(#446630, #8eb17b);
+
   --size: 106.25%;
   --leading: calc(28 / 17);
   --line: calc(var(--leading) * 1rem);
@@ -375,11 +381,15 @@ kbd, :not(pre) > code { padding-inline: calc(0.25 * var(--ch)); }
 .code code { display: inline-block; min-width: 100%; background: none; }
 .code figcaption { color: var(--dim); }
 .code mark { display: block; margin-inline: calc(-2 * var(--ch)); padding-inline: calc(2 * var(--ch)); background: var(--mark); color: inherit; }
-.k { font-weight: 600; }
-.d { font-weight: 600; }
-.c { color: var(--dim); font-style: italic; }
-.s { color: var(--dim); }
-.code mark :is(.c, .s) { color: var(--ink); }
+.code .k { color: var(--code-keyword); }
+.code .d { color: var(--code-name); font-weight: 600; }
+.code .a { color: var(--code-name); }
+.code .b { color: var(--code-builtin); }
+.code .s { color: var(--code-string); }
+.code .n { color: var(--code-number); }
+.code .v { font-style: italic; }
+.code .c { color: var(--dim); font-style: italic; }
+.code mark .c { color: var(--ink); }
 
 table { border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding-right: calc(3 * var(--ch)); text-align: left; white-space: nowrap; vertical-align: top; }
@@ -474,6 +484,7 @@ button.note-link::after { content: ""; position: absolute; inset: calc(-0.5 * va
 /* Browsers from before mid-2024 have no light-dark(): they get the light theme and no switch. A test keeps these equal to the light values above. */
 @supports not (color: light-dark(#000, #fff)) {
   :root { color-scheme: light; --paper: #fff; --ink: #1b1c1e; --dim: #64666b; --rule: #c8cace; --wash: #f3f4f5; --mark: #dfe1e4; }
+  :root { --code-keyword: #894674; --code-name: #2e5e9a; --code-builtin: #126768; --code-string: #904a1d; --code-number: #446630; }
   .theme { display: none; }
 }
 

@@ -48,6 +48,16 @@ func TestBrowsersWithoutLightDarkGetTheLightColours(t *testing.T) {
 	assertRepeats(t, "site.css", ":root { color-scheme: light; --paper: "+paper+"; --ink: "+ink+"; --dim: "+dim+"; --rule: "+rule+"; --wash: "+wash+"; --mark: "+mark+"; }")
 }
 
+func TestBrowsersWithoutLightDarkGetTheLightCodeColours(t *testing.T) {
+	keyword, _ := pageColour(t, "code-keyword")
+	name, _ := pageColour(t, "code-name")
+	builtin, _ := pageColour(t, "code-builtin")
+	text, _ := pageColour(t, "code-string")
+	number, _ := pageColour(t, "code-number")
+
+	assertRepeats(t, "site.css", ":root { --code-keyword: "+keyword+"; --code-name: "+name+"; --code-builtin: "+builtin+"; --code-string: "+text+"; --code-number: "+number+"; }")
+}
+
 func TestTheCommentsRepeatThePageColours(t *testing.T) {
 	paper, darkPaper := pageColour(t, "paper")
 	ink, darkInk := pageColour(t, "ink")
