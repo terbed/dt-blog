@@ -478,7 +478,8 @@ mark { background: var(--mark); color: inherit; }
 .cite, .note-link, .unbroken { white-space: nowrap; }
 .note-link { color: var(--dim); text-decoration: none; }
 a.note-link { display: none; }
-button.note-link { position: relative; }
+/* Hanging brackets do not count towards a button's width, so Safari would print them over the words beside it. */
+button.note-link { position: relative; hanging-punctuation: none; }
 button.note-link::after { content: ""; position: absolute; inset: calc(-0.5 * var(--line)) calc(-1 * var(--ch)); }
 .note { color: var(--dim); }
 .note > span { display: block; }
